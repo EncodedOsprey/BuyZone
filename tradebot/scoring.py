@@ -220,10 +220,14 @@ def fundamental_flags(info: dict[str, Any], cfg: Config) -> tuple[list[str], lis
     x = fundamental_inputs(info)
     hi, fl = [], []
     excl = None
+    if info.get("is_fund"):
+        excl = "fund (closed-end or ETF), not an operating company"
+    elif info.get("industry") in cfg.universe.exclude_industries:
+        excl = f"excluded industry ({info['industry']})"
     dil = x.get("share_change_1y_pct")
     if dil is not None:
         if dil > cfg.scan.max_dilution_pct:
-            excl = f"share count +{dil:.0f}% in a year (serial dilution)"
+            excl = excl or f"share count +{dil:.0f}% in a year (serial dilution)"
         elif dil > 20:
             fl.append(f"Dilution: shares +{dil:.0f}% in 1y")
         elif dil < -2:

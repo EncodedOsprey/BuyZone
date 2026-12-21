@@ -444,6 +444,7 @@ def run_scan(cfg: Config, offline: bool = False, max_tickers: int | None = None,
                  else _fetch_fundamentals(short, asof))
     fs = score_fundamentals(funda, short)
     sl = ranked.loc[short].copy()
+    backfill_listing(sl, funda)
     sl["fundamental_score"] = fs["fundamental_score"]
     w = cfg.scan.fundamental_weight if funda else 0.0
     sl["score"] = ((1 - w) * sl["technical_score"]
@@ -534,6 +535,20 @@ def run_scan(cfg: Config, offline: bool = False, max_tickers: int | None = None,
 
 def _s(x: Any) -> str | None:
     return None if x is None or (isinstance(x, float) and math.isnan(x)) else str(x)
+
+
+def backfill_listing(sl: pd.DataFrame, funda: dict[str, dict]) -> None:
+    """Fill the sector/industry a listing source lacks from each stock's own profile, in place.
+
+    Yahoo's screener (the fallback when Nasdaq's blocks cloud runners) has neither, and
+    `select_top` skips the sector and industry caps for "Unknown".
+    """
+    for col in ("sector", "industry"):
+        have = sl[col] if col in sl else pd.Series(None, index=sl.index, dtype=object)
+        info = pd.Series({t: (funda.get(t) or {}).get(col) for t in sl.index}, index=sl.index, dtype=object)
+        missing = have.isna() | have.astype(str).str.strip().isin(["", "Unknown", "nan", "None"])
+        usable = info.notna() & (info.astype(str).str.strip() != "")
+        sl[col] = have.astype(object).where(~(missing & usable), info)
 
 
 def _fetch_fundamentals(tickers: list[str], asof: pd.Timestamp) -> dict[str, dict]:

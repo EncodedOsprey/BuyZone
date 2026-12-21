@@ -168,6 +168,23 @@ def test_compact_validation_maps_walk_forward_summary():
     assert pl.compact_validation({"periods": 0, "verdict": "no data"}) == {"months": 0, "note": "no data"}
 
 
+def test_backfill_listing_fills_unknown_sectors_so_caps_apply():
+    """Yahoo's screener has no sector/industry; without the backfill every pick is "Unknown" and
+    select_top's sector and industry caps never fire."""
+    sl = pd.DataFrame({"sector": ["Unknown", "Energy", np.nan], "industry": ["", "Oil", "Unknown"]},
+                      index=["A", "B", "C"])
+    funda = {"A": {"sector": "Energy", "industry": "Oil & Gas Midstream"},
+             "B": {"sector": "Utilities", "industry": "Utilities"},  # the listing's own value wins
+             "C": {"sector": None}}  # nothing to fill with: stays missing
+    pl.backfill_listing(sl, funda)
+    assert sl.loc["A"].tolist() == ["Energy", "Oil & Gas Midstream"]
+    assert sl.loc["B"].tolist() == ["Energy", "Oil"]
+    assert pd.isna(sl.loc["C", "sector"]) and sl.loc["C", "industry"] == "Unknown"
+    only_industry = pd.DataFrame(index=["A"])
+    pl.backfill_listing(only_industry, funda)
+    assert only_industry.loc["A"].tolist() == ["Energy", "Oil & Gas Midstream"]
+
+
 def test_regime_breadth_uses_each_days_price_cohort():
     """Three ~$5 stocks, two of which later rose above $10: back then the cohort was all three
     (1 of 3 above its 50-day average), not just today's $1-$10 name (1 of 1)."""

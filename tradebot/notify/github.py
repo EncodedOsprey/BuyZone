@@ -30,8 +30,8 @@ class GitHubIssueNotifier(Notifier):
     """Creates issues via the REST API. Env: GITHUB_TOKEN, GITHUB_REPOSITORY [, GITHUB_API_URL].
 
     Alerts -> one issue each (labels `alert` + kind); `digest` and the pre-market `orders` list ->
-    comments on the open "📋 Daily digest" issue (created once); `scan` -> "🔎 Weekly scan: new
-    top 10 (date)" issue.
+    comments on the open "📋 Daily digest" issue (created once); `scan` -> "🔎 Weekly scan <date>:
+    <scan title>" issue.
     """
 
     name = "github"
@@ -123,8 +123,9 @@ class GitHubIssueNotifier(Notifier):
     def _send(self, msg: Message) -> bool:
         if msg.kind in ("digest", "orders"):
             return self._send_digest(msg)
-        if msg.kind == "scan":
-            title = f"🔎 Weekly scan: new top 10 ({self._date()})"
+        if msg.kind == "scan":  # "🔎 Weekly scan 2026-12-21: New top 8 picked" (8 when the pool is thin)
+            what = (msg.title or "").removeprefix("🔎").strip() or "new picks"
+            title = f"🔎 Weekly scan {self._date()}: {what}"
             return self._create_issue(title, self._body(msg), ["scan"]) is not None
         labels = ["alert", msg.kind] if msg.kind in LABELS and msg.kind != "alert" else ["alert"]
         return self._create_issue(msg.title, self._body(msg), labels) is not None

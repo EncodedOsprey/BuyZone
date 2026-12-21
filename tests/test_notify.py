@@ -509,7 +509,9 @@ def test_github_scan_issue_title() -> None:
     fake = FakeGitHub()
     assert gh_notifier(fake).send(Message("🔎 New top 10: +2 / −2", "Top 10: A, B", kind="scan"))
     created = fake.session.calls[-1]["json"]
-    assert created["title"] == "🔎 Weekly scan: new top 10 (2026-12-21)" and created["labels"] == ["scan"]
+    assert created["title"] == "🔎 Weekly scan 2026-12-21: New top 10: +2 / −2" and created["labels"] == ["scan"]
+    assert gh_notifier(fake).send(Message("🔎 New top 8 picked", "Top 8: A, B", kind="scan"))
+    assert fake.session.calls[-1]["json"]["title"] == "🔎 Weekly scan 2026-12-21: New top 8 picked"
 
 
 # --------------------------------------------------------------------------------------------- wiring

@@ -4,12 +4,28 @@ from __future__ import annotations
 import datetime as dt
 import logging
 import math
+import re
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any, Callable
 
 import pandas as pd
 
 log = logging.getLogger(__name__)
+
+# Yahoo lists many closed-end funds as EQUITY under names like "... Dividend Trust", so the name
+# filter misses them; their profile says what they are ("a closed ended equity mutual fund").
+FUND_RE = re.compile(r"\bclosed[- ]end(?:ed)?\b[^.]{0,80}?\bfund\b|\bexchange[- ]traded (?:fund|note)s?\b"
+                     r"|\bmutual fund\b|\bunit investment trust\b|\binterval fund\b", re.I)
+FUND_QUOTE_TYPES = {"ETF", "MUTUALFUND", "CLOSEDENDFUND", "MONEYMARKET"}
+
+
+def looks_like_fund(info: dict[str, Any]) -> bool:
+    """A fund rather than a company's stock. Business development companies are operating
+    lenders, so they stay even when described as closed-end investment companies."""
+    if str(info.get("quoteType") or "").upper() in FUND_QUOTE_TYPES or info.get("legalType"):
+        return True
+    text = str(info.get("longBusinessSummary") or "")
+    return bool(FUND_RE.search(text)) and "business development compan" not in text.lower()
 
 INFO_FIELDS = [
     "longName", "shortName", "sector", "industry", "country", "marketCap", "enterpriseValue",
@@ -86,6 +102,7 @@ def fetch_one(ticker: str, today: dt.date, factory: Callable[[str], Any] | None 
     for k in INFO_FIELDS:
         v = info.get(k)
         out[k] = v if isinstance(v, str) or v is None else _f(v)
+    out["is_fund"] = looks_like_fund(info)
     try:
         sh = tk.get_shares_full(start=(today - dt.timedelta(days=430)).isoformat())
         out["share_change_1y_pct"] = share_change_pct(sh)

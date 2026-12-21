@@ -242,6 +242,23 @@ def test_fetch_fundamentals_with_fake_ticker():
     assert out["X"]["marketCap"] == 4e8 and out["X"]["sector"] == "Technology"
     assert out["X"]["earnings_date"] == "2027-02-01"
     assert out["X"]["share_change_1y_pct"] == pytest.approx(10.0)
+    assert out["X"]["is_fund"] is False and "longBusinessSummary" not in out["X"]
+
+
+@pytest.mark.parametrize("info,fund", [
+    ({"quoteType": "EQUITY", "longBusinessSummary": "BlackRock Enhanced Equity Dividend Trust is a closed "
+      "ended equity mutual fund launched and managed by BlackRock Advisors, LLC."}, True),
+    ({"longBusinessSummary": "The Gabelli Equity Trust is a closed-end, non-diversified fund."}, True),
+    ({"quoteType": "ETF"}, True),
+    ({"legalType": "Exchange Traded Fund"}, True),
+    ({"longBusinessSummary": "Prospect Capital is a closed-end, non-diversified management investment "
+      "company that has elected to be regulated as a business development company."}, False),
+    ({"quoteType": "EQUITY", "longBusinessSummary": "Hafnia Limited owns and operates product tankers. "
+      "The company was founded in 2010 and its pension fund clients include ..."}, False),
+    ({}, False),
+])
+def test_looks_like_fund(info, fund):
+    assert fu.looks_like_fund(info) is fund
 
 
 def _quote_payload(now_epoch):

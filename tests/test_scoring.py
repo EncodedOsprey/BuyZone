@@ -101,6 +101,8 @@ def test_fundamental_flags_and_scores():
                "heldPercentInstitutions": 0.7, "shortPercentOfFloat": 0.02}
     assert "dilution" in sc.fundamental_flags(diluter, cfg)[2]
     assert "runway" in sc.fundamental_flags(burner, cfg)[2]
+    assert "fund (closed-end" in sc.fundamental_flags({**diluter, "is_fund": True}, cfg)[2], "the fund reason wins"
+    assert sc.fundamental_flags({"industry": "Shell Companies"}, cfg)[2] == "excluded industry (Shell Companies)"
     hi, fl, excl = sc.fundamental_flags(quality, cfg)
     assert excl is None and any("Profitable" in h for h in hi) and not fl
     s = sc.score_fundamentals({"D": diluter, "B": burner, "Q": quality, "N": {}}, ["D", "B", "Q", "N"])

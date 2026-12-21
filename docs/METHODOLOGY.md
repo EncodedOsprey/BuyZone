@@ -7,6 +7,9 @@ Every rule below is in the code, and every number can be changed in `config.yaml
 
 **Universe.** All Nasdaq, NYSE and NYSE American common stocks priced **$1–$10** with a
 market cap of at least $100M. Warrants, units, preferreds, funds, ETFs and SPACs are removed.
+Names catch most of them; the rest are caught from each company's Yahoo profile before picking
+(for example a closed-end fund called "… Dividend Trust", or a SPAC listed as "Shell Companies").
+Business development companies are lenders that run a business, so they stay.
 Sub-$1 stocks are skipped: they face delisting rules and are easy to manipulate.
 
 **Hard filters.** A stock is dropped if it has:

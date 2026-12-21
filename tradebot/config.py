@@ -30,7 +30,8 @@ class UniverseCfg:
     min_history_days: int = 240        # trading days required inside the 1-year window
     max_zero_volume_days: int = 3      # in the last 60 sessions (halts / illiquidity)
     exchanges: list[str] = dc.field(default_factory=lambda: ["NASDAQ", "NYSE", "AMEX"])
-    exclude_industries: list[str] = dc.field(default_factory=lambda: ["Blank Checks"])
+    # "Blank Checks" is Nasdaq's name for SPACs, "Shell Companies" is Yahoo's.
+    exclude_industries: list[str] = dc.field(default_factory=lambda: ["Blank Checks", "Shell Companies"])
     exclude_name_patterns: list[str] = dc.field(default_factory=lambda: [
         r"\bwarrants?\b", r"\brights?\b", r"\bunits?\b", r"\bpreferred\b", r"\bpfd\b",
         r"\bnotes? due\b", r"\bdebentures?\b", r"\betf\b", r"\betn\b", r"\bfund\b",
