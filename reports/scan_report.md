@@ -1,8 +1,8 @@
 # BuyZone scan — 2026-12-18
 
-Data: yfinance (listings: yahoo) · universe 3,690 listings · 60 priced $1–$10 · 53 passed the filters · shortlist 9
+Data: yfinance (listings: yahoo) · universe 3,765 listings · 1,003 priced $1–$10 · 577 passed the filters · shortlist 60
 
-**Market:** Small caps (IWM) are below their 50-day and below their 200-day average; 22% of scanned stocks are above their 50-day. Risk-off: new buy alerts are paused until conditions improve.
+**Market:** Small caps (IWM) are below their 50-day and below their 200-day average; 32% of scanned stocks are above their 50-day. Risk-off: new buy alerts are paused until conditions improve.
 
 ## Method
 
@@ -12,61 +12,88 @@ Each stock's last year of daily data is scored against every other eligible $1-$
 
 | # | Ticker | Score | Tech | Fund | 1y | Status | Buy zone | Stop | Signal |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | HAFN | 73 | 79 | 55 | +71.6% | waiting | 7.98–8.29 | 7.23 | 24 |
-| 2 | BHC | 70 | 73 | 64 | +25.2% | in_zone | 8.36–8.65 | 8.05 | 66 |
-| 3 | AQN | 67 | 72 | 52 | -2.3% | waiting | 5.46–5.57 | 5.35 | 62 |
-| 4 | YMM | 65 | 62 | 74 | -13.9% | waiting | 8.70–9.03 | 8.23 | 61 |
-| 5 | BTG | 65 | 64 | 70 | +8.6% | waiting | 4.63–4.78 | 4.45 | 29 |
-| 6 | COTY | 60 | 71 | 30 | +10.1% | waiting | 2.93–3.11 | 2.64 | 66 |
-| 7 | WIT | 52 | 49 | 62 | -25.5% | waiting | 1.99–2.04 | 1.94 | 72 |
-| 8 | SNAP | 45 | 46 | 42 | -25.9% | waiting | 5.27–5.48 | 5.04 | 58 |
+| 1 | NAT | 83 | 88 | 65 | +129.7% | waiting | 6.44–6.76 | 6.21 | 42 |
+| 2 | INN | 80 | 88 | 58 | +42.7% | in_zone | 6.81–7.10 | 6.58 | 56 |
+| 3 | HAFN | 80 | 87 | 59 | +71.6% | waiting | 7.98–8.29 | 7.23 | 24 |
+| 4 | SB | 79 | 87 | 56 | +75.6% | waiting | 7.71–7.98 | 7.47 | 51 |
+| 5 | PDM | 79 | 88 | 53 | +8.7% | waiting | 8.69–8.90 | 8.52 | 59 |
+| 6 | BHC | 79 | 84 | 63 | +25.2% | in_zone | 8.36–8.65 | 8.05 | 66 |
+| 7 | PLX | 78 | 83 | 65 | +108.5% | waiting | 3.28–3.46 | 3.05 | 62 |
+| 8 | GTN | 78 | 81 | 69 | +54.8% | waiting | 6.66–6.89 | 6.42 | 60 |
+| 9 | SWIM | 78 | 83 | 62 | +36.0% | waiting | 8.33–8.60 | 7.77 | 69 |
+| 10 | BDJ | 77 | 84 | 56 | +9.3% | waiting | 7.88–7.99 | 7.73 | 34 |
 
 ## Shortlist (top 30 by final score)
 
 | Rank | Ticker | Score | Tech | Fund | Mom | Trend | RiskAdj | Risk | Liq | Excluded / skipped |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | HAFN | 73.3 | 79.3 | 55 | 92 | 96 | 91 | 57 | 37 | ✅ pick |
-| 2 | BHC | 70.4 | 72.6 | 64 | 92 | 88 | 56 | 46 | 61 | ✅ pick |
-| 3 | AQN | 66.8 | 71.6 | 52 | 69 | 64 | 77 | 96 | 56 | ✅ pick |
-| 4 | YMM | 65.4 | 62.5 | 74 | 58 | 71 | 55 | 59 | 74 | ✅ pick |
-| 5 | BTG | 65.0 | 63.5 | 70 | 73 | 79 | 58 | 22 | 73 | ✅ pick |
-| 6 | AMC | 64.9 | 70.2 | 49 | 93 | 86 | 62 | 18 | 68 | share count +74% in a year (serial dilution) |
-| 7 | COTY | 60.5 | 70.8 | 30 | 90 | 90 | 53 | 44 | 58 | ✅ pick |
-| 8 | WIT | 52.0 | 48.8 | 62 | 45 | 57 | 33 | 59 | 56 | ✅ pick |
-| 9 | SNAP | 45.4 | 46.4 | 42 | 50 | 67 | 26 | 22 | 64 | ✅ pick |
+| 1 | NAT | 82.6 | 88.3 | 65 | 92 | 97 | 95 | 73 | 77 | ✅ pick |
+| 2 | INN | 80.2 | 87.6 | 58 | 94 | 90 | 97 | 87 | 61 | ✅ pick |
+| 3 | HAFN | 79.9 | 86.9 | 59 | 93 | 96 | 95 | 76 | 63 | ✅ pick |
+| 4 | SB | 79.1 | 86.8 | 56 | 94 | 96 | 98 | 76 | 56 | ✅ pick |
+| 5 | PDM | 78.9 | 87.5 | 53 | 89 | 84 | 91 | 94 | 78 | ✅ pick |
+| 6 | BHC | 78.6 | 83.8 | 63 | 92 | 90 | 73 | 68 | 88 | ✅ pick |
+| 7 | PLX | 78.1 | 82.6 | 65 | 96 | 95 | 84 | 68 | 52 | ✅ pick |
+| 8 | GTN | 77.9 | 80.8 | 69 | 91 | 92 | 81 | 59 | 68 | ✅ pick |
+| 9 | SWIM | 77.9 | 83.2 | 62 | 91 | 87 | 88 | 68 | 72 | ✅ pick |
+| 10 | BDJ | 77.4 | 84.4 | 56 | 88 | 89 | 97 | 98 | 41 | ✅ pick |
+| 11 | PANL | 77.3 | 81.3 | 65 | 88 | 93 | 89 | 65 | 58 |  |
+| 12 | MRVI | 76.1 | 83.2 | 55 | 96 | 94 | 92 | 41 | 73 |  |
+| 13 | IRWD | 75.2 | 78.6 | 65 | 93 | 88 | 78 | 39 | 79 |  |
+| 14 | CTKB | 75.0 | 84.6 | 46 | 92 | 94 | 82 | 73 | 72 |  |
+| 15 | YMM | 74.3 | 73.4 | 77 | 66 | 72 | 70 | 75 | 94 |  |
+| 16 | ACCO | 74.0 | 82.9 | 48 | 94 | 91 | 92 | 84 | 37 |  |
+| 17 | WEN | 74.0 | 82.3 | 49 | 89 | 76 | 86 | 61 | 93 |  |
+| 18 | HNST | 73.8 | 82.1 | 49 | 93 | 92 | 93 | 61 | 54 |  |
+| 19 | AQN | 73.6 | 80.3 | 53 | 76 | 68 | 84 | 95 | 85 |  |
+| 20 | NXDR | 73.5 | 77.8 | 60 | 77 | 86 | 84 | 74 | 64 |  |
+| 21 | RMNI | 73.5 | 76.9 | 63 | 92 | 72 | 90 | 76 | 37 |  |
+| 22 | IMMR | 73.3 | 81.2 | 50 | 86 | 89 | 97 | 68 | 54 |  |
+| 23 | BDN | 73.2 | 78.6 | 57 | 84 | 73 | 92 | 90 | 44 |  |
+| 24 | OABI | 73.1 | 80.8 | 50 | 99 | 90 | 90 | 57 | 44 |  |
+| 25 | RPC | 73.0 | 75.6 | 65 | 80 | 84 | 73 | 77 | 58 |  |
+| 26 | CTOS | 72.8 | 79.1 | 54 | 84 | 85 | 93 | 58 | 63 |  |
+| 27 | FOSL | 72.7 | 83.7 | 40 | 96 | 92 | 91 | 49 | 72 |  |
+| 28 | AMC | 72.5 | 79.3 | 52 | 92 | 87 | 78 | 33 | 92 | share count +74% in a year (serial dilution) |
+| 29 | ALEC | 72.0 | 75.6 | 61 | 96 | 92 | 78 | 22 | 64 |  |
+| 30 | BTG | 72.0 | 73.9 | 66 | 79 | 79 | 76 | 43 | 85 |  |
 
 ## Exclusions
 
-- illiquid: 4
-- price pinned: 2
-- less than 1 year of trading history: 1
+- illiquid: 340
+- less than 1 year of trading history: 64
+- price pinned: 8
+- reverse split 1: 8
+- price: 5
+- no price history: 4
+- one-day spike > 100% in the last 6 months: 1
 
 ## Walk-forward validation
 
 Monthly walk-forward: at each month-end the ranking was rebuilt from data up to that day only (point-in-time $1-$10 price, liquidity and history filters), the top 10 picked with the live diversification rules, then held 21 sessions and compared with every other eligible stock and IWM.
 
-**Verdict:** Ranking trailed the sub-$10 field by -0.1%/month (6/12 months) - treat picks with caution; following the bot's entry alerts lagged buying right away by 0.9% per pick-month (filled 90% of the time at 1.3% above the next-day open, mostly breakouts); signal trades +0.03R each vs +0.07R for random timing (p=0.65).
+**Verdict:** Ranking edged the sub-$10 field by +1.3%/month (9/12 months) - promising, not proven; following the bot's entry alerts lagged buying right away by 1.4% per pick-month (filled 93% of the time at 1.5% above the next-day open, mostly breakouts); signal trades +0.10R each vs +0.03R for random timing (p=0.15).
 
 | Month-end | Eligible | Picks fwd | All eligible | IWM | Rank IC |
 |---|---|---|---|---|---|
-| 2025-11-28 | 37 | +0.3% | -0.7% | +0.0% | 0.049 |
-| 2025-12-31 | 34 | +12.8% | +14.0% | +6.5% | 0.444 |
-| 2026-01-30 | 35 | +2.5% | -1.7% | -0.2% | 0.188 |
-| 2026-02-27 | 35 | -9.2% | -9.2% | -8.2% | 0.255 |
-| 2026-03-31 | 39 | +10.7% | +11.6% | +12.1% | -0.087 |
-| 2026-04-30 | 38 | -5.1% | +0.8% | +4.0% | -0.438 |
-| 2026-05-29 | 36 | -2.4% | -2.8% | +3.7% | 0.06 |
-| 2026-06-30 | 45 | +10.7% | +4.3% | -2.6% | -0.037 |
-| 2026-07-31 | 46 | -1.0% | +3.6% | +0.9% | -0.268 |
-| 2026-08-31 | 36 | +1.3% | -3.0% | -5.2% | 0.587 |
-| 2026-09-30 | 45 | +0.4% | +2.1% | +2.2% | -0.087 |
-| 2026-10-30 | 48 | -4.3% | -1.6% | -1.4% | 0.277 |
+| 2025-11-28 | 526 | +0.1% | -0.5% | +0.0% | 0.08 |
+| 2025-12-31 | 521 | +14.2% | +6.7% | +6.5% | 0.066 |
+| 2026-01-30 | 502 | +3.8% | -3.2% | -0.2% | 0.219 |
+| 2026-02-27 | 518 | -17.1% | -10.1% | -8.2% | -0.021 |
+| 2026-03-31 | 567 | +15.1% | +12.4% | +12.1% | -0.163 |
+| 2026-04-30 | 524 | -3.7% | +8.4% | +4.0% | -0.208 |
+| 2026-05-29 | 527 | -2.0% | -2.3% | +3.7% | 0.142 |
+| 2026-06-30 | 535 | +10.3% | -3.7% | -2.6% | 0.036 |
+| 2026-07-31 | 542 | -5.4% | +8.1% | +0.9% | -0.087 |
+| 2026-08-31 | 500 | +0.0% | -6.9% | -5.2% | 0.219 |
+| 2026-09-30 | 564 | -0.1% | -5.1% | +2.2% | 0.266 |
+| 2026-10-30 | 568 | -2.6% | -6.3% | -1.4% | 0.223 |
 
-Average per month: picks +1.4%, all eligible +1.5%, IWM +1.0%; excess t-stat -0.05; top decile +1.0% vs bottom decile +5.1%.
+Average per month: picks +1.1%, all eligible -0.2%, IWM +1.0%; excess t-stat 0.53; top decile +1.1% vs bottom decile -0.5%.
 
-**Entry timing:** Each month's picks: buy at the next open vs. wait for the bot's first buy-zone or breakout fill (cash if none); both sold after 21 sessions. Buy right away +1.2% vs follow the alerts +0.3% per pick-month; alerts filled 90.0% of the time.
+**Entry timing:** Each month's picks: buy at the next open vs. wait for the bot's first buy-zone or breakout fill (cash if none); both sold after 21 sessions. Buy right away +0.6% vs follow the alerts -0.8% per pick-month; alerts filled 93.0% of the time.
 
-**Signal trades (out-of-sample):** 160 trades, win rate +36.2%, avg +0.03R, profit factor 1.0452079495522368; random timing (same stocks, windows, trade count, stop/target distances and exits, one position at a time) averaged +0.07R (p=0.6478405315614618; random trials averaged 159.39 of 160 trades, the rest didn't fit before their window or the data ended).
+**Signal trades (out-of-sample):** 189 trades, win rate +40.2%, avg +0.10R, profit factor 1.1718876660251216; random timing (same stocks, windows, trade count, stop/target distances and exits, one position at a time) averaged +0.03R (p=0.15282392026578073; random trials averaged 187.49 of 189 trades, the rest didn't fit before their window or the data ended).
 
 ### Caveats
 
