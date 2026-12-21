@@ -197,6 +197,9 @@ Other alerts:
 2. In the app, tap **Profile → ⚙️ → Notifications** and turn on **Direct mentions**.
 3. Alerts are posted as issues that @mention you. They're public, like the rest of the repo; your
    ntfy topic and token stay private.
+4. Each weekly scan opens a **🔎 Weekly scan** issue and closes the previous one, so the open
+   one always lists the current picks. The daily digest and the pre-market orders are comments on
+   one **📋 Daily digest** issue; tap **Subscribe** on it to get them.
 
 ---
 

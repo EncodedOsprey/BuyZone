@@ -8,6 +8,7 @@ from typing import Any
 from tradebot.notify.base import Message, Notifier, env_value, http_request, log
 
 DIGEST_TITLE = "📋 Daily digest"
+SCAN_TITLE_PREFIX = "🔎 Weekly scan"
 LABELS: dict[str, tuple[str, str]] = {
     "alert": ("d93f0b", "BuyZone price alert"),
     "buy_zone": ("2ea44f", "Price reached the buy zone"),
@@ -31,7 +32,7 @@ class GitHubIssueNotifier(Notifier):
 
     Alerts -> one issue each (labels `alert` + kind); `digest` and the pre-market `orders` list ->
     comments on the open "📋 Daily digest" issue (created once); `scan` -> "🔎 Weekly scan <date>:
-    <scan title>" issue.
+    <scan title>" issue, closing the previous week's so only the current picks stay open.
     """
 
     name = "github"
@@ -125,10 +126,28 @@ class GitHubIssueNotifier(Notifier):
             return self._send_digest(msg)
         if msg.kind == "scan":  # "🔎 Weekly scan 2026-12-21: New top 8 picked" (8 when the pool is thin)
             what = (msg.title or "").removeprefix("🔎").strip() or "new picks"
-            title = f"🔎 Weekly scan {self._date()}: {what}"
-            return self._create_issue(title, self._body(msg), ["scan"]) is not None
+            title = f"{SCAN_TITLE_PREFIX} {self._date()}: {what}"
+            number = self._create_issue(title, self._body(msg), ["scan"])
+            if number:
+                self._close_older_scans(number)
+            return number is not None
         labels = ["alert", msg.kind] if msg.kind in LABELS and msg.kind != "alert" else ["alert"]
         return self._create_issue(msg.title, self._body(msg), labels) is not None
+
+    def _close_older_scans(self, keep: int) -> None:
+        """Close earlier weekly-scan issues so only the current picks stay open. Cosmetic: failures
+        are only logged."""
+        try:
+            resp = self._api("GET", "/issues", params={"state": "open", "labels": "scan", "per_page": 100})
+            if resp.status_code != 200:
+                return
+            for issue in resp.json() or []:
+                n = int(issue.get("number") or 0)
+                if (n and n != keep and "pull_request" not in issue
+                        and str(issue.get("title") or "").startswith(SCAN_TITLE_PREFIX)):
+                    self._api("PATCH", f"/issues/{n}", json={"state": "closed", "state_reason": "completed"})
+        except Exception as exc:  # noqa: BLE001 - tidying old issues must never fail a scan
+            log.debug("notify[github]: closing old scan issues failed: %s", self._redact(str(exc)))
 
     def _send_digest(self, msg: Message) -> bool:
         number = self._find_digest_issue()

@@ -433,13 +433,20 @@ class FakeGitHub:
         if method == "POST" and path == "/labels":
             return FakeResp(self.label_status, {})
         if method == "GET" and path == "/issues":
-            return FakeResp(200, [i for i in self.issues if i.get("state", "open") == "open"])
+            want = (kw.get("params") or {}).get("labels")
+            return FakeResp(200, [i for i in self.issues if i.get("state", "open") == "open"
+                                  and (not want or want in i.get("labels", []))])
         if method == "POST" and path == "/issues":
             if self.issue_label_status and kw["json"].get("labels"):
                 return FakeResp(self.issue_label_status, {"message": "label error"})
             number = 100 + len(self.issues)
-            self.issues.append({"number": number, "title": kw["json"]["title"], "state": "open"})
+            self.issues.append({"number": number, "title": kw["json"]["title"], "state": "open",
+                                "labels": kw["json"].get("labels", [])})
             return FakeResp(201, {"number": number})
+        if method == "PATCH" and path.startswith("/issues/"):
+            issue = next(i for i in self.issues if i["number"] == int(path.rsplit("/", 1)[1]))
+            issue.update(kw["json"])
+            return FakeResp(200, issue)
         if method == "POST" and path.endswith("/comments"):
             return FakeResp(201, {"id": 1})
         return FakeResp(404, {"message": "Not Found"})
@@ -505,13 +512,17 @@ def test_github_digest_comments_on_single_issue() -> None:
     assert "📝 Today's orders" in fake2.session.calls[-1]["json"]["body"]
 
 
-def test_github_scan_issue_title() -> None:
-    fake = FakeGitHub()
+def test_github_scan_issue_title_and_closes_the_previous_scan() -> None:
+    old_alert = {"number": 7, "title": "🟢 NAT in the buy zone", "state": "open", "labels": ["alert", "scan"]}
+    fake = FakeGitHub(existing=[old_alert])
     assert gh_notifier(fake).send(Message("🔎 New top 10: +2 / −2", "Top 10: A, B", kind="scan"))
-    created = fake.session.calls[-1]["json"]
+    created = next(c["json"] for c in fake.session.calls if c["method"] == "POST" and c["url"].endswith("/issues"))
     assert created["title"] == "🔎 Weekly scan 2026-12-21: New top 10: +2 / −2" and created["labels"] == ["scan"]
     assert gh_notifier(fake).send(Message("🔎 New top 8 picked", "Top 8: A, B", kind="scan"))
-    assert fake.session.calls[-1]["json"]["title"] == "🔎 Weekly scan 2026-12-21: New top 8 picked"
+    first, second = fake.issues[1], fake.issues[2]
+    assert second["title"] == "🔎 Weekly scan 2026-12-21: New top 8 picked" and second["state"] == "open"
+    assert first["state"] == "closed" and first["state_reason"] == "completed"
+    assert old_alert["state"] == "open", "only weekly-scan issues are closed"
 
 
 # --------------------------------------------------------------------------------------------- wiring
