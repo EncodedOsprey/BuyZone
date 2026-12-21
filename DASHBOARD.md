@@ -1,8 +1,8 @@
 # 📈 BuyZone
 
-**Updated Mon Dec 21, 2:04 PM ET** · prices through Fri Dec 18 · levels for Mon Dec 21
+**Updated Mon Dec 21, 2:07 PM ET** · prices through Fri Dec 18 · levels for Mon Dec 21
 
-🔴 **Market: Risk-off** — Small caps (IWM) are below their 50-day and below their 200-day average; 32% of scanned stocks are above their 50-day. Risk-off: new buy alerts are paused until conditions improve.
+🔴 **Market: Risk-off** — Small caps (IWM) are below their 50-day and below their 200-day average; 32% of scanned stocks are above their 50-day. Risk-off: new buy alerts are paused until conditions improve. (Breadth from the weekly scan.)
 
 IWM $266.81 (−0.8% 1M) · SPY $727.39 (−0.1% 1M) · 32% of stocks above 50-day
 

@@ -1,0 +1,21 @@
+{
+ "schema_version": 1,
+ "updated_at": "2026-12-21T19:07:44Z",
+ "open": [],
+ "pending": [],
+ "closed": [],
+ "summary": {
+  "open": [],
+  "pending": [],
+  "closed_count": 0,
+  "wins": 0,
+  "losses": 0,
+  "win_rate": 0.0,
+  "avg_r": 0.0,
+  "total_r": 0,
+  "profit_factor": null,
+  "expectancy_r": 0.0,
+  "recent": [],
+  "equity_r": []
+ }
+}

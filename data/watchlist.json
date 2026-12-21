@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-21T19:04:50Z",
+ "generated_at": "2026-12-21T19:07:44Z",
  "asof": "2026-12-18",
  "next_session": "2026-12-21",
  "data_source": "yfinance (listings: yahoo)",
@@ -12,7 +12,7 @@
  "market": {
   "regime": "risk_off",
   "label": "Risk-off",
-  "summary": "Small caps (IWM) are below their 50-day and below their 200-day average; 32% of scanned stocks are above their 50-day. Risk-off: new buy alerts are paused until conditions improve.",
+  "summary": "Small caps (IWM) are below their 50-day and below their 200-day average; 32% of scanned stocks are above their 50-day. Risk-off: new buy alerts are paused until conditions improve. (Breadth from the weekly scan.)",
   "breadth_above_sma50_pct": 32.1,
   "benchmarks": {
    "IWM": {
