@@ -118,9 +118,12 @@ def test_notification_env(name: str) -> None:
     for key in SECRETS:
         assert env[key] == f"${{{{ secrets.{key} }}}}", key
     assert env["GITHUB_TOKEN"] == "${{ github.token }}"
-    assert "vars.DASHBOARD_URL" in env["DASHBOARD_URL"]
-    assert "https://github.com/{0}/blob/main/DASHBOARD.md" in env["DASHBOARD_URL"]
-    assert "github.repository" in env["DASHBOARD_URL"]
+    assert env["DASHBOARD_URL"] == "${{ vars.DASHBOARD_URL }}"  # empty unless overridden
+    steps = job(load(name))["steps"]
+    (link,) = [s for s in steps if s.get("name") == "Dashboard link"]
+    install = next(s for s in steps if s.get("name") == "Install")
+    assert steps.index(link) < steps.index(install) and link.get("if") == install.get("if")
+    assert 'echo "PAGES_URL=$pages" >> "$GITHUB_ENV"' in link["run"] and "curl -fsSL" in link["run"]
 
 
 @pytest.mark.parametrize("name", ("eod", "scan", "backtest"))

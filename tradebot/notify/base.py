@@ -122,14 +122,16 @@ class Notifier:
 
 
 def resolve_dashboard_url(cfg: Any = None, env: Mapping[str, str] | None = None) -> str | None:
-    """cfg.notify.dashboard_url -> $DASHBOARD_URL -> GitHub DASHBOARD.md of $GITHUB_REPOSITORY -> None."""
+    """cfg.notify.dashboard_url -> $DASHBOARD_URL -> $PAGES_URL -> GitHub DASHBOARD.md of
+    $GITHUB_REPOSITORY -> None. The workflows set PAGES_URL when the GitHub Pages dashboard is live."""
     env = os.environ if env is None else env
     url = str(getattr(getattr(cfg, "notify", None), "dashboard_url", "") or "").strip()
     if url:
         return url
-    url = env_value(env, "DASHBOARD_URL")
-    if url:
-        return url
+    for key in ("DASHBOARD_URL", "PAGES_URL"):
+        url = env_value(env, key)
+        if url:
+            return url
     repo = env_value(env, "GITHUB_REPOSITORY")
     if repo:
         return f"https://github.com/{repo}/blob/main/DASHBOARD.md"

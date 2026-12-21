@@ -36,7 +36,7 @@ jobs:
       EMAIL_TO: ${{ secrets.EMAIL_TO }}
       EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
       GITHUB_TOKEN: ${{ github.token }}
-      DASHBOARD_URL: ${{ vars.DASHBOARD_URL || format('https://github.com/{0}/blob/main/DASHBOARD.md', github.repository) }}
+      DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}
       PYTHONUNBUFFERED: "1"
     steps:
       # Latest main, not the commit the run was queued at: a run that waited on the state lock
@@ -68,6 +68,13 @@ jobs:
           key: buyzone-cache-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             buyzone-cache-${{ runner.os }}-
+
+      # Alert links open the phone dashboard once GitHub Pages is on (else DASHBOARD.md).
+      - name: Dashboard link
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          pages="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/"
+          if curl -fsSL --max-time 10 -o /dev/null "$pages"; then echo "PAGES_URL=$pages" >> "$GITHUB_ENV"; fi
 
       - name: Install
         if: steps.gate.outputs.run == 'true'

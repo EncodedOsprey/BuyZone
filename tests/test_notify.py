@@ -596,4 +596,7 @@ def test_resolve_dashboard_url_order() -> None:
     assert base.resolve_dashboard_url(cfg_with([]), env) == "https://env.test"
     assert base.resolve_dashboard_url(None, {"GITHUB_REPOSITORY": "o/r"}) == \
         "https://github.com/o/r/blob/main/DASHBOARD.md"
+    pages = {"DASHBOARD_URL": "", "PAGES_URL": "https://o.github.io/r/", "GITHUB_REPOSITORY": "o/r"}
+    assert base.resolve_dashboard_url(None, pages) == "https://o.github.io/r/"
+    assert base.resolve_dashboard_url(None, dict(pages, DASHBOARD_URL="https://env.test")) == "https://env.test"
     assert base.resolve_dashboard_url(None, {}) is None

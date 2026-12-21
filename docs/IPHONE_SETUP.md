@@ -1,7 +1,8 @@
 # 📱 BuyZone on your iPhone
 
-BuyZone runs by itself on GitHub: it scans after every close and checks prices about every
-15 minutes while the market is open. The repo is public, so your phone needs **no GitHub token**.
+BuyZone runs by itself on GitHub: it re-picks the top 10 every Sunday, updates their buy zones
+after every close and checks prices about every 15 minutes while the market is open. The repo is
+public, so your phone needs **no GitHub token**.
 Setup takes about 10 minutes, using Safari and one or two free apps.
 
 1. **A (ntfy push)** is how alerts reach you. Start here.
@@ -53,7 +54,8 @@ tick.
    1. Open <https://github.com/EncodedOsprey/BuyZone/settings/pages>.
    2. Under **Source**, choose **Deploy from a branch**.
    3. Choose **main** and the **/docs** folder, then tap **Save**.
-   4. Wait 1–2 minutes.
+   4. Wait 1–2 minutes. From the next run on, tapping an alert opens this dashboard instead of
+      DASHBOARD.md; nothing else to set.
 2. Open <https://encodedosprey.github.io/BuyZone/> in **Safari**.
 3. Tap **Share** (□↑) → **Add to Home Screen** → **Add**. It now opens full-screen like an app.
 
