@@ -103,6 +103,8 @@ def fetch_nasdaq(get_json: Callable[[str, dict], dict] | None = None, retries: i
                 break
             except Exception as e:  # network / JSON / schema problems -> retry then give up
                 last_err = e
+                if _is_timeout(e):  # blocked cloud IPs (e.g. Actions runners) hang every time:
+                    break           # skip the retries and let load_universe fall back to Yahoo
                 time.sleep(2 * (attempt + 1))
         if last_err is not None:
             raise RuntimeError(f"nasdaq screener failed for {exch}: {last_err}")
@@ -112,9 +114,14 @@ def fetch_nasdaq(get_json: Callable[[str, dict], dict] | None = None, retries: i
     return df
 
 
+def _is_timeout(e: Exception) -> bool:
+    """requests' ConnectTimeout/ReadTimeout, urllib3's ReadTimeoutError and the builtin TimeoutError."""
+    return any("Timeout" in cls.__name__ for cls in type(e).__mro__)
+
+
 def _http_get_json(url: str, params: dict) -> dict:
     import requests
-    r = requests.get(url, params=params, headers=BROWSER_HEADERS, timeout=45)
+    r = requests.get(url, params=params, headers=BROWSER_HEADERS, timeout=(10, 30))
     r.raise_for_status()
     return r.json()
 

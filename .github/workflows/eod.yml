@@ -41,7 +41,7 @@ jobs:
     steps:
       # Latest main, not the commit the run was queued at: a run that waited on the state lock
       # must see the state the previous run pushed.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.ref_name }}
 
@@ -55,13 +55,13 @@ jobs:
             python3 -m tradebot.marketcal --trading-day >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         if: steps.gate.outputs.run == 'true'
         with:
           python-version: "3.12"
           cache: pip
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         if: steps.gate.outputs.run == 'true'
         with:
           path: .cache

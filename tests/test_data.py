@@ -54,6 +54,29 @@ def test_fetch_nasdaq_handles_both_payload_shapes():
     assert set(df["exchange"]) == {"NASDAQ", "NYSE", "AMEX"}
 
 
+def test_fetch_nasdaq_gives_up_at_once_on_a_timeout_but_retries_other_errors(monkeypatch):
+    import requests
+    sleeps: list[float] = []
+    monkeypatch.setattr(un.time, "sleep", sleeps.append)
+    calls: list[str] = []
+
+    def hangs(url, params):
+        calls.append(params["exchange"])
+        raise requests.exceptions.ReadTimeout("read timed out")
+    with pytest.raises(RuntimeError, match="nasdaq screener failed for nasdaq"):
+        un.fetch_nasdaq(get_json=hangs)
+    assert calls == ["nasdaq"] and sleeps == []
+
+    def flaky(url, params):
+        calls.append(params["exchange"])
+        if len(calls) == 1:
+            raise ValueError("bad JSON")
+        return {"data": {"rows": [dict(NASDAQ_ROWS[0], symbol=params["exchange"][:3].upper())]}}
+    calls.clear()
+    assert len(un.fetch_nasdaq(get_json=flaky)) == 3
+    assert calls == ["nasdaq", "nasdaq", "nyse", "amex"] and sleeps == [2]
+
+
 def test_load_universe_falls_back_to_cache(tmp_path):
     df = un.parse_nasdaq_rows([dict(NASDAQ_ROWS[0], symbol=f"T{i}") for i in range(60)], "NASDAQ")
     cache = tmp_path / "universe.csv"

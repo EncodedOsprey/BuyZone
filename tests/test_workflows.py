@@ -69,9 +69,9 @@ def test_expected_workflows_exist_and_parse() -> None:
 @pytest.mark.parametrize("name", ALL)
 def test_python_setup(name: str) -> None:
     doc = load(name)
-    assert steps(doc)[0]["uses"] == "actions/checkout@v4"
+    assert steps(doc)[0]["uses"] == "actions/checkout@v7"
     (setup,) = uses(doc, "actions/setup-python")
-    assert setup["uses"] == "actions/setup-python@v5"
+    assert setup["uses"] == "actions/setup-python@v7"
     assert setup["with"] == {"python-version": "3.12", "cache": "pip"}
     assert "pip install -q -r requirements.txt" in run_text(doc)
 
@@ -126,7 +126,7 @@ def test_notification_env(name: str) -> None:
 @pytest.mark.parametrize("name", ("eod", "scan", "backtest"))
 def test_data_cache_saved_every_run(name: str) -> None:
     (cache,) = uses(load(name), "actions/cache")
-    assert cache["uses"] == "actions/cache@v4" and cache["with"]["path"] == ".cache"
+    assert cache["uses"] == "actions/cache@v6" and cache["with"]["path"] == ".cache"
     key, restore = cache["with"]["key"], cache["with"]["restore-keys"].strip()
     assert "${{ github.run_id }}" in key and key.startswith(restore) and restore.endswith("-")
 

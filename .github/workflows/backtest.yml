@@ -40,16 +40,16 @@ jobs:
     steps:
       # Latest main, not the commit the run was queued at: a run that waited on the state lock
       # must see the state the previous run pushed.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.ref_name }}
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: .cache
           key: buyzone-cache-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
