@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-21T18:56:57Z",
+ "generated_at": "2026-12-21T19:04:50Z",
  "asof": "2026-12-18",
  "next_session": "2026-12-21",
  "data_source": "yfinance (listings: yahoo)",
@@ -13,7 +13,7 @@
   "regime": "risk_off",
   "label": "Risk-off",
   "summary": "Small caps (IWM) are below their 50-day and below their 200-day average; 32% of scanned stocks are above their 50-day. Risk-off: new buy alerts are paused until conditions improve.",
-  "breadth_above_sma50_pct": 31.9,
+  "breadth_above_sma50_pct": 32.1,
   "benchmarks": {
    "IWM": {
     "close": 266.81,
@@ -32,11 +32,11 @@
   }
  },
  "scan": {
-  "run_at": "2026-12-21T18:56:57Z",
+  "run_at": "2026-12-21T19:04:50Z",
   "asof": "2026-12-18",
-  "universe_total": 3765,
-  "in_price_range": 1003,
-  "eligible": 577,
+  "universe_total": 3698,
+  "in_price_range": 980,
+  "eligible": 570,
   "shortlisted": 60,
   "lookback_days": 252,
   "method": "Each stock's last year of daily data is scored against every other eligible $1-$10 stock: momentum (12-1 and 6-1 month returns, market-adjusted momentum, closeness to the 52-week high), trend quality (R², Clenow slope, consistency of up days, moving-average alignment), risk-adjusted return (Sharpe, max drawdown, ulcer index), risk (volatility, lottery-like spikes, gap frequency) and liquidity/accumulation. Those percentile ranks are 75% of the score; business quality (margins, growth, cash runway, dilution, short interest, institutional ownership) is 25%. The top 10 are then diversified (max 3 per sector, 2 per industry, no two stocks >0.75 correlated).",
@@ -47,22 +47,26 @@
    "min_dollar_volume": 2000000
   },
   "excluded_counts": {
-   "illiquid": 340,
+   "illiquid": 325,
    "less than 1 year of trading history": 64,
    "price pinned": 8,
-   "reverse split 1": 8,
+   "reverse split 1": 7,
    "price": 5,
    "no price history": 4,
    "one-day spike > 100% in the last 6 months": 1
   },
   "listing_excluded_counts": {
-   "price > $10": 1512,
-   "warrant/unit/preferred/fund/SPAC": 471,
-   "market cap < $100M or unknown": 433,
-   "price < $1": 219,
-   "not a common-stock symbol": 123
+   "price > $10": 1493,
+   "warrant/unit/preferred/fund/SPAC": 448,
+   "market cap < $100M or unknown": 434,
+   "price < $1": 217,
+   "not a common-stock symbol": 122
   },
   "excluded_examples": [
+   {
+    "ticker": "BDJ",
+    "reason": "fund (closed-end or ETF), not an operating company"
+   },
    {
     "ticker": "AMC",
     "reason": "share count +74% in a year (serial dilution)"
@@ -81,47 +85,47 @@
    }
   ],
   "download_failures": 12,
-  "runtime_s": 242.7
+  "runtime_s": 88.5
  },
  "validation": {
   "months": 12,
-  "top10_avg_monthly_pct": 1.05,
-  "universe_avg_monthly_pct": -0.21,
-  "excess_avg_monthly_pct": 1.26,
+  "top10_avg_monthly_pct": 0.83,
+  "universe_avg_monthly_pct": -0.17,
+  "excess_avg_monthly_pct": 1.0,
   "hit_rate": 0.75,
   "mean_ic": 0.064,
-  "ic_tstat": 1.4,
-  "note": "Ranking edged the sub-$10 field by +1.3%/month (9/12 months) - promising, not proven; following the bot's entry alerts lagged buying right away by 1.4% per pick-month (filled 93% of the time at 1.5% above the next-day open, mostly breakouts); signal trades +0.10R each vs +0.03R for random timing (p=0.15).",
+  "ic_tstat": 1.39,
+  "note": "Ranking edged the sub-$10 field by +1.0%/month (9/12 months) - promising, not proven; following the bot's entry alerts lagged buying right away by 1.4% per pick-month (filled 94% of the time at 1.5% above the next-day open, mostly breakouts); signal trades +0.07R each vs +0.03R for random timing (p=0.28).",
   "details": {
    "method": "Monthly walk-forward: at each month-end the ranking was rebuilt from data up to that day only (point-in-time $1-$10 price, liquidity and history filters), the top 10 picked with the live diversification rules, then held 21 sessions and compared with every other eligible stock and IWM.",
    "horizon_days": 21,
-   "universe_size": 3141,
-   "avg_eligible": 532,
+   "universe_size": 3076,
+   "avg_eligible": 523,
    "iwm_avg_fwd_pct": 0.99,
-   "universe_avg_fwd_pct": -0.21,
-   "excess_tstat": 0.53,
+   "universe_avg_fwd_pct": -0.17,
+   "excess_tstat": 0.42,
    "months_beat_universe": 9,
    "months_beat_iwm": 6,
-   "cum_picks_pct": 8.45,
-   "cum_universe_pct": -5.21,
+   "cum_picks_pct": 5.59,
+   "cum_universe_pct": -4.8,
    "cum_iwm_pct": 10.86,
-   "top_decile_avg_fwd_pct": 1.1,
-   "bottom_decile_avg_fwd_pct": -0.53,
+   "top_decile_avg_fwd_pct": 1.19,
+   "bottom_decile_avg_fwd_pct": -0.67,
    "ic_positive_pct": 67.0,
    "hit_rate_pct": 60.0,
    "patience": {
     "pick_months": 120,
-    "fill_rate_pct": 93.0,
-    "pullback_fills": 64,
+    "fill_rate_pct": 94.0,
+    "pullback_fills": 65,
     "breakout_fills": 48,
-    "buy_now_avg_ret_pct": 0.61,
-    "follow_alerts_avg_ret_pct": -0.79,
-    "advantage_pct": -1.4,
-    "advantage_tstat": -2.37,
+    "buy_now_avg_ret_pct": 0.41,
+    "follow_alerts_avg_ret_pct": -0.98,
+    "advantage_pct": -1.39,
+    "advantage_tstat": -2.33,
     "note": "Each month's picks: buy at the next open vs. wait for the bot's first buy-zone or breakout fill (cash if none); both sold after 21 sessions.",
-    "avg_discount_pct": -1.52,
-    "filled_alert_avg_ret_pct": -0.85,
-    "filled_now_avg_ret_pct": 0.75,
+    "avg_discount_pct": -1.49,
+    "filled_alert_avg_ret_pct": -1.04,
+    "filled_now_avg_ret_pct": 0.52,
     "missed_now_avg_ret_pct": -1.38
    },
    "caveats": [
@@ -133,55 +137,55 @@
    "signals": {
     "summary": {
      "trades": 189,
-     "win_rate": 0.4021,
-     "avg_r": 0.102,
-     "total_r": 19.2853,
-     "profit_factor": 1.1719,
-     "avg_bars": 6.5767,
+     "win_rate": 0.3915,
+     "avg_r": 0.0748,
+     "total_r": 14.1402,
+     "profit_factor": 1.1244,
+     "avg_bars": 6.5608,
      "exits": {
-      "stop": 84,
-      "target_gap": 19,
+      "stop": 85,
+      "target_gap": 18,
       "time": 19,
-      "target": 41,
-      "stop_gap": 26
+      "target": 40,
+      "stop_gap": 27
      }
     },
     "by_setup": {
      "pullback": {
       "trades": 115,
-      "win_rate": 0.3565,
-      "avg_r": 0.1012,
-      "total_r": 11.6346,
-      "profit_factor": 1.1668
+      "win_rate": 0.3391,
+      "avg_r": 0.0599,
+      "total_r": 6.8892,
+      "profit_factor": 1.0973
      },
      "breakout": {
       "trades": 74,
       "win_rate": 0.473,
-      "avg_r": 0.1034,
-      "total_r": 7.6507,
-      "profit_factor": 1.1802
+      "avg_r": 0.098,
+      "total_r": 7.251,
+      "profit_factor": 1.1692
      }
     },
     "random": {
      "trials": 300,
-     "avg_r_mean": 0.0282,
-     "avg_r_p05": -0.0837,
-     "avg_r_p95": 0.1404,
+     "avg_r_mean": 0.0338,
+     "avg_r_p05": -0.0787,
+     "avg_r_p95": 0.1407,
      "risk_atr": 1.5226,
      "k": 189,
-     "k_realized_mean": 187.49,
+     "k_realized_mean": 187.52,
      "k_realized_min": 185,
-     "complete_trials_pct": 7.0,
-     "strategy_avg_r": 0.102,
-     "edge_r": 0.0739,
-     "p_value": 0.1528,
-     "percentile": 85.0
+     "complete_trials_pct": 7.7,
+     "strategy_avg_r": 0.0748,
+     "edge_r": 0.041,
+     "p_value": 0.2791,
+     "percentile": 72.3333
     }
    },
    "rows": [
     {
      "date": "2025-11-28",
-     "n_eligible": 526,
+     "n_eligible": 514,
      "picks": [
       "LYG",
       "BBD",
@@ -195,13 +199,13 @@
       "NAT"
      ],
      "picks_fwd_pct": 0.13,
-     "universe_fwd_pct": -0.48,
+     "universe_fwd_pct": -0.44,
      "iwm_fwd_pct": 0.04,
-     "ic": 0.08
+     "ic": 0.077
     },
     {
      "date": "2025-12-31",
-     "n_eligible": 521,
+     "n_eligible": 511,
      "picks": [
       "LYG",
       "FSM",
@@ -215,73 +219,73 @@
       "NAT"
      ],
      "picks_fwd_pct": 14.19,
-     "universe_fwd_pct": 6.65,
+     "universe_fwd_pct": 6.73,
      "iwm_fwd_pct": 6.51,
-     "ic": 0.066
+     "ic": 0.064
     },
     {
      "date": "2026-01-30",
-     "n_eligible": 502,
+     "n_eligible": 494,
      "picks": [
       "LYG",
       "BBD",
       "MFG",
       "AQN",
-      "GGN",
       "MTA",
       "GGB",
       "NAT",
       "TGB",
+      "AEG",
       "GROY"
      ],
-     "picks_fwd_pct": 3.81,
-     "universe_fwd_pct": -3.16,
+     "picks_fwd_pct": 2.26,
+     "universe_fwd_pct": -3.14,
      "iwm_fwd_pct": -0.16,
-     "ic": 0.219
+     "ic": 0.209
     },
     {
      "date": "2026-02-27",
-     "n_eligible": 518,
+     "n_eligible": 510,
      "picks": [
       "BBD",
       "NAT",
       "LYG",
+      "ABEV",
       "MTA",
       "AQN",
       "GGB",
       "TGB",
-      "GGN",
       "GROY",
       "MFG"
      ],
-     "picks_fwd_pct": -17.14,
-     "universe_fwd_pct": -10.08,
+     "picks_fwd_pct": -17.12,
+     "universe_fwd_pct": -10.06,
      "iwm_fwd_pct": -8.18,
-     "ic": -0.021
+     "ic": -0.017
     },
     {
      "date": "2026-03-31",
-     "n_eligible": 567,
+     "n_eligible": 558,
      "picks": [
       "NAT",
       "HAFN",
       "DHC",
       "NOK",
       "RLAY",
-      "UGP",
       "BBD",
+      "UGP",
       "SB",
       "LYG",
-      "GGN"
+      "ABEV"
      ],
-     "picks_fwd_pct": 15.09,
-     "universe_fwd_pct": 12.45,
+     "picks_fwd_pct": 15.11,
+     "universe_fwd_pct": 12.54,
      "iwm_fwd_pct": 12.08,
      "ic": -0.163
     },
     {
      "date": "2026-04-30",
-     "n_eligible": 524,
+     "n_eligible": 516,
      "picks": [
       "BTE",
       "HAFN",
@@ -291,22 +295,22 @@
       "SB",
       "DHC",
       "TDAY",
-      "BBD",
-      "GGN"
+      "BORR",
+      "BBD"
      ],
-     "picks_fwd_pct": -3.69,
-     "universe_fwd_pct": 8.39,
+     "picks_fwd_pct": -4.84,
+     "universe_fwd_pct": 8.6,
      "iwm_fwd_pct": 3.96,
-     "ic": -0.208
+     "ic": -0.217
     },
     {
      "date": "2026-05-29",
-     "n_eligible": 527,
+     "n_eligible": 517,
      "picks": [
       "BTE",
       "TDAY",
-      "UGP",
       "HAFN",
+      "UGP",
       "NAT",
       "RIG",
       "GGB",
@@ -315,13 +319,13 @@
       "SB"
      ],
      "picks_fwd_pct": -1.99,
-     "universe_fwd_pct": -2.32,
+     "universe_fwd_pct": -2.04,
      "iwm_fwd_pct": 3.7,
-     "ic": 0.142
+     "ic": 0.145
     },
     {
      "date": "2026-06-30",
-     "n_eligible": 535,
+     "n_eligible": 525,
      "picks": [
       "DHC",
       "BTE",
@@ -335,13 +339,13 @@
       "SB"
      ],
      "picks_fwd_pct": 10.31,
-     "universe_fwd_pct": -3.67,
+     "universe_fwd_pct": -3.61,
      "iwm_fwd_pct": -2.62,
      "ic": 0.036
     },
     {
      "date": "2026-07-31",
-     "n_eligible": 542,
+     "n_eligible": 530,
      "picks": [
       "DHC",
       "NAT",
@@ -355,16 +359,16 @@
       "UGP"
      ],
      "picks_fwd_pct": -5.41,
-     "universe_fwd_pct": 8.06,
+     "universe_fwd_pct": 7.67,
      "iwm_fwd_pct": 0.94,
-     "ic": -0.087
+     "ic": -0.081
     },
     {
      "date": "2026-08-31",
-     "n_eligible": 500,
+     "n_eligible": 492,
      "picks": [
-      "NAT",
       "GGB",
+      "NAT",
       "AEG",
       "SB",
       "LILAK",
@@ -375,13 +379,13 @@
       "DHC"
      ],
      "picks_fwd_pct": 0.0,
-     "universe_fwd_pct": -6.94,
+     "universe_fwd_pct": -6.98,
      "iwm_fwd_pct": -5.21,
-     "ic": 0.219
+     "ic": 0.218
     },
     {
      "date": "2026-09-30",
-     "n_eligible": 564,
+     "n_eligible": 554,
      "picks": [
       "NAT",
       "UGP",
@@ -395,13 +399,13 @@
       "DHC"
      ],
      "picks_fwd_pct": -0.13,
-     "universe_fwd_pct": -5.08,
+     "universe_fwd_pct": -5.13,
      "iwm_fwd_pct": 2.2,
-     "ic": 0.266
+     "ic": 0.273
     },
     {
      "date": "2026-10-30",
-     "n_eligible": 568,
+     "n_eligible": 558,
      "picks": [
       "NAT",
       "SB",
@@ -415,9 +419,9 @@
       "GGB"
      ],
      "picks_fwd_pct": -2.6,
-     "universe_fwd_pct": -6.31,
+     "universe_fwd_pct": -6.21,
      "iwm_fwd_pct": -1.36,
-     "ic": 0.223
+     "ic": 0.222
     }
    ]
   }
@@ -426,19 +430,19 @@
   {
    "ticker": "NAT",
    "name": "Nordic American Tankers Limited",
-   "sector": "Unknown",
-   "industry": "Unknown",
+   "sector": "Energy",
+   "industry": "Oil & Gas Midstream",
    "exchange": "NYSE",
-   "market_cap": 1455785728.0,
+   "market_cap": 1453668224.0,
    "rank": 1,
-   "score": 82.6,
-   "technical_score": 88.3,
+   "score": 82.7,
+   "technical_score": 88.5,
    "fundamental_score": 65.4,
    "score_breakdown": {
-    "momentum": 91.6,
+    "momentum": 91.7,
     "trend": 96.7,
-    "risk_adjusted": 95.3,
-    "risk": 72.7,
+    "risk_adjusted": 95.6,
+    "risk": 73.2,
     "liquidity": 76.8,
     "fundamentals": 65.4
    },
@@ -737,20 +741,20 @@
   {
    "ticker": "INN",
    "name": "Summit Hotel Properties, Inc.",
-   "sector": "Unknown",
-   "industry": "Unknown",
+   "sector": "Real Estate",
+   "industry": "REIT - Hotel & Motel",
    "exchange": "NYSE",
-   "market_cap": 1027350720.0,
+   "market_cap": 1029579200.0,
    "rank": 2,
-   "score": 80.2,
-   "technical_score": 87.6,
+   "score": 80.3,
+   "technical_score": 87.7,
    "fundamental_score": 58.3,
    "score_breakdown": {
-    "momentum": 93.6,
+    "momentum": 93.5,
     "trend": 89.7,
-    "risk_adjusted": 96.7,
-    "risk": 87.1,
-    "liquidity": 61.0,
+    "risk_adjusted": 97.0,
+    "risk": 87.7,
+    "liquidity": 60.8,
     "fundamentals": 58.3
    },
    "metrics": {
@@ -1035,20 +1039,20 @@
   {
    "ticker": "HAFN",
    "name": "Hafnia Limited",
-   "sector": "Unknown",
-   "industry": "Unknown",
+   "sector": "Industrials",
+   "industry": "Marine Shipping",
    "exchange": "NYSE",
-   "market_cap": 4603848192.0,
+   "market_cap": 4603794432.0,
    "rank": 3,
-   "score": 79.9,
-   "technical_score": 86.9,
+   "score": 80.0,
+   "technical_score": 87.0,
    "fundamental_score": 59.2,
    "score_breakdown": {
-    "momentum": 92.6,
+    "momentum": 92.7,
     "trend": 95.9,
-    "risk_adjusted": 95.4,
-    "risk": 76.0,
-    "liquidity": 62.8,
+    "risk_adjusted": 95.7,
+    "risk": 76.5,
+    "liquidity": 62.6,
     "fundamentals": 59.2
    },
    "metrics": {
@@ -1321,20 +1325,20 @@
   {
    "ticker": "SB",
    "name": "Safe Bulkers, Inc.",
-   "sector": "Unknown",
-   "industry": "Unknown",
+   "sector": "Industrials",
+   "industry": "Marine Shipping",
    "exchange": "NYSE",
-   "market_cap": 942096384.0,
+   "market_cap": 940649088.0,
    "rank": 4,
-   "score": 79.1,
-   "technical_score": 86.8,
+   "score": 79.2,
+   "technical_score": 86.9,
    "fundamental_score": 56.2,
    "score_breakdown": {
     "momentum": 94.1,
     "trend": 96.5,
-    "risk_adjusted": 97.8,
-    "risk": 75.7,
-    "liquidity": 55.8,
+    "risk_adjusted": 98.0,
+    "risk": 76.3,
+    "liquidity": 55.5,
     "fundamentals": 56.2
    },
    "metrics": {
@@ -1630,20 +1634,20 @@
   {
    "ticker": "PDM",
    "name": "Piedmont Realty Trust, Inc.",
-   "sector": "Unknown",
-   "industry": "Unknown",
+   "sector": "Real Estate",
+   "industry": "REIT - Office",
    "exchange": "NYSE",
-   "market_cap": 1162713728.0,
+   "market_cap": 1160856320.0,
    "rank": 5,
    "score": 78.9,
-   "technical_score": 87.5,
+   "technical_score": 87.6,
    "fundamental_score": 53.0,
    "score_breakdown": {
     "momentum": 88.9,
-    "trend": 83.7,
-    "risk_adjusted": 91.3,
-    "risk": 94.1,
-    "liquidity": 78.1,
+    "trend": 83.8,
+    "risk_adjusted": 91.5,
+    "risk": 94.5,
+    "liquidity": 77.9,
     "fundamentals": 53.0
    },
    "metrics": {
@@ -1932,20 +1936,20 @@
   {
    "ticker": "BHC",
    "name": "Bausch Health Companies Inc.",
-   "sector": "Unknown",
-   "industry": "Unknown",
+   "sector": "Healthcare",
+   "industry": "Drug Manufacturers - Specialty & Generic",
    "exchange": "NYSE",
-   "market_cap": 3237406976.0,
+   "market_cap": 3228050432.0,
    "rank": 6,
-   "score": 78.6,
+   "score": 78.7,
    "technical_score": 83.8,
    "fundamental_score": 63.1,
    "score_breakdown": {
     "momentum": 92.5,
-    "trend": 90.1,
-    "risk_adjusted": 73.1,
-    "risk": 68.3,
-    "liquidity": 87.5,
+    "trend": 90.2,
+    "risk_adjusted": 73.4,
+    "risk": 68.7,
+    "liquidity": 87.4,
     "fundamentals": 63.1
    },
    "metrics": {
@@ -2217,20 +2221,20 @@
   {
    "ticker": "PLX",
    "name": "Protalix BioTherapeutics, Inc.",
-   "sector": "Unknown",
-   "industry": "Unknown",
+   "sector": "Healthcare",
+   "industry": "Biotechnology",
    "exchange": "AMEX",
-   "market_cap": 301861728.0,
+   "market_cap": 301440128.0,
    "rank": 7,
-   "score": 78.1,
-   "technical_score": 82.6,
+   "score": 78.2,
+   "technical_score": 82.7,
    "fundamental_score": 64.6,
    "score_breakdown": {
     "momentum": 96.2,
     "trend": 94.5,
-    "risk_adjusted": 83.8,
-    "risk": 68.2,
-    "liquidity": 52.4,
+    "risk_adjusted": 84.1,
+    "risk": 68.7,
+    "liquidity": 52.5,
     "fundamentals": 64.6
    },
    "metrics": {
@@ -2511,20 +2515,20 @@
   {
    "ticker": "GTN",
    "name": "Gray Media, Inc.",
-   "sector": "Unknown",
-   "industry": "Unknown",
+   "sector": "Communication Services",
+   "industry": "Broadcasting",
    "exchange": "NYSE",
-   "market_cap": 760539712.0,
+   "market_cap": 762599360.0,
    "rank": 8,
-   "score": 77.9,
+   "score": 78.0,
    "technical_score": 80.8,
    "fundamental_score": 69.3,
    "score_breakdown": {
-    "momentum": 90.9,
+    "momentum": 90.8,
     "trend": 91.8,
-    "risk_adjusted": 81.0,
-    "risk": 59.0,
-    "liquidity": 67.5,
+    "risk_adjusted": 81.3,
+    "risk": 59.2,
+    "liquidity": 67.4,
     "fundamentals": 69.3
    },
    "metrics": {
@@ -2784,20 +2788,20 @@
   {
    "ticker": "SWIM",
    "name": "Latham Group, Inc.",
-   "sector": "Unknown",
-   "industry": "Unknown",
+   "sector": "Industrials",
+   "industry": "Building Products & Equipment",
    "exchange": "NASDAQ",
-   "market_cap": 1012654912.0,
+   "market_cap": 1010299840.0,
    "rank": 9,
    "score": 77.9,
-   "technical_score": 83.2,
+   "technical_score": 83.3,
    "fundamental_score": 61.8,
    "score_breakdown": {
     "momentum": 91.2,
-    "trend": 87.0,
-    "risk_adjusted": 87.5,
-    "risk": 67.7,
-    "liquidity": 71.8,
+    "trend": 87.2,
+    "risk_adjusted": 87.7,
+    "risk": 68.2,
+    "liquidity": 71.7,
     "fundamentals": 61.8
    },
    "metrics": {
@@ -3062,55 +3066,60 @@
    ]
   },
   {
-   "ticker": "BDJ",
-   "name": "BlackRock Enhanced Equity Dividend Trust",
-   "sector": "Unknown",
-   "industry": "Unknown",
-   "exchange": "NYSE",
-   "market_cap": 1435039104.0,
+   "ticker": "MRVI",
+   "name": "Maravai LifeSciences Holdings, Inc.",
+   "sector": "Healthcare",
+   "industry": "Biotechnology",
+   "exchange": "NASDAQ",
+   "market_cap": 2171786496.0,
    "rank": 10,
-   "score": 77.4,
-   "technical_score": 84.4,
-   "fundamental_score": 56.2,
+   "score": 76.2,
+   "technical_score": 83.3,
+   "fundamental_score": 55.0,
    "score_breakdown": {
-    "momentum": 87.8,
-    "trend": 89.4,
-    "risk_adjusted": 97.2,
-    "risk": 97.8,
-    "liquidity": 40.7,
-    "fundamentals": 56.2
+    "momentum": 96.1,
+    "trend": 93.9,
+    "risk_adjusted": 92.3,
+    "risk": 41.2,
+    "liquidity": 73.3,
+    "fundamentals": 55.0
    },
    "metrics": {
-    "ret_1y_pct": 9.3,
-    "ret_6m_pct": 2.6,
-    "ret_3m_pct": -2.3,
-    "ret_1m_pct": -1.4,
-    "vol_ann_pct": 13.9,
-    "max_dd_pct": -12.3,
-    "sharpe": 0.64,
-    "dollar_vol_med": 3963844,
-    "pct_from_52w_high": -6.4,
-    "beta": 0.49,
-    "rs_3m_pct": 3.9
+    "ret_1y_pct": 137.9,
+    "ret_6m_pct": 56.8,
+    "ret_3m_pct": 14.8,
+    "ret_1m_pct": 11.5,
+    "vol_ann_pct": 68.2,
+    "max_dd_pct": -29.6,
+    "sharpe": 1.27,
+    "dollar_vol_med": 15214818,
+    "pct_from_52w_high": -12.6,
+    "beta": 1.44,
+    "rs_3m_pct": 21.0
    },
    "fundamentals": {
-    "revenue_growth_pct": -19.8,
-    "profit_margin_pct": 745.9,
-    "operating_margin_pct": 63.1,
-    "shares_change_1y_pct": 0.0,
-    "short_pct_float": 0.2,
-    "inst_pct": 18.1,
-    "cash": 869638.0,
-    "debt": 0.0,
-    "fundamental_score": 56.2
+    "revenue_growth_pct": 10.1,
+    "profit_margin_pct": -30.8,
+    "operating_margin_pct": -24.2,
+    "debt_to_equity": 66.4,
+    "shares_change_1y_pct": -59.2,
+    "short_pct_float": 10.5,
+    "inst_pct": 101.2,
+    "analyst_target": 9.64,
+    "analysts": 7.0,
+    "cash": 73023000.0,
+    "debt": 225896992.0,
+    "cash_runway_years": 14.3,
+    "fundamental_score": 55.0
    },
    "highlights": [
-    "+9% over the last year; top 12% momentum",
-    "Profitable (operating margin 63%)"
+    "+138% over the last year; top 4% momentum",
+    "Smooth, steady trend (R² 0.82)",
+    "Above rising 50- and 200-day averages",
+    "Buying back stock (-59% shares in 1y)",
+    "Institutions own 101%"
    ],
-   "flags": [
-    "Revenue shrinking -20% y/y"
-   ],
+   "flags": [],
    "setup": {
     "asof": "2026-12-18",
     "regime": "neutral",
@@ -3118,44 +3127,86 @@
     "tradeable": false,
     "earnings_blackout": false,
     "reasons": [
-     "Buy zone $7.88–$7.99 where 1 supports line up: 200-day average $7.94.",
-     "Neutral (trend strength 67%). Limit entry $7.95, stop $7.73 (2.8% risk), targets $8.39 / $8.61.",
-     "Nearest resistance $8.21 (50-day average overhead) = 1.2R of upside."
+     "Buy zone $7.01–$7.57 where 8 supports line up: VWAP from the Jun 23 low $7.18, 50-day average $7.35, old high Jul 23 (now support) $7.44, old high Sep 17 (now support) $7.51.",
+     "Neutral (trend strength 67%). Limit entry $7.34, stop $6.62 (9.8% risk), targets $8.78 / $9.50.",
+     "Nearest resistance $8.62 (swing high Oct 29) = 1.8R of upside."
     ],
     "warnings": [
      "Market is risk-off: new buys paused."
     ],
-    "close": 8.01,
-    "atr": 0.1647,
-    "zone_low": 7.88,
-    "zone_high": 7.99,
-    "entry": 7.95,
-    "stop": 7.73,
-    "target1": 8.39,
-    "target2": 8.61,
-    "risk_per_share": 0.22,
+    "close": 8.23,
+    "atr": 0.5174,
+    "zone_low": 7.01,
+    "zone_high": 7.57,
+    "entry": 7.34,
+    "stop": 6.62,
+    "target1": 8.78,
+    "target2": 9.5,
+    "risk_per_share": 0.72,
     "trend_strength": 0.67,
     "reward_risk": 2.0,
-    "rr_to_resistance": 1.19,
-    "distance_to_zone_pct": 0.25,
-    "signal_score": 33.9,
+    "rr_to_resistance": 1.78,
+    "distance_to_zone_pct": 8.02,
+    "signal_score": 56.7,
     "confluence": [
      {
-      "price": 7.9366,
-      "kind": "SMA200",
+      "price": 7.175,
+      "kind": "AVWAP_LOW",
+      "weight": 1.5,
+      "note": "VWAP from the Jun 23 low"
+     },
+     {
+      "price": 7.3533,
+      "kind": "SMA50",
+      "weight": 1.5,
+      "note": "50-day average"
+     },
+     {
+      "price": 7.44,
+      "kind": "BREAKOUT_RETEST",
       "weight": 1.25,
-      "note": "200-day average"
+      "note": "old high Jul 23 (now support)"
+     },
+     {
+      "price": 7.515,
+      "kind": "BREAKOUT_RETEST",
+      "weight": 1.25,
+      "note": "old high Sep 17 (now support)"
+     },
+     {
+      "price": 7.2524,
+      "kind": "AVWAP_SWING",
+      "weight": 1.0,
+      "note": "VWAP from the Dec 11 swing low"
+     },
+     {
+      "price": 7.3379,
+      "kind": "EMA20",
+      "weight": 1.0,
+      "note": "20-day EMA"
+     },
+     {
+      "price": 7.4821,
+      "kind": "POC",
+      "weight": 0.93,
+      "note": "heaviest-volume price (POC)"
+     },
+     {
+      "price": 7.0631,
+      "kind": "HVN",
+      "weight": 0.91,
+      "note": "high-volume node"
      }
     ],
     "resistance": [
      {
-      "price": 8.2124,
-      "kind": "SMA50",
+      "price": 8.62,
+      "kind": "SWING_HIGH",
       "weight": 1.0,
-      "note": "50-day average overhead"
+      "note": "swing high Oct 29"
      },
      {
-      "price": 8.5551,
+      "price": 9.42,
       "kind": "HIGH_52W",
       "weight": 1.5,
       "note": "52-week high"
@@ -3163,198 +3214,199 @@
     ],
     "breakout": null,
     "indicators": {
-     "rsi2": 77.1293,
-     "rsi14": 42.9472,
-     "ema20": 8.1473,
-     "sma50": 8.2124,
-     "sma200": 7.9366,
-     "atr_pct": 2.0564,
-     "avg_vol50": 520224.0,
-     "vol_ratio5": 1.832,
-     "rs_63d": 0.0392,
-     "high_55d": 8.5551,
-     "high_52w": 8.5551,
-     "updown_vol": 0.8948
+     "rsi2": 97.5983,
+     "rsi14": 62.1663,
+     "ema20": 7.3379,
+     "sma50": 7.3533,
+     "sma200": 5.9059,
+     "atr_pct": 6.2862,
+     "avg_vol50": 2178438.0,
+     "vol_ratio5": 1.0021,
+     "rs_63d": 0.2098,
+     "high_55d": 8.74,
+     "high_52w": 9.42,
+     "updown_vol": 1.0796
     }
    },
    "position": {
-    "shares": 251,
-    "cost": 1995.45,
-    "risk_dollars": 55.22,
-    "pct_of_account": 20.0
+    "shares": 138,
+    "cost": 1012.92,
+    "risk_dollars": 99.36,
+    "pct_of_account": 10.1
    },
    "backtest": {
-    "trades": 15,
-    "win_rate": 0.267,
-    "avg_r": -0.17,
-    "expectancy_r": -0.17,
-    "profit_factor": 0.65,
-    "avg_hold_days": 8.5,
-    "strategy_return_pct": -5.1,
-    "buy_hold_pct": 9.3,
-    "random_entry_pctile": 26.6667,
+    "trades": 24,
+    "win_rate": 0.292,
+    "avg_r": -0.16,
+    "expectancy_r": -0.16,
+    "profit_factor": 0.76,
+    "avg_hold_days": 4.5,
+    "strategy_return_pct": -28.3,
+    "buy_hold_pct": 137.9,
+    "random_entry_pctile": 1.3333,
     "details": {
      "window": {
       "start": "2025-12-17",
       "end": "2026-12-18"
      },
-     "total_r": -2.55,
-     "account_return_pct": -1.0,
-     "max_consec_losses": 7,
+     "total_r": -3.95,
+     "account_return_pct": -3.0,
+     "max_consec_losses": 5,
      "exits": {
-      "target": 3,
-      "stop": 9,
-      "time": 3
+      "target": 6,
+      "stop": 15,
+      "time": 1,
+      "stop_gap": 2
      },
-     "random_avg_r": -0.0032,
-     "edge_r": -0.1667,
-     "p_value": 0.7342,
+     "random_avg_r": 0.1984,
+     "edge_r": -0.3631,
+     "p_value": 0.9867,
      "open_trade": null,
      "recent_trades": [
       {
-       "setup": "breakout",
-       "entry_date": "2026-07-06",
-       "exit_date": "2026-07-27",
-       "entry": 8.1422,
-       "exit": 8.1146,
-       "r": -0.1811,
-       "reason": "time"
-      },
-      {
        "setup": "pullback",
-       "entry_date": "2026-07-28",
-       "exit_date": "2026-07-31",
-       "entry": 8.0821,
-       "exit": 8.2576,
-       "r": 1.5654,
+       "entry_date": "2026-09-18",
+       "exit_date": "2026-10-05",
+       "entry": 7.0105,
+       "exit": 8.1877,
+       "r": 1.9283,
        "reason": "target"
       },
       {
-       "setup": "breakout",
-       "entry_date": "2026-08-03",
-       "exit_date": "2026-08-24",
-       "entry": 8.2924,
-       "exit": 8.2505,
-       "r": -0.2942,
-       "reason": "time"
-      },
-      {
        "setup": "pullback",
-       "entry_date": "2026-09-09",
-       "exit_date": "2026-09-30",
-       "entry": 8.2423,
-       "exit": 8.0279,
-       "r": -1.0596,
+       "entry_date": "2026-10-07",
+       "exit_date": "2026-10-08",
+       "entry": 7.6414,
+       "exit": 7.0095,
+       "r": -1.0169,
        "reason": "stop"
       },
       {
        "setup": "pullback",
-       "entry_date": "2026-10-30",
+       "entry_date": "2026-10-12",
+       "exit_date": "2026-10-12",
+       "entry": 7.3911,
+       "exit": 7.0095,
+       "r": -1.0284,
+       "reason": "stop"
+      },
+      {
+       "setup": "pullback",
+       "entry_date": "2026-11-02",
        "exit_date": "2026-11-05",
-       "entry": 8.2624,
-       "exit": 8.1178,
-       "r": -1.0921,
+       "entry": 7.6414,
+       "exit": 6.8397,
+       "r": -1.2307,
+       "reason": "stop_gap"
+      },
+      {
+       "setup": "pullback",
+       "entry_date": "2026-11-13",
+       "exit_date": "2026-11-25",
+       "entry": 7.5613,
+       "exit": 6.68,
+       "r": -1.0115,
        "reason": "stop"
       }
      ],
      "note": "In-sample: this stock was picked *because* it did well this year, so treat these numbers as a sanity check; the walk-forward test is the honest one."
     }
    },
-   "earnings_date": null,
-   "chart": "reports/charts/BDJ.png",
-   "last_close": 8.01,
-   "prev_close": 7.9,
-   "chg_1d_pct": 1.39,
+   "earnings_date": "2027-02-24",
+   "chart": "reports/charts/MRVI.png",
+   "last_close": 8.23,
+   "prev_close": 8.07,
+   "chg_1d_pct": 1.98,
    "asof": "2026-12-18",
    "spark": [
-    8.2132,
-    8.0679,
-    8.1106,
-    8.0337,
-    8.0679,
-    8.0423,
-    7.9824,
-    8.0764,
-    8.0423,
-    8.0935,
-    8.1961,
-    8.2046,
-    8.1961,
-    8.1534,
-    8.2067,
-    8.1637,
-    8.1551,
-    8.2239,
-    8.2755,
-    8.2325,
-    8.1723,
-    8.2325,
-    8.2755,
-    8.2325,
-    8.3357,
-    8.2583,
-    8.2583,
-    8.1895,
-    8.3701,
-    8.1293,
-    8.1637,
-    8.3357,
-    8.3185,
-    8.3873,
-    8.3271,
-    8.3548,
-    8.3289,
-    8.1297,
-    8.1211,
-    7.9219,
-    7.818,
-    7.9479,
-    8.0258,
-    8.1557,
-    8.3375,
-    8.3548,
-    8.4328,
-    8.4674,
-    8.4154,
-    8.4956,
-    8.4758,
-    8.4164,
-    8.3669,
-    8.258,
-    8.19,
-    8.03,
-    7.85,
-    7.82,
+    7.6,
+    7.63,
+    7.65,
+    7.66,
+    7.5,
     7.9,
-    8.01
+    8.52,
+    7.85,
+    7.43,
+    7.21,
+    7.44,
+    7.06,
+    6.53,
+    6.55,
+    7.07,
+    6.79,
+    6.99,
+    7.2,
+    7.57,
+    7.07,
+    7.32,
+    7.58,
+    8.26,
+    8.5,
+    8.46,
+    7.81,
+    7.19,
+    7.45,
+    7.72,
+    6.98,
+    7.52,
+    8.02,
+    7.86,
+    7.7,
+    7.68,
+    7.54,
+    7.4,
+    7.28,
+    7.38,
+    7.19,
+    6.98,
+    7.38,
+    7.06,
+    6.865,
+    6.93,
+    7.15,
+    6.88,
+    7.56,
+    7.56,
+    7.65,
+    7.54,
+    7.55,
+    7.14,
+    6.62,
+    6.48,
+    6.57,
+    6.83,
+    7.51,
+    8.07,
+    8.23
    ]
   }
  ],
  "alternates": [
   {
+   "ticker": "BDJ",
+   "name": "BlackRock Enhanced Equity Dividend Trust",
+   "rank": 10,
+   "score": 77.4,
+   "sector": "Financial Services",
+   "last_close": 8.01,
+   "skipped": "fund (closed-end or ETF), not an operating company"
+  },
+  {
    "ticker": "PANL",
    "name": "Pangaea Logistics Solutions Ltd.",
    "rank": 11,
    "score": 77.3,
-   "sector": "Unknown",
+   "sector": "Industrials",
    "last_close": 9.06,
-   "skipped": null
-  },
-  {
-   "ticker": "MRVI",
-   "name": "Maravai LifeSciences Holdings, Inc.",
-   "rank": 12,
-   "score": 76.1,
-   "sector": "Unknown",
-   "last_close": 8.23,
-   "skipped": null
+   "skipped": "sector cap (Industrials)"
   },
   {
    "ticker": "IRWD",
    "name": "Ironwood Pharmaceuticals, Inc.",
    "rank": 13,
    "score": 75.2,
-   "sector": "Unknown",
+   "sector": "Healthcare",
    "last_close": 6.28,
    "skipped": null
   },
@@ -3362,8 +3414,8 @@
    "ticker": "CTKB",
    "name": "Cytek Biosciences, Inc.",
    "rank": 14,
-   "score": 75.0,
-   "sector": "Unknown",
+   "score": 75.1,
+   "sector": "Healthcare",
    "last_close": 6.74,
    "skipped": null
   },
@@ -3371,8 +3423,8 @@
    "ticker": "YMM",
    "name": "Full Truck Alliance Co. Ltd.",
    "rank": 15,
-   "score": 74.3,
-   "sector": "Unknown",
+   "score": 74.5,
+   "sector": "Technology",
    "last_close": 9.42,
    "skipped": null
   },
@@ -3380,8 +3432,8 @@
    "ticker": "ACCO",
    "name": "Acco Brands Corporation",
    "rank": 16,
-   "score": 74.0,
-   "sector": "Unknown",
+   "score": 74.1,
+   "sector": "Industrials",
    "last_close": 4.7,
    "skipped": null
   },
@@ -3389,8 +3441,8 @@
    "ticker": "WEN",
    "name": "The Wendy's Company",
    "rank": 17,
-   "score": 74.0,
-   "sector": "Unknown",
+   "score": 74.1,
+   "sector": "Consumer Cyclical",
    "last_close": 9.47,
    "skipped": null
   },
@@ -3398,8 +3450,8 @@
    "ticker": "HNST",
    "name": "The Honest Company, Inc.",
    "rank": 18,
-   "score": 73.8,
-   "sector": "Unknown",
+   "score": 73.9,
+   "sector": "Consumer Defensive",
    "last_close": 4.77,
    "skipped": null
   },
@@ -3407,18 +3459,18 @@
    "ticker": "AQN",
    "name": "Algonquin Power & Utilities Corp.",
    "rank": 19,
-   "score": 73.6,
-   "sector": "Unknown",
+   "score": 73.7,
+   "sector": "Utilities",
    "last_close": 5.75,
    "skipped": null
   },
   {
-   "ticker": "NXDR",
-   "name": "Nextdoor Holdings, Inc.",
+   "ticker": "RMNI",
+   "name": "Rimini Street, Inc.",
    "rank": 20,
-   "score": 73.5,
-   "sector": "Unknown",
-   "last_close": 2.63,
+   "score": 73.6,
+   "sector": "Technology",
+   "last_close": 5.0,
    "skipped": null
   }
  ]
