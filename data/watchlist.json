@@ -1,0 +1,2810 @@
+{
+ "schema_version": 1,
+ "generated_at": "2026-12-21T18:49:54Z",
+ "asof": "2026-12-18",
+ "next_session": "2026-12-21",
+ "data_source": "yfinance (listings: yahoo)",
+ "account": {
+  "size": 10000,
+  "risk_per_trade_pct": 1.0,
+  "max_position_pct": 20.0
+ },
+ "market": {
+  "regime": "risk_off",
+  "label": "Risk-off",
+  "summary": "Small caps (IWM) are below their 50-day and below their 200-day average; 22% of scanned stocks are above their 50-day. Risk-off: new buy alerts are paused until conditions improve.",
+  "breadth_above_sma50_pct": 21.7,
+  "benchmarks": {
+   "IWM": {
+    "close": 266.81,
+    "sma50": 272.0722,
+    "sma200": 278.2646,
+    "ret_1m_pct": -0.8248,
+    "ret_3m_pct": -6.1937
+   },
+   "SPY": {
+    "close": 727.39,
+    "sma50": 739.6344,
+    "sma200": 731.5478,
+    "ret_1m_pct": -0.0601,
+    "ret_3m_pct": -5.6546
+   }
+  }
+ },
+ "scan": {
+  "run_at": "2026-12-21T18:49:54Z",
+  "asof": "2026-12-18",
+  "universe_total": 3690,
+  "in_price_range": 60,
+  "eligible": 53,
+  "shortlisted": 9,
+  "lookback_days": 252,
+  "method": "Each stock's last year of daily data is scored against every other eligible $1-$10 stock: momentum (12-1 and 6-1 month returns, market-adjusted momentum, closeness to the 52-week high), trend quality (R², Clenow slope, consistency of up days, moving-average alignment), risk-adjusted return (Sharpe, max drawdown, ulcer index), risk (volatility, lottery-like spikes, gap frequency) and liquidity/accumulation. Those percentile ranks are 75% of the score; business quality (margins, growth, cash runway, dilution, short interest, institutional ownership) is 25%. The top 10 are then diversified (max 3 per sector, 2 per industry, no two stocks >0.75 correlated).",
+  "filters": {
+   "min_price": 1.0,
+   "max_price": 10.0,
+   "min_market_cap": 100000000,
+   "min_dollar_volume": 2000000
+  },
+  "excluded_counts": {
+   "illiquid": 4,
+   "price pinned": 2,
+   "less than 1 year of trading history": 1
+  },
+  "listing_excluded_counts": {
+   "price > $10": 1502,
+   "warrant/unit/preferred/fund/SPAC": 442,
+   "market cap < $100M or unknown": 432,
+   "price < $1": 214,
+   "not a common-stock symbol": 122
+  },
+  "excluded_examples": [
+   {
+    "ticker": "AMC",
+    "reason": "share count +74% in a year (serial dilution)"
+   },
+   {
+    "ticker": "BBDO",
+    "reason": "illiquid: median $ volume $0.34M < $2.0M"
+   },
+   {
+    "ticker": "RML",
+    "reason": "less than 1 year of trading history"
+   }
+  ],
+  "download_failures": 0,
+  "runtime_s": 170.3
+ },
+ "validation": {
+  "months": 12,
+  "top10_avg_monthly_pct": 1.41,
+  "universe_avg_monthly_pct": 1.46,
+  "excess_avg_monthly_pct": -0.05,
+  "hit_rate": 0.5,
+  "mean_ic": 0.079,
+  "ic_tstat": 0.94,
+  "note": "Ranking trailed the sub-$10 field by -0.1%/month (6/12 months) - treat picks with caution; following the bot's entry alerts lagged buying right away by 0.9% per pick-month (filled 90% of the time at 1.3% above the next-day open, mostly breakouts); signal trades +0.03R each vs +0.07R for random timing (p=0.65).",
+  "details": {
+   "method": "Monthly walk-forward: at each month-end the ranking was rebuilt from data up to that day only (point-in-time $1-$10 price, liquidity and history filters), the top 10 picked with the live diversification rules, then held 21 sessions and compared with every other eligible stock and IWM.",
+   "horizon_days": 21,
+   "universe_size": 120,
+   "avg_eligible": 39,
+   "iwm_avg_fwd_pct": 0.99,
+   "universe_avg_fwd_pct": 1.46,
+   "excess_tstat": -0.05,
+   "months_beat_universe": 6,
+   "months_beat_iwm": 5,
+   "cum_picks_pct": 15.36,
+   "cum_universe_pct": 16.48,
+   "cum_iwm_pct": 10.86,
+   "top_decile_avg_fwd_pct": 0.96,
+   "bottom_decile_avg_fwd_pct": 5.14,
+   "ic_positive_pct": 58.0,
+   "hit_rate_pct": 56.0,
+   "patience": {
+    "pick_months": 120,
+    "fill_rate_pct": 90.0,
+    "pullback_fills": 69,
+    "breakout_fills": 39,
+    "buy_now_avg_ret_pct": 1.19,
+    "follow_alerts_avg_ret_pct": 0.33,
+    "advantage_pct": -0.87,
+    "advantage_tstat": -1.31,
+    "note": "Each month's picks: buy at the next open vs. wait for the bot's first buy-zone or breakout fill (cash if none); both sold after 21 sessions.",
+    "avg_discount_pct": -1.26,
+    "filled_alert_avg_ret_pct": 0.36,
+    "filled_now_avg_ret_pct": 1.72,
+    "missed_now_avg_ret_pct": -3.53
+   },
+   "caveats": [
+    "Survivorship: free data has no delisted stocks, which flatters the 'all eligible stocks' average (and could flatter the picks).",
+    "Fundamentals aren't available point-in-time, so the test covers the price/volume ranking (75% of the live score) and the entry signals, not the 25% business-quality overlay.",
+    "Monthly re-ranking here vs. weekly live; returns are before costs except the signal trades, which pay 0.15% slippage per side.",
+    "One year is a short sample: a t-stat below ~2 means 'promising, not proven'."
+   ],
+   "signals": {
+    "summary": {
+     "trades": 160,
+     "win_rate": 0.3625,
+     "avg_r": 0.0266,
+     "total_r": 4.2498,
+     "profit_factor": 1.0452,
+     "avg_bars": 6.6188,
+     "exits": {
+      "stop": 74,
+      "target": 33,
+      "target_gap": 16,
+      "time": 15,
+      "stop_gap": 22
+     }
+    },
+    "by_setup": {
+     "pullback": {
+      "trades": 98,
+      "win_rate": 0.2857,
+      "avg_r": -0.0823,
+      "total_r": -8.0639,
+      "profit_factor": 0.8675
+     },
+     "breakout": {
+      "trades": 62,
+      "win_rate": 0.4839,
+      "avg_r": 0.1986,
+      "total_r": 12.3137,
+      "profit_factor": 1.3715
+     }
+    },
+    "random": {
+     "trials": 300,
+     "avg_r_mean": 0.0657,
+     "avg_r_p05": -0.0759,
+     "avg_r_p95": 0.2188,
+     "risk_atr": 1.5275,
+     "k": 160,
+     "k_realized_mean": 159.39,
+     "k_realized_min": 157,
+     "complete_trials_pct": 53.7,
+     "strategy_avg_r": 0.0266,
+     "edge_r": -0.0391,
+     "p_value": 0.6478,
+     "percentile": 35.3333
+    }
+   },
+   "rows": [
+    {
+     "date": "2025-11-28",
+     "n_eligible": 37,
+     "picks": [
+      "ITUB",
+      "LYG",
+      "AEG",
+      "MFG",
+      "NOK",
+      "BTG",
+      "AQN",
+      "ERIC",
+      "UGP",
+      "CIG"
+     ],
+     "picks_fwd_pct": 0.29,
+     "universe_fwd_pct": -0.68,
+     "iwm_fwd_pct": 0.04,
+     "ic": 0.049
+    },
+    {
+     "date": "2025-12-31",
+     "n_eligible": 34,
+     "picks": [
+      "LYG",
+      "ITUB",
+      "MFG",
+      "AEG",
+      "AQN",
+      "CIG",
+      "NOK",
+      "UGP",
+      "BTG",
+      "ERIC"
+     ],
+     "picks_fwd_pct": 12.8,
+     "universe_fwd_pct": 13.99,
+     "iwm_fwd_pct": 6.51,
+     "ic": 0.444
+    },
+    {
+     "date": "2026-01-30",
+     "n_eligible": 35,
+     "picks": [
+      "LYG",
+      "ITUB",
+      "AQN",
+      "ABEV",
+      "MFG",
+      "BTG",
+      "UGP",
+      "AEG",
+      "NOK",
+      "CIG"
+     ],
+     "picks_fwd_pct": 2.49,
+     "universe_fwd_pct": -1.67,
+     "iwm_fwd_pct": -0.16,
+     "ic": 0.188
+    },
+    {
+     "date": "2026-02-27",
+     "n_eligible": 35,
+     "picks": [
+      "ITUB",
+      "LYG",
+      "ABEV",
+      "UGP",
+      "AQN",
+      "NOK",
+      "BTG",
+      "CIG",
+      "MFG",
+      "AEG"
+     ],
+     "picks_fwd_pct": -9.15,
+     "universe_fwd_pct": -9.16,
+     "iwm_fwd_pct": -8.18,
+     "ic": 0.255
+    },
+    {
+     "date": "2026-03-31",
+     "n_eligible": 39,
+     "picks": [
+      "ITUB",
+      "HAFN",
+      "NOK",
+      "LYG",
+      "ABEV",
+      "RIG",
+      "AQN",
+      "MFG",
+      "NMR",
+      "BTG"
+     ],
+     "picks_fwd_pct": 10.74,
+     "universe_fwd_pct": 11.6,
+     "iwm_fwd_pct": 12.08,
+     "ic": -0.087
+    },
+    {
+     "date": "2026-04-30",
+     "n_eligible": 38,
+     "picks": [
+      "HAFN",
+      "ITUB",
+      "RIG",
+      "UGP",
+      "CIG",
+      "MFG",
+      "LYG",
+      "AQN",
+      "ABEV",
+      "NMR"
+     ],
+     "picks_fwd_pct": -5.12,
+     "universe_fwd_pct": 0.78,
+     "iwm_fwd_pct": 3.96,
+     "ic": -0.438
+    },
+    {
+     "date": "2026-05-29",
+     "n_eligible": 36,
+     "picks": [
+      "UGP",
+      "HAFN",
+      "RIG",
+      "GGB",
+      "MFG",
+      "AEG",
+      "ABEV",
+      "LYG",
+      "CIG",
+      "NMR"
+     ],
+     "picks_fwd_pct": -2.35,
+     "universe_fwd_pct": -2.77,
+     "iwm_fwd_pct": 3.7,
+     "ic": 0.06
+    },
+    {
+     "date": "2026-06-30",
+     "n_eligible": 45,
+     "picks": [
+      "ABEV",
+      "MFG",
+      "UGP",
+      "ITUB",
+      "AEG",
+      "ENIC",
+      "HAFN",
+      "LYG",
+      "GGB",
+      "NMR"
+     ],
+     "picks_fwd_pct": 10.71,
+     "universe_fwd_pct": 4.33,
+     "iwm_fwd_pct": -2.62,
+     "ic": -0.037
+    },
+    {
+     "date": "2026-07-31",
+     "n_eligible": 46,
+     "picks": [
+      "AEG",
+      "ENIC",
+      "ITUB",
+      "ABEV",
+      "UGP",
+      "LYG",
+      "GGB",
+      "NMR",
+      "HAFN",
+      "HLN"
+     ],
+     "picks_fwd_pct": -1.01,
+     "universe_fwd_pct": 3.65,
+     "iwm_fwd_pct": 0.94,
+     "ic": -0.268
+    },
+    {
+     "date": "2026-08-31",
+     "n_eligible": 36,
+     "picks": [
+      "AEG",
+      "GGB",
+      "UGP",
+      "ENIC",
+      "HAFN",
+      "RIG",
+      "ADT",
+      "AUR",
+      "IBRX",
+      "BHC"
+     ],
+     "picks_fwd_pct": 1.31,
+     "universe_fwd_pct": -2.97,
+     "iwm_fwd_pct": -5.21,
+     "ic": 0.587
+    },
+    {
+     "date": "2026-09-30",
+     "n_eligible": 45,
+     "picks": [
+      "UGP",
+      "AEG",
+      "GGB",
+      "HAFN",
+      "LYG",
+      "NMR",
+      "ENIC",
+      "IBRX",
+      "AUR",
+      "BHC"
+     ],
+     "picks_fwd_pct": 0.44,
+     "universe_fwd_pct": 2.06,
+     "iwm_fwd_pct": 2.2,
+     "ic": -0.087
+    },
+    {
+     "date": "2026-10-30",
+     "n_eligible": 48,
+     "picks": [
+      "AEG",
+      "UGP",
+      "NMR",
+      "GGB",
+      "MFG",
+      "RIG",
+      "IBRX",
+      "SUZ",
+      "AMC",
+      "BHC"
+     ],
+     "picks_fwd_pct": -4.28,
+     "universe_fwd_pct": -1.64,
+     "iwm_fwd_pct": -1.36,
+     "ic": 0.277
+    }
+   ]
+  }
+ },
+ "stocks": [
+  {
+   "ticker": "HAFN",
+   "name": "Hafnia Limited",
+   "sector": "Unknown",
+   "industry": "Unknown",
+   "exchange": "NYSE",
+   "market_cap": 4609201152.0,
+   "rank": 1,
+   "score": 73.3,
+   "technical_score": 79.3,
+   "fundamental_score": 55.4,
+   "score_breakdown": {
+    "momentum": 92.5,
+    "trend": 96.2,
+    "risk_adjusted": 91.2,
+    "risk": 57.2,
+    "liquidity": 36.8,
+    "fundamentals": 55.4
+   },
+   "metrics": {
+    "ret_1y_pct": 71.6,
+    "ret_6m_pct": 16.2,
+    "ret_3m_pct": -14.1,
+    "ret_1m_pct": -6.5,
+    "vol_ann_pct": 41.7,
+    "max_dd_pct": -28.0,
+    "sharpe": 1.29,
+    "dollar_vol_med": 22681745,
+    "pct_from_52w_high": -25.0,
+    "beta": 0.1,
+    "rs_3m_pct": -7.9
+   },
+   "fundamentals": {
+    "revenue_growth_pct": 17.8,
+    "profit_margin_pct": 26.6,
+    "operating_margin_pct": 23.5,
+    "debt_to_equity": 31.7,
+    "shares_change_1y_pct": 7.3,
+    "short_pct_float": 4.6,
+    "inst_pct": 39.5,
+    "analyst_target": 11.0,
+    "analysts": 1.0,
+    "cash": 299480992.0,
+    "debt": 974336000.0,
+    "fundamental_score": 55.4
+   },
+   "highlights": [
+    "+72% over the last year; top 8% momentum",
+    "Smooth, steady trend (R² 0.77)",
+    "Profitable (operating margin 24%)",
+    "Revenue growing +18% y/y"
+   ],
+   "flags": [],
+   "setup": {
+    "asof": "2026-12-18",
+    "regime": "neutral",
+    "status": "waiting",
+    "tradeable": false,
+    "earnings_blackout": false,
+    "reasons": [
+     "Buy zone $7.98–$8.29 where 1 supports line up: 200-day average $8.13.",
+     "Neutral (trend strength 50%). Limit entry $8.17, stop $7.23 (11.5% risk), targets $10.05 / $10.99.",
+     "Nearest resistance $9.00 (broken support) = 0.9R of upside."
+    ],
+    "warnings": [
+     "Market is risk-off: new buys paused.",
+     "Resistance is close overhead: limited upside from the zone."
+    ],
+    "close": 8.34,
+    "atr": 0.445,
+    "zone_low": 7.98,
+    "zone_high": 8.29,
+    "entry": 8.17,
+    "stop": 7.23,
+    "target1": 10.05,
+    "target2": 10.99,
+    "risk_per_share": 0.94,
+    "trend_strength": 0.5,
+    "reward_risk": 2.0,
+    "rr_to_resistance": 0.88,
+    "distance_to_zone_pct": 0.6,
+    "signal_score": 23.8,
+    "confluence": [
+     {
+      "price": 8.1341,
+      "kind": "SMA200",
+      "weight": 1.25,
+      "note": "200-day average"
+     }
+    ],
+    "resistance": [
+     {
+      "price": 8.9954,
+      "kind": "BROKEN_SUPPORT",
+      "weight": 1.0,
+      "note": "broken support"
+     },
+     {
+      "price": 9.3143,
+      "kind": "BROKEN_SUPPORT",
+      "weight": 1.0,
+      "note": "broken support"
+     },
+     {
+      "price": 9.6558,
+      "kind": "SMA50",
+      "weight": 1.0,
+      "note": "50-day average overhead"
+     },
+     {
+      "price": 9.88,
+      "kind": "SWING_HIGH",
+      "weight": 1.0,
+      "note": "swing high Dec 09"
+     }
+    ],
+    "breakout": null,
+    "indicators": {
+     "rsi2": 20.8023,
+     "rsi14": 39.6502,
+     "ema20": 9.1397,
+     "sma50": 9.6558,
+     "sma200": 8.1341,
+     "atr_pct": 5.3352,
+     "avg_vol50": 2464948.0,
+     "vol_ratio5": 1.0716,
+     "rs_63d": -0.0792,
+     "high_55d": 11.115,
+     "high_52w": 11.115,
+     "updown_vol": 0.8212
+    }
+   },
+   "position": {
+    "shares": 106,
+    "cost": 866.02,
+    "risk_dollars": 99.64,
+    "pct_of_account": 8.7
+   },
+   "backtest": {
+    "trades": 21,
+    "win_rate": 0.429,
+    "avg_r": 0.36,
+    "expectancy_r": 0.36,
+    "profit_factor": 1.86,
+    "avg_hold_days": 6.1,
+    "strategy_return_pct": 33.7,
+    "buy_hold_pct": 71.6,
+    "random_entry_pctile": 35.0,
+    "details": {
+     "window": {
+      "start": "2025-12-17",
+      "end": "2026-12-18"
+     },
+     "total_r": 7.54,
+     "account_return_pct": 6.2,
+     "max_consec_losses": 5,
+     "exits": {
+      "target": 5,
+      "target_gap": 3,
+      "stop": 7,
+      "time": 1,
+      "stop_gap": 5
+     },
+     "random_avg_r": 0.426,
+     "edge_r": -0.067,
+     "p_value": 0.6512,
+     "open_trade": null,
+     "recent_trades": [
+      {
+       "setup": "breakout",
+       "entry_date": "2026-09-08",
+       "exit_date": "2026-09-11",
+       "entry": 8.8232,
+       "exit": 9.4957,
+       "r": 1.5891,
+       "reason": "target"
+      },
+      {
+       "setup": "breakout",
+       "entry_date": "2026-09-16",
+       "exit_date": "2026-09-22",
+       "entry": 9.6344,
+       "exit": 9.2861,
+       "r": -0.8614,
+       "reason": "stop_gap"
+      },
+      {
+       "setup": "breakout",
+       "entry_date": "2026-10-02",
+       "exit_date": "2026-10-15",
+       "entry": 10.1853,
+       "exit": 10.0649,
+       "r": -0.2208,
+       "reason": "stop_gap"
+      },
+      {
+       "setup": "pullback",
+       "entry_date": "2026-11-04",
+       "exit_date": "2026-11-06",
+       "entry": 9.7746,
+       "exit": 9.2761,
+       "r": -1.0288,
+       "reason": "stop"
+      },
+      {
+       "setup": "pullback",
+       "entry_date": "2026-11-10",
+       "exit_date": "2026-11-18",
+       "entry": 8.9033,
+       "exit": 8.89,
+       "r": -0.0233,
+       "reason": "stop"
+      }
+     ],
+     "note": "In-sample: this stock was picked *because* it did well this year, so treat these numbers as a sanity check; the walk-forward test is the honest one."
+    }
+   },
+   "earnings_date": "2027-02-25",
+   "chart": "reports/charts/HAFN.png",
+   "last_close": 8.34,
+   "prev_close": 9.5,
+   "chg_1d_pct": -12.21,
+   "asof": "2026-12-18",
+   "spark": [
+    8.92,
+    9.13,
+    9.67,
+    9.94,
+    10.07,
+    10.25,
+    10.28,
+    10.13,
+    10.33,
+    10.85,
+    10.72,
+    10.92,
+    10.85,
+    10.64,
+    10.11,
+    10.01,
+    9.98,
+    10.17,
+    10.53,
+    10.33,
+    10.5,
+    10.77,
+    10.61,
+    10.84,
+    11.06,
+    10.87,
+    10.19,
+    10.4,
+    9.81,
+    9.34,
+    9.37,
+    9.19,
+    9.1,
+    9.42,
+    9.62,
+    9.59,
+    9.39,
+    9.28,
+    8.92,
+    8.98,
+    8.82,
+    8.72,
+    8.86,
+    8.84,
+    8.97,
+    9.11,
+    9.02,
+    9.08,
+    8.91,
+    9.13,
+    9.4,
+    9.61,
+    9.75,
+    9.8,
+    9.1,
+    8.46,
+    8.72,
+    9.14,
+    9.5,
+    8.34
+   ]
+  },
+  {
+   "ticker": "BHC",
+   "name": "Bausch Health Companies Inc.",
+   "sector": "Unknown",
+   "industry": "Unknown",
+   "exchange": "NYSE",
+   "market_cap": 3231793152.0,
+   "rank": 2,
+   "score": 70.4,
+   "technical_score": 72.6,
+   "fundamental_score": 63.9,
+   "score_breakdown": {
+    "momentum": 92.0,
+    "trend": 88.4,
+    "risk_adjusted": 56.0,
+    "risk": 45.9,
+    "liquidity": 61.3,
+    "fundamentals": 63.9
+   },
+   "metrics": {
+    "ret_1y_pct": 25.2,
+    "ret_6m_pct": 82.9,
+    "ret_3m_pct": 51.4,
+    "ret_1m_pct": -2.2,
+    "vol_ann_pct": 58.7,
+    "max_dd_pct": -43.9,
+    "sharpe": 0.38,
+    "dollar_vol_med": 23331191,
+    "pct_from_52w_high": -9.8,
+    "beta": 0.81,
+    "rs_3m_pct": 57.6
+   },
+   "fundamentals": {
+    "revenue_growth_pct": 9.7,
+    "profit_margin_pct": -7.6,
+    "operating_margin_pct": 27.2,
+    "shares_change_1y_pct": 0.8,
+    "short_pct_float": 2.4,
+    "inst_pct": 64.7,
+    "analyst_target": 8.8,
+    "analysts": 5.0,
+    "cash": 2484999936.0,
+    "debt": 20714999808.0,
+    "fundamental_score": 63.9
+   },
+   "highlights": [
+    "+25% over the last year; top 8% momentum",
+    "Above rising 50- and 200-day averages",
+    "Accumulation: up-day volume 1.7× down-day volume",
+    "Profitable (operating margin 27%)",
+    "Institutions own 65%"
+   ],
+   "flags": [],
+   "setup": {
+    "asof": "2026-12-18",
+    "regime": "uptrend",
+    "status": "in_zone",
+    "tradeable": false,
+    "earnings_blackout": false,
+    "reasons": [
+     "Buy zone $8.36–$8.65 where 4 supports line up: swing low Dec 11 $8.40, 20-day EMA $8.58, VWAP from the Dec 11 swing low $8.61, heaviest-volume price (POC) $8.51.",
+     "Uptrend (trend strength 83%). Limit entry $8.54, stop $8.05 (5.7% risk), targets $9.52 / $10.01.",
+     "Nearest resistance $9.47 (52-week high) = 1.9R of upside."
+    ],
+    "warnings": [
+     "Market is risk-off: new buys paused."
+    ],
+    "close": 8.54,
+    "atr": 0.3754,
+    "zone_low": 8.36,
+    "zone_high": 8.65,
+    "entry": 8.54,
+    "stop": 8.05,
+    "target1": 9.52,
+    "target2": 10.01,
+    "risk_per_share": 0.49,
+    "trend_strength": 0.83,
+    "reward_risk": 2.0,
+    "rr_to_resistance": 1.9,
+    "distance_to_zone_pct": 0.0,
+    "signal_score": 65.8,
+    "confluence": [
+     {
+      "price": 8.4,
+      "kind": "SWING_LOW",
+      "weight": 1.25,
+      "note": "swing low Dec 11"
+     },
+     {
+      "price": 8.58,
+      "kind": "EMA20",
+      "weight": 1.0,
+      "note": "20-day EMA"
+     },
+     {
+      "price": 8.6142,
+      "kind": "AVWAP_SWING",
+      "weight": 1.0,
+      "note": "VWAP from the Dec 11 swing low"
+     },
+     {
+      "price": 8.5063,
+      "kind": "POC",
+      "weight": 0.91,
+      "note": "heaviest-volume price (POC)"
+     }
+    ],
+    "resistance": [
+     {
+      "price": 9.47,
+      "kind": "HIGH_52W",
+      "weight": 1.5,
+      "note": "52-week high"
+     }
+    ],
+    "breakout": null,
+    "indicators": {
+     "rsi2": 23.8835,
+     "rsi14": 51.5987,
+     "ema20": 8.58,
+     "sma50": 7.8992,
+     "sma200": 6.1255,
+     "atr_pct": 4.3962,
+     "avg_vol50": 3875386.0,
+     "vol_ratio5": 0.8861,
+     "rs_63d": 0.5761,
+     "high_55d": 9.47,
+     "high_52w": 9.47,
+     "updown_vol": 1.6708
+    }
+   },
+   "position": {
+    "shares": 204,
+    "cost": 1742.16,
+    "risk_dollars": 99.96,
+    "pct_of_account": 17.4
+   },
+   "backtest": {
+    "trades": 8,
+    "win_rate": 0.625,
+    "avg_r": 0.46,
+    "expectancy_r": 0.46,
+    "profit_factor": 2.62,
+    "avg_hold_days": 7.2,
+    "strategy_return_pct": 24.0,
+    "buy_hold_pct": 25.2,
+    "random_entry_pctile": 82.0,
+    "details": {
+     "window": {
+      "start": "2025-12-17",
+      "end": "2026-12-18"
+     },
+     "total_r": 3.72,
+     "account_return_pct": 3.4,
+     "max_consec_losses": 1,
+     "exits": {
+      "target": 2,
+      "stop_gap": 1,
+      "stop": 2,
+      "time": 2,
+      "target_gap": 1
+     },
+     "random_avg_r": 0.1156,
+     "edge_r": 0.349,
+     "p_value": 0.1827,
+     "open_trade": null,
+     "recent_trades": [
+      {
+       "setup": "breakout",
+       "entry_date": "2026-08-03",
+       "exit_date": "2026-08-04",
+       "entry": 7.0105,
+       "exit": 6.4503,
+       "r": -1.0176,
+       "reason": "stop"
+      },
+      {
+       "setup": "pullback",
+       "entry_date": "2026-08-06",
+       "exit_date": "2026-08-27",
+       "entry": 6.009,
+       "exit": 6.2906,
+       "r": 0.4863,
+       "reason": "time"
+      },
+      {
+       "setup": "pullback",
+       "entry_date": "2026-08-28",
+       "exit_date": "2026-09-09",
+       "entry": 6.2994,
+       "exit": 6.29,
+       "r": -0.0193,
+       "reason": "stop"
+      },
+      {
+       "setup": "breakout",
+       "entry_date": "2026-10-29",
+       "exit_date": "2026-10-30",
+       "entry": 7.6715,
+       "exit": 8.9166,
+       "r": 1.2817,
+       "reason": "target_gap"
+      },
+      {
+       "setup": "pullback",
+       "entry_date": "2026-11-02",
+       "exit_date": "2026-11-23",
+       "entry": 8.0521,
+       "exit": 8.3175,
+       "r": 0.5085,
+       "reason": "time"
+      }
+     ],
+     "note": "In-sample: this stock was picked *because* it did well this year, so treat these numbers as a sanity check; the walk-forward test is the honest one."
+    }
+   },
+   "earnings_date": "2027-02-17",
+   "chart": "reports/charts/BHC.png",
+   "last_close": 8.54,
+   "prev_close": 8.54,
+   "chg_1d_pct": 0.0,
+   "asof": "2026-12-18",
+   "spark": [
+    5.69,
+    5.77,
+    5.8,
+    5.83,
+    5.73,
+    5.8,
+    5.89,
+    6.02,
+    6.15,
+    6.04,
+    6.04,
+    5.93,
+    5.89,
+    5.89,
+    6.31,
+    6.3,
+    6.32,
+    6.42,
+    6.45,
+    6.49,
+    6.44,
+    6.35,
+    6.31,
+    6.92,
+    8.91,
+    8.2,
+    8.02,
+    8.14,
+    8.34,
+    7.96,
+    8.18,
+    8.4,
+    8.29,
+    8.35,
+    8.25,
+    8.35,
+    8.42,
+    8.47,
+    8.73,
+    8.56,
+    8.22,
+    8.33,
+    8.61,
+    8.52,
+    8.67,
+    8.56,
+    8.34,
+    8.79,
+    8.87,
+    9.26,
+    9.09,
+    8.84,
+    9.17,
+    8.46,
+    8.57,
+    8.73,
+    8.6,
+    8.62,
+    8.54,
+    8.54
+   ]
+  },
+  {
+   "ticker": "AQN",
+   "name": "Algonquin Power & Utilities Corp.",
+   "sector": "Unknown",
+   "industry": "Unknown",
+   "exchange": "NYSE",
+   "market_cap": 4408052736.0,
+   "rank": 3,
+   "score": 66.8,
+   "technical_score": 71.6,
+   "fundamental_score": 52.2,
+   "score_breakdown": {
+    "momentum": 68.9,
+    "trend": 63.7,
+    "risk_adjusted": 77.4,
+    "risk": 95.9,
+    "liquidity": 55.7,
+    "fundamentals": 52.2
+   },
+   "metrics": {
+    "ret_1y_pct": -2.3,
+    "ret_6m_pct": 0.5,
+    "ret_3m_pct": 11.2,
+    "ret_1m_pct": 3.0,
+    "vol_ann_pct": 24.3,
+    "max_dd_pct": -26.8,
+    "sharpe": -0.09,
+    "dollar_vol_med": 22043655,
+    "pct_from_52w_high": -16.3,
+    "beta": 0.27,
+    "rs_3m_pct": 17.4
+   },
+   "fundamentals": {
+    "revenue_growth_pct": 10.3,
+    "profit_margin_pct": 6.5,
+    "operating_margin_pct": 20.8,
+    "debt_to_equity": 130.7,
+    "shares_change_1y_pct": 0.0,
+    "inst_pct": 75.6,
+    "analyst_target": 6.38,
+    "analysts": 10.0,
+    "cash": 44200000.0,
+    "debt": 6524199936.0,
+    "fundamental_score": 52.2
+   },
+   "highlights": [
+    "-2% over the last year; top 31% momentum",
+    "Accumulation: up-day volume 1.5× down-day volume",
+    "Profitable (operating margin 21%)",
+    "Institutions own 76%"
+   ],
+   "flags": [],
+   "setup": {
+    "asof": "2026-12-18",
+    "regime": "uptrend",
+    "status": "waiting",
+    "tradeable": false,
+    "earnings_blackout": false,
+    "reasons": [
+     "Buy zone $5.46–$5.57 where 6 supports line up: VWAP from the Sep 28 low $5.49, 50-day average $5.56, old high Oct 23 (now support) $5.48, swing low Nov 12 $5.51.",
+     "Uptrend (trend strength 67%). Limit entry $5.53, stop $5.35 (3.3% risk), targets $5.89 / $6.07.",
+     "Nearest resistance $5.85 (swing high Dec 15) = 1.8R of upside."
+    ],
+    "warnings": [
+     "Market is risk-off: new buys paused."
+    ],
+    "close": 5.75,
+    "atr": 0.1043,
+    "zone_low": 5.46,
+    "zone_high": 5.57,
+    "entry": 5.53,
+    "stop": 5.35,
+    "target1": 5.89,
+    "target2": 6.07,
+    "risk_per_share": 0.18,
+    "trend_strength": 0.67,
+    "reward_risk": 2.0,
+    "rr_to_resistance": 1.78,
+    "distance_to_zone_pct": 3.13,
+    "signal_score": 61.7,
+    "confluence": [
+     {
+      "price": 5.4884,
+      "kind": "AVWAP_LOW",
+      "weight": 1.5,
+      "note": "VWAP from the Sep 28 low"
+     },
+     {
+      "price": 5.5616,
+      "kind": "SMA50",
+      "weight": 1.5,
+      "note": "50-day average"
+     },
+     {
+      "price": 5.48,
+      "kind": "BREAKOUT_RETEST",
+      "weight": 1.25,
+      "note": "old high Oct 23 (now support)"
+     },
+     {
+      "price": 5.51,
+      "kind": "SWING_LOW",
+      "weight": 1.25,
+      "note": "swing low Nov 12"
+     },
+     {
+      "price": 5.47,
+      "kind": "SWING_LOW",
+      "weight": 1.0,
+      "note": "swing low Nov 06"
+     },
+     {
+      "price": 5.5,
+      "kind": "SWING_LOW",
+      "weight": 1.0,
+      "note": "swing low Nov 19"
+     }
+    ],
+    "resistance": [
+     {
+      "price": 5.85,
+      "kind": "SWING_HIGH",
+      "weight": 1.0,
+      "note": "swing high Dec 15"
+     },
+     {
+      "price": 5.93,
+      "kind": "SWING_HIGH",
+      "weight": 1.0,
+      "note": "swing high Dec 04"
+     },
+     {
+      "price": 6.1097,
+      "kind": "SWING_HIGH",
+      "weight": 1.0,
+      "note": "swing high Jul 28"
+     },
+     {
+      "price": 6.258,
+      "kind": "SWING_HIGH",
+      "weight": 1.0,
+      "note": "swing high Apr 27"
+     }
+    ],
+    "breakout": null,
+    "indicators": {
+     "rsi2": 55.9965,
+     "rsi14": 53.943,
+     "ema20": 5.7292,
+     "sma50": 5.5616,
+     "sma200": 5.7051,
+     "atr_pct": 1.8132,
+     "avg_vol50": 4112376.0,
+     "vol_ratio5": 1.0751,
+     "rs_63d": 0.1737,
+     "high_55d": 5.93,
+     "high_52w": 6.8681,
+     "updown_vol": 1.4531
+    }
+   },
+   "position": {
+    "shares": 361,
+    "cost": 1996.33,
+    "risk_dollars": 64.98,
+    "pct_of_account": 20.0
+   },
+   "backtest": {
+    "trades": 8,
+    "win_rate": 0.25,
+    "avg_r": -0.51,
+    "expectancy_r": -0.51,
+    "profit_factor": 0.42,
+    "avg_hold_days": 7.0,
+    "strategy_return_pct": -13.0,
+    "buy_hold_pct": -2.3,
+    "random_entry_pctile": 5.6667,
+    "details": {
+     "window": {
+      "start": "2025-12-17",
+      "end": "2026-12-18"
+     },
+     "total_r": -4.04,
+     "account_return_pct": -2.7,
+     "max_consec_losses": 4,
+     "exits": {
+      "stop": 5,
+      "target": 1,
+      "stop_gap": 1,
+      "time": 1
+     },
+     "random_avg_r": 0.1319,
+     "edge_r": -0.6372,
+     "p_value": 0.9435,
+     "open_trade": null,
+     "recent_trades": [
+      {
+       "setup": "pullback",
+       "entry_date": "2026-03-27",
+       "exit_date": "2026-04-20",
+       "entry": 5.9593,
+       "exit": 6.1413,
+       "r": 1.1421,
+       "reason": "time"
+      },
+      {
+       "setup": "pullback",
+       "entry_date": "2026-05-11",
+       "exit_date": "2026-05-15",
+       "entry": 5.8788,
+       "exit": 5.6915,
+       "r": -1.0478,
+       "reason": "stop"
+      },
+      {
+       "setup": "pullback",
+       "entry_date": "2026-07-29",
+       "exit_date": "2026-07-31",
+       "entry": 5.9489,
+       "exit": 5.7813,
+       "r": -1.0547,
+       "reason": "stop"
+      },
+      {
+       "setup": "pullback",
+       "entry_date": "2026-08-03",
+       "exit_date": "2026-08-07",
+       "entry": 5.7386,
+       "exit": 5.5417,
+       "r": -1.0441,
+       "reason": "stop"
+      },
+      {
+       "setup": "pullback",
+       "entry_date": "2026-08-18",
+       "exit_date": "2026-08-28",
+       "entry": 5.7386,
+       "exit": 5.5616,
+       "r": -1.0496,
+       "reason": "stop"
+      }
+     ],
+     "note": "In-sample: this stock was picked *because* it did well this year, so treat these numbers as a sanity check; the walk-forward test is the honest one."
+    }
+   },
+   "earnings_date": "2027-03-05",
+   "chart": "reports/charts/AQN.png",
+   "last_close": 5.75,
+   "prev_close": 5.74,
+   "chg_1d_pct": 0.17,
+   "asof": "2026-12-18",
+   "spark": [
+    4.9351,
+    4.945,
+    5.05,
+    5.03,
+    5.03,
+    5.1,
+    5.07,
+    5.06,
+    5.06,
+    5.08,
+    5.11,
+    5.11,
+    5.13,
+    5.15,
+    5.2,
+    5.25,
+    5.16,
+    5.23,
+    5.31,
+    5.45,
+    5.41,
+    5.36,
+    5.42,
+    5.34,
+    5.43,
+    5.46,
+    5.61,
+    5.52,
+    5.64,
+    5.64,
+    5.52,
+    5.66,
+    5.64,
+    5.57,
+    5.53,
+    5.6,
+    5.7,
+    5.6,
+    5.58,
+    5.58,
+    5.59,
+    5.65,
+    5.78,
+    5.75,
+    5.75,
+    5.72,
+    5.81,
+    5.81,
+    5.83,
+    5.87,
+    5.85,
+    5.77,
+    5.79,
+    5.71,
+    5.71,
+    5.77,
+    5.82,
+    5.7,
+    5.74,
+    5.75
+   ]
+  },
+  {
+   "ticker": "YMM",
+   "name": "Full Truck Alliance Co. Ltd.",
+   "sector": "Unknown",
+   "industry": "Unknown",
+   "exchange": "NYSE",
+   "market_cap": 9674521600.0,
+   "rank": 4,
+   "score": 65.4,
+   "technical_score": 62.5,
+   "fundamental_score": 73.9,
+   "score_breakdown": {
+    "momentum": 58.5,
+    "trend": 70.5,
+    "risk_adjusted": 54.7,
+    "risk": 59.1,
+    "liquidity": 73.6,
+    "fundamentals": 73.9
+   },
+   "metrics": {
+    "ret_1y_pct": -13.9,
+    "ret_6m_pct": 21.7,
+    "ret_3m_pct": 16.0,
+    "ret_1m_pct": 12.4,
+    "vol_ann_pct": 34.6,
+    "max_dd_pct": -34.3,
+    "sharpe": -0.43,
+    "dollar_vol_med": 70380706,
+    "pct_from_52w_high": -16.9,
+    "beta": 0.55,
+    "rs_3m_pct": 22.2
+   },
+   "fundamentals": {
+    "revenue_growth_pct": 6.8,
+    "profit_margin_pct": 35.9,
+    "operating_margin_pct": 39.4,
+    "debt_to_equity": 0.1,
+    "shares_change_1y_pct": 0.0,
+    "short_pct_float": 2.5,
+    "inst_pct": 84.9,
+    "analyst_target": 12.45,
+    "analysts": 15.0,
+    "cash": 28622155776.0,
+    "debt": 21540000.0,
+    "fundamental_score": 73.9
+   },
+   "highlights": [
+    "-14% over the last year; top 42% momentum",
+    "Accumulation: up-day volume 1.4× down-day volume",
+    "Profitable (operating margin 39%)",
+    "More cash than debt",
+    "Institutions own 85%"
+   ],
+   "flags": [],
+   "setup": {
+    "asof": "2026-12-18",
+    "regime": "uptrend",
+    "status": "waiting",
+    "tradeable": false,
+    "earnings_blackout": false,
+    "reasons": [
+     "Buy zone $8.70–$9.03 where 6 supports line up: VWAP from the Jun 26 low $8.73, 50-day average $8.85, old high Aug 26 (now support) $8.85, old high Oct 14 (now support) $8.92.",
+     "Uptrend (trend strength 83%). Limit entry $8.90, stop $8.23 (7.5% risk), targets $10.24 / $10.91.",
+     "Nearest resistance $9.57 (swing high Dec 02) = 1.0R of upside."
+    ],
+    "warnings": [
+     "Market is risk-off: new buys paused.",
+     "Resistance is close overhead: limited upside from the zone."
+    ],
+    "close": 9.42,
+    "atr": 0.3015,
+    "zone_low": 8.7,
+    "zone_high": 9.03,
+    "entry": 8.9,
+    "stop": 8.23,
+    "target1": 10.24,
+    "target2": 10.91,
+    "risk_per_share": 0.67,
+    "trend_strength": 0.83,
+    "reward_risk": 2.0,
+    "rr_to_resistance": 1.0,
+    "distance_to_zone_pct": 4.14,
+    "signal_score": 60.8,
+    "confluence": [
+     {
+      "price": 8.7328,
+      "kind": "AVWAP_LOW",
+      "weight": 1.5,
+      "note": "VWAP from the Jun 26 low"
+     },
+     {
+      "price": 8.8518,
+      "kind": "SMA50",
+      "weight": 1.5,
+      "note": "50-day average"
+     },
+     {
+      "price": 8.8543,
+      "kind": "BREAKOUT_RETEST",
+      "weight": 1.25,
+      "note": "old high Aug 26 (now support)"
+     },
+     {
+      "price": 8.92,
+      "kind": "BREAKOUT_RETEST",
+      "weight": 1.25,
+      "note": "old high Oct 14 (now support)"
+     },
+     {
+      "price": 8.74,
+      "kind": "SWING_LOW",
+      "weight": 1.0,
+      "note": "swing low Nov 25"
+     },
+     {
+      "price": 9.0,
+      "kind": "SWING_LOW",
+      "weight": 1.0,
+      "note": "swing low Dec 15"
+     }
+    ],
+    "resistance": [
+     {
+      "price": 9.57,
+      "kind": "SWING_HIGH",
+      "weight": 1.0,
+      "note": "swing high Dec 02"
+     },
+     {
+      "price": 9.65,
+      "kind": "SWING_HIGH",
+      "weight": 1.0,
+      "note": "swing high Dec 11"
+     },
+     {
+      "price": 9.824,
+      "kind": "SWING_HIGH",
+      "weight": 1.0,
+      "note": "swing high Feb 10"
+     },
+     {
+      "price": 9.9163,
+      "kind": "SWING_HIGH",
+      "weight": 1.0,
+      "note": "swing high Jan 30"
+     }
+    ],
+    "breakout": {
+     "trigger": 9.68,
+     "stop": 9.23,
+     "target1": 10.58,
+     "target2": 11.03,
+     "reference_high": 9.65,
+     "distance_pct": 2.7601,
+     "volume_mult": 1.5
+    },
+    "indicators": {
+     "rsi2": 79.9562,
+     "rsi14": 57.3214,
+     "ema20": 9.1793,
+     "sma50": 8.8518,
+     "sma200": 8.5716,
+     "atr_pct": 3.201,
+     "avg_vol50": 8491194.0,
+     "vol_ratio5": 1.0564,
+     "rs_63d": 0.2218,
+     "high_55d": 9.65,
+     "high_52w": 11.3384,
+     "updown_vol": 1.4416
+    }
+   },
+   "position": {
+    "shares": 149,
+    "cost": 1326.1,
+    "risk_dollars": 99.83,
+    "pct_of_account": 13.3
+   },
+   "backtest": {
+    "trades": 3,
+    "win_rate": 0.0,
+    "avg_r": -1.04,
+    "expectancy_r": -1.04,
+    "profit_factor": 0.0,
+    "avg_hold_days": 8.3,
+    "strategy_return_pct": -13.8,
+    "buy_hold_pct": -13.9,
+    "random_entry_pctile": 3.0,
+    "details": {
+     "window": {
+      "start": "2025-12-17",
+      "end": "2026-12-18"
+     },
+     "total_r": -3.12,
+     "account_return_pct": -2.9,
+     "max_consec_losses": 3,
+     "exits": {
+      "stop": 2,
+      "stop_gap": 1
+     },
+     "random_avg_r": -0.0865,
+     "edge_r": -0.9525,
+     "p_value": 0.9701,
+     "open_trade": null,
+     "recent_trades": [
+      {
+       "setup": "breakout",
+       "entry_date": "2026-07-29",
+       "exit_date": "2026-08-13",
+       "entry": 9.4542,
+       "exit": 8.9765,
+       "r": -1.0291,
+       "reason": "stop"
+      },
+      {
+       "setup": "pullback",
+       "entry_date": "2026-08-27",
+       "exit_date": "2026-09-09",
+       "entry": 8.6329,
+       "exit": 8.2276,
+       "r": -1.0315,
+       "reason": "stop"
+      },
+      {
+       "setup": "breakout",
+       "entry_date": "2026-11-04",
+       "exit_date": "2026-11-12",
+       "entry": 8.9634,
+       "exit": 8.5372,
+       "r": -1.0566,
+       "reason": "stop_gap"
+      }
+     ],
+     "note": "In-sample: this stock was picked *because* it did well this year, so treat these numbers as a sanity check; the walk-forward test is the honest one."
+    }
+   },
+   "earnings_date": "2027-03-11",
+   "chart": "reports/charts/YMM.png",
+   "last_close": 9.42,
+   "prev_close": 9.24,
+   "chg_1d_pct": 1.95,
+   "asof": "2026-12-18",
+   "spark": [
+    8.052,
+    8.1214,
+    8.1907,
+    8.1907,
+    8.0917,
+    8.0917,
+    8.3294,
+    8.3591,
+    8.2699,
+    8.2501,
+    8.4779,
+    8.5472,
+    8.676,
+    8.54,
+    8.82,
+    8.75,
+    8.83,
+    8.84,
+    8.5,
+    8.35,
+    8.29,
+    8.35,
+    8.42,
+    8.08,
+    8.09,
+    8.37,
+    8.72,
+    8.7,
+    9.01,
+    8.93,
+    9.16,
+    8.97,
+    8.84,
+    8.76,
+    8.49,
+    8.69,
+    8.56,
+    8.37,
+    8.38,
+    9.06,
+    8.82,
+    8.89,
+    8.92,
+    8.91,
+    9.12,
+    9.19,
+    9.24,
+    9.55,
+    9.25,
+    9.09,
+    9.16,
+    9.19,
+    9.46,
+    9.22,
+    9.56,
+    9.3,
+    9.32,
+    9.17,
+    9.24,
+    9.42
+   ]
+  },
+  {
+   "ticker": "BTG",
+   "name": "B2Gold Corp.",
+   "sector": "Unknown",
+   "industry": "Unknown",
+   "exchange": "AMEX",
+   "market_cap": 6408278016.0,
+   "rank": 5,
+   "score": 65.0,
+   "technical_score": 63.5,
+   "fundamental_score": 69.6,
+   "score_breakdown": {
+    "momentum": 73.1,
+    "trend": 78.8,
+    "risk_adjusted": 58.5,
+    "risk": 21.7,
+    "liquidity": 72.6,
+    "fundamentals": 69.6
+   },
+   "metrics": {
+    "ret_1y_pct": 8.6,
+    "ret_6m_pct": 17.1,
+    "ret_3m_pct": -8.6,
+    "ret_1m_pct": 8.9,
+    "vol_ann_pct": 61.4,
+    "max_dd_pct": -40.7,
+    "sharpe": 0.13,
+    "dollar_vol_med": 118433081,
+    "pct_from_52w_high": -21.1,
+    "beta": 1.43,
+    "rs_3m_pct": -2.4
+   },
+   "fundamentals": {
+    "revenue_growth_pct": 6.8,
+    "profit_margin_pct": 31.2,
+    "operating_margin_pct": 43.3,
+    "debt_to_equity": 12.4,
+    "shares_change_1y_pct": -0.7,
+    "inst_pct": 70.2,
+    "analyst_target": 6.4,
+    "analysts": 5.0,
+    "cash": 297065984.0,
+    "debt": 546203008.0,
+    "fundamental_score": 69.6
+   },
+   "highlights": [
+    "+9% over the last year; top 27% momentum",
+    "Profitable (operating margin 43%)",
+    "Institutions own 70%"
+   ],
+   "flags": [
+    "Gappy: 14 overnight gaps >5% in a year"
+   ],
+   "setup": {
+    "asof": "2026-12-18",
+    "regime": "neutral",
+    "status": "waiting",
+    "tradeable": false,
+    "earnings_blackout": false,
+    "reasons": [
+     "Buy zone $4.63–$4.78 where 1 supports line up: 200-day average $4.71.",
+     "Neutral (trend strength 50%). Limit entry $4.72, stop $4.45 (5.7% risk), targets $5.26 / $5.53.",
+     "Nearest resistance $4.91 (50-day average overhead) = 0.7R of upside."
+    ],
+    "warnings": [
+     "Market is risk-off: new buys paused.",
+     "Resistance is close overhead: limited upside from the zone."
+    ],
+    "close": 4.88,
+    "atr": 0.213,
+    "zone_low": 4.63,
+    "zone_high": 4.78,
+    "entry": 4.72,
+    "stop": 4.45,
+    "target1": 5.26,
+    "target2": 5.53,
+    "risk_per_share": 0.27,
+    "trend_strength": 0.5,
+    "reward_risk": 2.0,
+    "rr_to_resistance": 0.69,
+    "distance_to_zone_pct": 2.05,
+    "signal_score": 28.8,
+    "confluence": [
+     {
+      "price": 4.7076,
+      "kind": "SMA200",
+      "weight": 1.25,
+      "note": "200-day average"
+     }
+    ],
+    "resistance": [
+     {
+      "price": 4.9074,
+      "kind": "SMA50",
+      "weight": 1.0,
+      "note": "50-day average overhead"
+     },
+     {
+      "price": 5.15,
+      "kind": "SWING_HIGH",
+      "weight": 1.0,
+      "note": "swing high Dec 09"
+     },
+     {
+      "price": 5.6958,
+      "kind": "SWING_HIGH",
+      "weight": 1.0,
+      "note": "swing high Nov 09"
+     },
+     {
+      "price": 5.8538,
+      "kind": "SWING_HIGH",
+      "weight": 1.0,
+      "note": "swing high Aug 25"
+     }
+    ],
+    "breakout": null,
+    "indicators": {
+     "rsi2": 70.5514,
+     "rsi14": 50.8653,
+     "ema20": 4.8466,
+     "sma50": 4.9074,
+     "sma200": 4.7076,
+     "atr_pct": 4.3642,
+     "avg_vol50": 25511626.0,
+     "vol_ratio5": 0.8602,
+     "rs_63d": -0.0237,
+     "high_55d": 5.6958,
+     "high_52w": 6.1859,
+     "updown_vol": 1.0272
+    }
+   },
+   "position": {
+    "shares": 370,
+    "cost": 1746.4,
+    "risk_dollars": 99.9,
+    "pct_of_account": 17.5
+   },
+   "backtest": {
+    "trades": 12,
+    "win_rate": 0.333,
+    "avg_r": -0.11,
+    "expectancy_r": -0.11,
+    "profit_factor": 0.78,
+    "avg_hold_days": 8.4,
+    "strategy_return_pct": -17.6,
+    "buy_hold_pct": 8.6,
+    "random_entry_pctile": 36.6667,
+    "details": {
+     "window": {
+      "start": "2025-12-17",
+      "end": "2026-12-18"
+     },
+     "total_r": -1.36,
+     "account_return_pct": -1.3,
+     "max_consec_losses": 4,
+     "exits": {
+      "target": 2,
+      "stop": 7,
+      "stop_gap": 1,
+      "time": 2
+     },
+     "random_avg_r": 0.0171,
+     "edge_r": -0.1306,
+     "p_value": 0.6346,
+     "open_trade": null,
+     "recent_trades": [
+      {
+       "setup": "pullback",
+       "entry_date": "2026-06-01",
+       "exit_date": "2026-06-05",
+       "entry": 4.6074,
+       "exit": 4.3035,
+       "r": -1.0217,
+       "reason": "stop"
+      },
+      {
+       "setup": "breakout",
+       "entry_date": "2026-08-12",
+       "exit_date": "2026-08-25",
+       "entry": 5.1769,
+       "exit": 5.7713,
+       "r": 1.6652,
+       "reason": "target"
+      },
+      {
+       "setup": "pullback",
+       "entry_date": "2026-09-16",
+       "exit_date": "2026-10-05",
+       "entry": 5.0776,
+       "exit": 5.07,
+       "r": -0.0196,
+       "reason": "stop"
+      },
+      {
+       "setup": "pullback",
+       "entry_date": "2026-10-07",
+       "exit_date": "2026-10-28",
+       "entry": 5.0361,
+       "exit": 5.0907,
+       "r": 0.1279,
+       "reason": "time"
+      },
+      {
+       "setup": "pullback",
+       "entry_date": "2026-11-11",
+       "exit_date": "2026-11-16",
+       "entry": 5.1377,
+       "exit": 4.7828,
+       "r": -1.0207,
+       "reason": "stop"
+      }
+     ],
+     "note": "In-sample: this stock was picked *because* it did well this year, so treat these numbers as a sanity check; the walk-forward test is the honest one."
+    }
+   },
+   "earnings_date": "2027-02-17",
+   "chart": "reports/charts/BTG.png",
+   "last_close": 4.88,
+   "prev_close": 4.89,
+   "chg_1d_pct": -0.2,
+   "asof": "2026-12-18",
+   "spark": [
+    5.4568,
+    5.2576,
+    5.3174,
+    5.1979,
+    5.1481,
+    5.178,
+    5.1282,
+    5.1879,
+    4.9788,
+    5.0983,
+    5.2278,
+    5.2178,
+    5.1979,
+    4.9689,
+    5.1581,
+    5.2875,
+    5.1879,
+    5.178,
+    5.2278,
+    4.8494,
+    4.7597,
+    4.7996,
+    4.9589,
+    5.0983,
+    4.9689,
+    4.5805,
+    4.7498,
+    4.6801,
+    5.0883,
+    5.2477,
+    5.3771,
+    5.6559,
+    5.2875,
+    5.1581,
+    4.939,
+    4.8892,
+    4.7,
+    4.7498,
+    4.4809,
+    4.3316,
+    4.1025,
+    4.4013,
+    4.2917,
+    4.461,
+    4.8294,
+    4.7199,
+    4.7,
+    4.79,
+    4.99,
+    5.04,
+    5.06,
+    4.99,
+    5.14,
+    4.86,
+    4.89,
+    4.75,
+    4.78,
+    4.8,
+    4.89,
+    4.88
+   ]
+  },
+  {
+   "ticker": "COTY",
+   "name": "Coty Inc.",
+   "sector": "Unknown",
+   "industry": "Unknown",
+   "exchange": "NYSE",
+   "market_cap": 3115547904.0,
+   "rank": 6,
+   "score": 60.5,
+   "technical_score": 70.8,
+   "fundamental_score": 29.6,
+   "score_breakdown": {
+    "momentum": 89.6,
+    "trend": 90.1,
+    "risk_adjusted": 52.8,
+    "risk": 44.0,
+    "liquidity": 58.5,
+    "fundamentals": 29.6
+   },
+   "metrics": {
+    "ret_1y_pct": 10.1,
+    "ret_6m_pct": 88.0,
+    "ret_3m_pct": 43.0,
+    "ret_1m_pct": -14.7,
+    "vol_ann_pct": 56.5,
+    "max_dd_pct": -46.1,
+    "sharpe": 0.17,
+    "dollar_vol_med": 22127617,
+    "pct_from_52w_high": -22.6,
+    "beta": 0.47,
+    "rs_3m_pct": 49.2
+   },
+   "fundamentals": {
+    "revenue_growth_pct": -1.4,
+    "profit_margin_pct": -9.7,
+    "operating_margin_pct": 5.2,
+    "debt_to_equity": 86.2,
+    "shares_change_1y_pct": 0.8,
+    "short_pct_float": 7.8,
+    "inst_pct": 42.6,
+    "analyst_target": 3.44,
+    "analysts": 14.0,
+    "cash": 210600000.0,
+    "debt": 3000100096.0,
+    "fundamental_score": 29.6
+   },
+   "highlights": [
+    "+10% over the last year; top 10% momentum",
+    "Accumulation: up-day volume 1.7× down-day volume",
+    "Profitable (operating margin 5%)"
+   ],
+   "flags": [
+    "Deep drawdown in the last year (-46%)"
+   ],
+   "setup": {
+    "asof": "2026-12-18",
+    "regime": "neutral",
+    "status": "waiting",
+    "tradeable": false,
+    "earnings_blackout": false,
+    "reasons": [
+     "Buy zone $2.93–$3.11 where 5 supports line up: VWAP from the Jun 29 low $3.01, old high Aug 04 (now support) $2.96, old high Sep 02 (now support) $2.98, old high Aug 19 (now support) $3.09.",
+     "Neutral (trend strength 83%). Limit entry $3.04, stop $2.64 (13.2% risk), targets $3.84 / $4.24.",
+     "Nearest resistance $3.75 (50-day average overhead) = 1.8R of upside."
+    ],
+    "warnings": [
+     "Wide stop (13% of price): size the position down.",
+     "Market is risk-off: new buys paused."
+    ],
+    "close": 3.59,
+    "atr": 0.2347,
+    "zone_low": 2.93,
+    "zone_high": 3.11,
+    "entry": 3.04,
+    "stop": 2.64,
+    "target1": 3.84,
+    "target2": 4.24,
+    "risk_per_share": 0.4,
+    "trend_strength": 0.83,
+    "reward_risk": 2.0,
+    "rr_to_resistance": 1.77,
+    "distance_to_zone_pct": 13.37,
+    "signal_score": 65.8,
+    "confluence": [
+     {
+      "price": 3.01,
+      "kind": "AVWAP_LOW",
+      "weight": 1.5,
+      "note": "VWAP from the Jun 29 low"
+     },
+     {
+      "price": 2.96,
+      "kind": "BREAKOUT_RETEST",
+      "weight": 1.25,
+      "note": "old high Aug 04 (now support)"
+     },
+     {
+      "price": 2.98,
+      "kind": "BREAKOUT_RETEST",
+      "weight": 1.25,
+      "note": "old high Sep 02 (now support)"
+     },
+     {
+      "price": 3.09,
+      "kind": "BREAKOUT_RETEST",
+      "weight": 1.25,
+      "note": "old high Aug 19 (now support)"
+     },
+     {
+      "price": 3.0,
+      "kind": "SWING_LOW",
+      "weight": 1.0,
+      "note": "swing low Oct 21"
+     }
+    ],
+    "resistance": [
+     {
+      "price": 3.7492,
+      "kind": "SMA50",
+      "weight": 1.0,
+      "note": "50-day average overhead"
+     },
+     {
+      "price": 4.64,
+      "kind": "HIGH_52W",
+      "weight": 1.5,
+      "note": "52-week high"
+     }
+    ],
+    "breakout": null,
+    "indicators": {
+     "rsi2": 52.605,
+     "rsi14": 41.1778,
+     "ema20": 3.9042,
+     "sma50": 3.7492,
+     "sma200": 2.7307,
+     "atr_pct": 6.5377,
+     "avg_vol50": 6473324.0,
+     "vol_ratio5": 1.1682,
+     "rs_63d": 0.4922,
+     "high_55d": 4.64,
+     "high_52w": 4.64,
+     "updown_vol": 1.6564
+    }
+   },
+   "position": {
+    "shares": 250,
+    "cost": 760.0,
+    "risk_dollars": 100.0,
+    "pct_of_account": 7.6
+   },
+   "backtest": {
+    "trades": 5,
+    "win_rate": 0.4,
+    "avg_r": 0.48,
+    "expectancy_r": 0.48,
+    "profit_factor": 2.78,
+    "avg_hold_days": 9.0,
+    "strategy_return_pct": 7.5,
+    "buy_hold_pct": 10.1,
+    "random_entry_pctile": 70.0,
+    "details": {
+     "window": {
+      "start": "2025-12-17",
+      "end": "2026-12-18"
+     },
+     "total_r": 2.42,
+     "account_return_pct": 2.2,
+     "max_consec_losses": 1,
+     "exits": {
+      "time": 2,
+      "stop": 2,
+      "target_gap": 1
+     },
+     "random_avg_r": 0.1391,
+     "edge_r": 0.3444,
+     "p_value": 0.3023,
+     "open_trade": null,
+     "recent_trades": [
+      {
+       "setup": "breakout",
+       "entry_date": "2026-07-28",
+       "exit_date": "2026-08-18",
+       "entry": 2.8042,
+       "exit": 2.7359,
+       "r": -0.3189,
+       "reason": "time"
+      },
+      {
+       "setup": "pullback",
+       "entry_date": "2026-08-20",
+       "exit_date": "2026-09-11",
+       "entry": 2.5538,
+       "exit": 2.696,
+       "r": 1.3689,
+       "reason": "time"
+      },
+      {
+       "setup": "pullback",
+       "entry_date": "2026-09-15",
+       "exit_date": "2026-09-17",
+       "entry": 2.7041,
+       "exit": 2.4763,
+       "r": -1.0166,
+       "reason": "stop"
+      },
+      {
+       "setup": "breakout",
+       "entry_date": "2026-10-28",
+       "exit_date": "2026-11-05",
+       "entry": 3.325,
+       "exit": 3.7943,
+       "r": 2.407,
+       "reason": "target_gap"
+      },
+      {
+       "setup": "pullback",
+       "entry_date": "2026-11-12",
+       "exit_date": "2026-11-23",
+       "entry": 3.9059,
+       "exit": 3.9,
+       "r": -0.0229,
+       "reason": "stop"
+      }
+     ],
+     "note": "In-sample: this stock was picked *because* it did well this year, so treat these numbers as a sanity check; the walk-forward test is the honest one."
+    }
+   },
+   "earnings_date": "2027-02-04",
+   "chart": "reports/charts/COTY.png",
+   "last_close": 3.59,
+   "prev_close": 3.61,
+   "chg_1d_pct": -0.55,
+   "asof": "2026-12-18",
+   "spark": [
+    2.65,
+    2.68,
+    2.69,
+    2.61,
+    2.65,
+    2.66,
+    2.72,
+    2.79,
+    2.8,
+    2.79,
+    2.85,
+    2.91,
+    2.95,
+    2.94,
+    3.19,
+    3.2,
+    3.19,
+    3.22,
+    3.05,
+    3.21,
+    3.23,
+    3.23,
+    3.29,
+    3.36,
+    3.35,
+    3.4,
+    3.48,
+    3.29,
+    3.47,
+    3.91,
+    4.05,
+    4.22,
+    4.33,
+    4.06,
+    4.03,
+    4.04,
+    4.17,
+    4.08,
+    4.21,
+    4.05,
+    3.95,
+    4.01,
+    4.19,
+    4.25,
+    4.37,
+    4.4,
+    4.45,
+    4.43,
+    4.55,
+    4.47,
+    4.46,
+    4.4,
+    4.34,
+    3.61,
+    3.64,
+    3.79,
+    3.6,
+    3.39,
+    3.61,
+    3.59
+   ]
+  },
+  {
+   "ticker": "WIT",
+   "name": "Wipro Limited",
+   "sector": "Unknown",
+   "industry": "Unknown",
+   "exchange": "NYSE",
+   "market_cap": 21152251904.0,
+   "rank": 7,
+   "score": 52.0,
+   "technical_score": 48.8,
+   "fundamental_score": 61.7,
+   "score_breakdown": {
+    "momentum": 44.8,
+    "trend": 57.1,
+    "risk_adjusted": 33.3,
+    "risk": 59.4,
+    "liquidity": 55.7,
+    "fundamentals": 61.7
+   },
+   "metrics": {
+    "ret_1y_pct": -25.5,
+    "ret_6m_pct": -5.2,
+    "ret_3m_pct": 25.7,
+    "ret_1m_pct": 4.0,
+    "vol_ann_pct": 47.4,
+    "max_dd_pct": -46.8,
+    "sharpe": -0.62,
+    "dollar_vol_med": 14324510,
+    "pct_from_52w_high": -31.3,
+    "beta": 0.28,
+    "rs_3m_pct": 31.9
+   },
+   "fundamentals": {
+    "revenue_growth_pct": 9.1,
+    "profit_margin_pct": 13.6,
+    "operating_margin_pct": 16.0,
+    "debt_to_equity": 27.8,
+    "shares_change_1y_pct": -8.0,
+    "short_pct_float": 3.3,
+    "inst_pct": 4.0,
+    "analyst_target": 1.74,
+    "analysts": 8.0,
+    "cash": 435553992704.0,
+    "debt": 221065003008.0,
+    "fundamental_score": 61.7
+   },
+   "highlights": [
+    "-25% over the last year; top 55% momentum",
+    "Accumulation: up-day volume 1.5× down-day volume",
+    "Buying back stock (-8% shares in 1y)",
+    "Profitable (operating margin 16%)",
+    "More cash than debt"
+   ],
+   "flags": [
+    "Deep drawdown in the last year (-47%)"
+   ],
+   "setup": {
+    "asof": "2026-12-18",
+    "regime": "uptrend",
+    "status": "waiting",
+    "tradeable": false,
+    "earnings_blackout": false,
+    "reasons": [
+     "Buy zone $1.99–$2.04 where 4 supports line up: VWAP from the Sep 29 low $2.02, swing low Oct 27 $2.02, 200-day average $2.01, swing low Nov 19 $2.00.",
+     "Uptrend (trend strength 67%). Limit entry $2.02, stop $1.94 (4.0% risk), targets $2.18 / $2.26.",
+     "Nearest resistance $2.31 (swing high Dec 07) = 3.6R of upside."
+    ],
+    "warnings": [
+     "Market is risk-off: new buys paused."
+    ],
+    "close": 2.1,
+    "atr": 0.0644,
+    "zone_low": 1.99,
+    "zone_high": 2.04,
+    "entry": 2.02,
+    "stop": 1.94,
+    "target1": 2.18,
+    "target2": 2.26,
+    "risk_per_share": 0.08,
+    "trend_strength": 0.67,
+    "reward_risk": 2.0,
+    "rr_to_resistance": 3.62,
+    "distance_to_zone_pct": 2.86,
+    "signal_score": 71.7,
+    "confluence": [
+     {
+      "price": 2.0186,
+      "kind": "AVWAP_LOW",
+      "weight": 1.5,
+      "note": "VWAP from the Sep 29 low"
+     },
+     {
+      "price": 2.02,
+      "kind": "SWING_LOW",
+      "weight": 1.5,
+      "note": "swing low Oct 27"
+     },
+     {
+      "price": 2.0084,
+      "kind": "SMA200",
+      "weight": 1.25,
+      "note": "200-day average"
+     },
+     {
+      "price": 2.0,
+      "kind": "SWING_LOW",
+      "weight": 1.0,
+      "note": "swing low Nov 19"
+     }
+    ],
+    "resistance": [
+     {
+      "price": 2.31,
+      "kind": "SWING_HIGH",
+      "weight": 1.0,
+      "note": "swing high Dec 07"
+     },
+     {
+      "price": 2.4719,
+      "kind": "SWING_HIGH",
+      "weight": 1.0,
+      "note": "swing high Jun 01"
+     },
+     {
+      "price": 2.5016,
+      "kind": "SWING_HIGH",
+      "weight": 1.0,
+      "note": "swing high Jun 17"
+     },
+     {
+      "price": 2.5313,
+      "kind": "SWING_HIGH",
+      "weight": 1.0,
+      "note": "swing high Mar 10"
+     }
+    ],
+    "breakout": null,
+    "indicators": {
+     "rsi2": 58.4681,
+     "rsi14": 46.4507,
+     "ema20": 2.1412,
+     "sma50": 2.0924,
+     "sma200": 2.0084,
+     "atr_pct": 3.0686,
+     "avg_vol50": 8975988.0,
+     "vol_ratio5": 1.348,
+     "rs_63d": 0.3194,
+     "high_55d": 2.31,
+     "high_52w": 3.0553,
+     "updown_vol": 1.5247
+    }
+   },
+   "position": {
+    "shares": 990,
+    "cost": 1999.8,
+    "risk_dollars": 79.2,
+    "pct_of_account": 20.0
+   },
+   "backtest": {
+    "trades": 4,
+    "win_rate": 0.5,
+    "avg_r": 1.3,
+    "expectancy_r": 1.3,
+    "profit_factor": 5.64,
+    "avg_hold_days": 5.5,
+    "strategy_return_pct": 17.4,
+    "buy_hold_pct": -25.5,
+    "random_entry_pctile": 94.6667,
+    "details": {
+     "window": {
+      "start": "2025-12-17",
+      "end": "2026-12-18"
+     },
+     "total_r": 5.18,
+     "account_return_pct": 3.5,
+     "max_consec_losses": 2,
+     "exits": {
+      "target": 2,
+      "stop_gap": 1,
+      "stop": 1
+     },
+     "random_avg_r": -0.1106,
+     "edge_r": 1.4058,
+     "p_value": 0.0565,
+     "open_trade": null,
+     "recent_trades": [
+      {
+       "setup": "breakout",
+       "entry_date": "2025-12-19",
+       "exit_date": "2025-12-22",
+       "entry": 2.8843,
+       "exit": 3.0354,
+       "r": 1.7922,
+       "reason": "target"
+      },
+      {
+       "setup": "pullback",
+       "entry_date": "2025-12-29",
+       "exit_date": "2026-01-16",
+       "entry": 2.8543,
+       "exit": 2.7545,
+       "r": -1.058,
+       "reason": "stop_gap"
+      },
+      {
+       "setup": "pullback",
+       "entry_date": "2026-01-27",
+       "exit_date": "2026-01-29",
+       "entry": 2.5152,
+       "exit": 2.5115,
+       "r": -0.0578,
+       "reason": "stop"
+      },
+      {
+       "setup": "pullback",
+       "entry_date": "2026-06-08",
+       "exit_date": "2026-06-16",
+       "entry": 2.0102,
+       "exit": 2.3265,
+       "r": 4.5047,
+       "reason": "target"
+      }
+     ],
+     "note": "In-sample: this stock was picked *because* it did well this year, so treat these numbers as a sanity check; the walk-forward test is the honest one."
+    }
+   },
+   "earnings_date": "2027-01-15",
+   "chart": "reports/charts/WIT.png",
+   "last_close": 2.1,
+   "prev_close": 2.07,
+   "chg_1d_pct": 1.45,
+   "asof": "2026-12-18",
+   "spark": [
+    1.65,
+    1.62,
+    1.61,
+    1.65,
+    1.76,
+    1.72,
+    1.69,
+    1.68,
+    1.67,
+    1.67,
+    1.7,
+    1.7,
+    1.8,
+    1.8,
+    1.87,
+    1.95,
+    1.93,
+    2.05,
+    2.15,
+    2.19,
+    2.11,
+    2.09,
+    2.04,
+    2.06,
+    2.11,
+    2.16,
+    2.15,
+    2.15,
+    2.16,
+    2.16,
+    2.16,
+    2.14,
+    2.17,
+    2.16,
+    2.13,
+    2.12,
+    2.11,
+    2.05,
+    2.02,
+    2.02,
+    2.05,
+    2.08,
+    2.1,
+    2.17,
+    2.21,
+    2.2,
+    2.19,
+    2.19,
+    2.17,
+    2.2,
+    2.22,
+    2.28,
+    2.26,
+    2.17,
+    2.19,
+    2.17,
+    2.14,
+    2.05,
+    2.07,
+    2.1
+   ]
+  },
+  {
+   "ticker": "SNAP",
+   "name": "Snap Inc.",
+   "sector": "Unknown",
+   "industry": "Unknown",
+   "exchange": "NYSE",
+   "market_cap": 10057309184.0,
+   "rank": 8,
+   "score": 45.4,
+   "technical_score": 46.4,
+   "fundamental_score": 42.5,
+   "score_breakdown": {
+    "momentum": 49.5,
+    "trend": 66.5,
+    "risk_adjusted": 26.4,
+    "risk": 22.0,
+    "liquidity": 64.2,
+    "fundamentals": 42.5
+   },
+   "metrics": {
+    "ret_1y_pct": -25.9,
+    "ret_6m_pct": 20.1,
+    "ret_3m_pct": -2.5,
+    "ret_1m_pct": 2.2,
+    "vol_ann_pct": 62.9,
+    "max_dd_pct": -55.3,
+    "sharpe": -0.48,
+    "dollar_vol_med": 198711712,
+    "pct_from_52w_high": -38.7,
+    "beta": 1.55,
+    "rs_3m_pct": 3.7
+   },
+   "fundamentals": {
+    "revenue_growth_pct": 14.3,
+    "profit_margin_pct": -2.3,
+    "operating_margin_pct": 0.1,
+    "debt_to_equity": 185.1,
+    "shares_change_1y_pct": 2.2,
+    "short_pct_float": 7.0,
+    "inst_pct": 44.8,
+    "analyst_target": 6.88,
+    "analysts": 36.0,
+    "cash": 2770647040.0,
+    "debt": 4127963904.0,
+    "fundamental_score": 42.5
+   },
+   "highlights": [
+    "-26% over the last year; top 50% momentum"
+   ],
+   "flags": [
+    "Deep drawdown in the last year (-55%)"
+   ],
+   "setup": {
+    "asof": "2026-12-18",
+    "regime": "neutral",
+    "status": "waiting",
+    "tradeable": false,
+    "earnings_blackout": false,
+    "reasons": [
+     "Buy zone $5.27–$5.48 where 6 supports line up: VWAP from the Jun 26 low $5.37, 200-day average $5.33, old high Nov 11 (now support) $5.43, VWAP from the Dec 10 swing low $5.39.",
+     "Neutral (trend strength 67%). Limit entry $5.40, stop $5.04 (6.7% risk), targets $6.12 / $6.48.",
+     "Nearest resistance $5.59 (50-day average overhead) = 0.5R of upside.",
+     "Volume is drying up on the pullback (healthy)."
+    ],
+    "warnings": [
+     "Market is risk-off: new buys paused.",
+     "Resistance is close overhead: limited upside from the zone."
+    ],
+    "close": 5.56,
+    "atr": 0.307,
+    "zone_low": 5.27,
+    "zone_high": 5.48,
+    "entry": 5.4,
+    "stop": 5.04,
+    "target1": 6.12,
+    "target2": 6.48,
+    "risk_per_share": 0.36,
+    "trend_strength": 0.67,
+    "reward_risk": 2.0,
+    "rr_to_resistance": 0.52,
+    "distance_to_zone_pct": 1.44,
+    "signal_score": 57.7,
+    "confluence": [
+     {
+      "price": 5.3714,
+      "kind": "AVWAP_LOW",
+      "weight": 1.5,
+      "note": "VWAP from the Jun 26 low"
+     },
+     {
+      "price": 5.3285,
+      "kind": "SMA200",
+      "weight": 1.25,
+      "note": "200-day average"
+     },
+     {
+      "price": 5.43,
+      "kind": "BREAKOUT_RETEST",
+      "weight": 1.25,
+      "note": "old high Nov 11 (now support)"
+     },
+     {
+      "price": 5.3853,
+      "kind": "AVWAP_SWING",
+      "weight": 1.0,
+      "note": "VWAP from the Dec 10 swing low"
+     },
+     {
+      "price": 5.3907,
+      "kind": "EMA20",
+      "weight": 1.0,
+      "note": "20-day EMA"
+     },
+     {
+      "price": 5.3342,
+      "kind": "POC",
+      "weight": 0.94,
+      "note": "heaviest-volume price (POC)"
+     }
+    ],
+    "resistance": [
+     {
+      "price": 5.588,
+      "kind": "SMA50",
+      "weight": 1.0,
+      "note": "50-day average overhead"
+     },
+     {
+      "price": 5.74,
+      "kind": "SWING_HIGH",
+      "weight": 1.0,
+      "note": "swing high Dec 14"
+     },
+     {
+      "price": 6.005,
+      "kind": "SWING_HIGH",
+      "weight": 1.0,
+      "note": "swing high Dec 02"
+     },
+     {
+      "price": 6.589,
+      "kind": "SWING_HIGH",
+      "weight": 1.0,
+      "note": "swing high Oct 22"
+     }
+    ],
+    "breakout": null,
+    "indicators": {
+     "rsi2": 80.3131,
+     "rsi14": 53.987,
+     "ema20": 5.3907,
+     "sma50": 5.588,
+     "sma200": 5.3285,
+     "atr_pct": 5.5218,
+     "avg_vol50": 40631992.0,
+     "vol_ratio5": 0.6633,
+     "rs_63d": 0.0374,
+     "high_55d": 6.85,
+     "high_52w": 9.07,
+     "updown_vol": 0.7956
+    }
+   },
+   "position": {
+    "shares": 277,
+    "cost": 1495.8,
+    "risk_dollars": 99.72,
+    "pct_of_account": 15.0
+   },
+   "backtest": {
+    "trades": 8,
+    "win_rate": 0.25,
+    "avg_r": -0.45,
+    "expectancy_r": -0.45,
+    "profit_factor": 0.44,
+    "avg_hold_days": 4.9,
+    "strategy_return_pct": -20.9,
+    "buy_hold_pct": -25.9,
+    "random_entry_pctile": 14.0,
+    "details": {
+     "window": {
+      "start": "2025-12-17",
+      "end": "2026-12-18"
+     },
+     "total_r": -3.6,
+     "account_return_pct": -3.2,
+     "max_consec_losses": 2,
+     "exits": {
+      "stop": 4,
+      "stop_gap": 2,
+      "time": 1,
+      "target_gap": 1
+     },
+     "random_avg_r": 0.0114,
+     "edge_r": -0.4609,
+     "p_value": 0.8605,
+     "open_trade": null,
+     "recent_trades": [
+      {
+       "setup": "pullback",
+       "entry_date": "2026-06-08",
+       "exit_date": "2026-06-11",
+       "entry": 5.5483,
+       "exit": 5.1123,
+       "r": -1.0179,
+       "reason": "stop"
+      },
+      {
+       "setup": "pullback",
+       "entry_date": "2026-06-16",
+       "exit_date": "2026-06-16",
+       "entry": 5.6184,
+       "exit": 5.2122,
+       "r": -1.0197,
+       "reason": "stop"
+      },
+      {
+       "setup": "pullback",
+       "entry_date": "2026-09-23",
+       "exit_date": "2026-10-09",
+       "entry": 5.2679,
+       "exit": 5.986,
+       "r": 2.1253,
+       "reason": "target_gap"
+      },
+      {
+       "setup": "breakout",
+       "entry_date": "2026-10-12",
+       "exit_date": "2026-10-15",
+       "entry": 6.3896,
+       "exit": 5.9211,
+       "r": -1.0905,
+       "reason": "stop_gap"
+      },
+      {
+       "setup": "pullback",
+       "entry_date": "2026-11-05",
+       "exit_date": "2026-11-05",
+       "entry": 5.2979,
+       "exit": 5.1123,
+       "r": -1.0432,
+       "reason": "stop"
+      }
+     ],
+     "note": "In-sample: this stock was picked *because* it did well this year, so treat these numbers as a sanity check; the walk-forward test is the honest one."
+    }
+   },
+   "earnings_date": "2027-02-03",
+   "chart": "reports/charts/SNAP.png",
+   "last_close": 5.56,
+   "prev_close": 5.58,
+   "chg_1d_pct": -0.36,
+   "asof": "2026-12-18",
+   "spark": [
+    5.42,
+    5.22,
+    5.34,
+    5.4,
+    5.65,
+    5.58,
+    5.61,
+    5.78,
+    5.81,
+    5.86,
+    6.23,
+    6.53,
+    6.49,
+    6.1,
+    6.44,
+    6.13,
+    6.27,
+    6.38,
+    6.35,
+    6.35,
+    6.34,
+    6.34,
+    6.08,
+    5.96,
+    5.68,
+    5.34,
+    5.45,
+    5.59,
+    5.92,
+    5.09,
+    4.96,
+    5.05,
+    5.0,
+    5.34,
+    5.22,
+    5.26,
+    5.09,
+    5.5,
+    5.44,
+    5.12,
+    4.55,
+    4.92,
+    4.89,
+    5.04,
+    5.19,
+    5.35,
+    5.94,
+    5.8,
+    5.61,
+    5.37,
+    5.32,
+    5.31,
+    5.33,
+    5.24,
+    5.41,
+    5.37,
+    5.27,
+    5.31,
+    5.58,
+    5.56
+   ]
+  }
+ ],
+ "alternates": [
+  {
+   "ticker": "AMC",
+   "name": "AMC Entertainment Holdings, Inc.",
+   "rank": 6,
+   "score": 64.9,
+   "sector": "Unknown",
+   "last_close": 3.67,
+   "skipped": "share count +74% in a year (serial dilution)"
+  }
+ ]
+}

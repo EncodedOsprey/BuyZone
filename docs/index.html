@@ -1,0 +1,1407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f2f4f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BuyZone">
+<meta name="format-detection" content="telephone=no">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'unsafe-eval'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>BuyZone · 1 in zone · Fri Dec 18</title>
+<style>
+/* BuyZone dashboard. Mobile-first (373px iPhone Duo front screen), 2+ columns when unfolded. */
+:root{
+  color-scheme:light dark;
+  --bg:#f2f4f7;--card:#fff;--card2:#f3f5f8;--text:#1f2328;--muted:#58616c;--border:#d8dde3;
+  --accent:#0969da;--green:#1a7f37;--red:#cf222e;--amber:#8a5d00;--orange:#bc4c00;--purple:#8250df;--teal:#0e7490;
+  --zone:rgba(26,127,55,.18);--zone-edge:rgba(26,127,55,.6);--track:#c9d1d9;--hdr:rgba(242,244,247,.9);
+  --g-bg:#dafbe1;--r-bg:#ffebe9;--a-bg:#fff4d4;--o-bg:#fff1e5;--p-bg:#f1eaff;--t-bg:#dff5f9;--n-bg:#eef1f4;
+  --shadow:0 1px 2px rgba(31,35,40,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --bg:#0b0f14;--card:#151b23;--card2:#1d2630;--text:#e6edf3;--muted:#9ba6b2;--border:#2a3542;
+    --accent:#4c9bff;--green:#3fb950;--red:#ff6b61;--amber:#e3b341;--orange:#f0883e;--purple:#b392f0;--teal:#39c5cf;
+    --zone:rgba(63,185,80,.24);--zone-edge:rgba(63,185,80,.75);--track:#3b4654;--hdr:rgba(11,15,20,.88);
+    --g-bg:rgba(63,185,80,.16);--r-bg:rgba(255,107,97,.16);--a-bg:rgba(227,179,65,.16);--o-bg:rgba(240,136,62,.16);
+    --p-bg:rgba(179,146,240,.16);--t-bg:rgba(57,197,207,.15);--n-bg:rgba(155,166,178,.14);--shadow:0 0 #0000;
+  }
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#0b0f14;--card:#151b23;--card2:#1d2630;--text:#e6edf3;--muted:#9ba6b2;--border:#2a3542;
+  --accent:#4c9bff;--green:#3fb950;--red:#ff6b61;--amber:#e3b341;--orange:#f0883e;--purple:#b392f0;--teal:#39c5cf;
+  --zone:rgba(63,185,80,.24);--zone-edge:rgba(63,185,80,.75);--track:#3b4654;--hdr:rgba(11,15,20,.88);
+  --g-bg:rgba(63,185,80,.16);--r-bg:rgba(255,107,97,.16);--a-bg:rgba(227,179,65,.16);--o-bg:rgba(240,136,62,.16);
+  --p-bg:rgba(179,146,240,.16);--t-bg:rgba(57,197,207,.15);--n-bg:rgba(155,166,178,.14);--shadow:0 0 #0000;
+}
+:root[data-theme=light]{color-scheme:light}
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(64px + env(safe-area-inset-top))}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;overflow-wrap:anywhere;
+  padding-bottom:env(safe-area-inset-bottom)}
+a{color:var(--accent)}
+h2{font-size:20px;line-height:1.25;margin:0 0 10px;letter-spacing:-.01em}
+h3{font-size:16px;margin:16px 0 6px}
+p{margin:0 0 8px}
+.wrap{max-width:1180px;margin:0 auto;
+  padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.up{color:var(--green)}.down{color:var(--red)}.flat{color:var(--muted)}
+
+/* sticky header */
+.top{position:sticky;top:0;z-index:20;background:var(--hdr);border-bottom:1px solid var(--border);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
+  padding-top:env(safe-area-inset-top)}
+.bar{display:flex;align-items:center;gap:8px;min-height:52px;flex-wrap:wrap;padding-top:4px;padding-bottom:4px}
+.brand{font-weight:800;font-size:19px;letter-spacing:-.02em;margin-right:auto;white-space:nowrap}
+.brand b{color:var(--green)}
+.regime,.live{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:13px;
+  font-weight:700;white-space:nowrap;background:var(--n-bg)}
+.regime::before,.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.regime.r-risk_on{background:var(--g-bg)}.regime.r-risk_on::before{background:var(--green)}
+.regime.r-neutral{background:var(--a-bg)}.regime.r-neutral::before{background:var(--amber)}
+.regime.r-risk_off{background:var(--r-bg)}.regime.r-risk_off::before{background:var(--red)}
+.live{background:var(--t-bg)}.live::before{background:var(--teal);animation:pulse 2s ease-in-out infinite}
+.live.closed::before{animation:none}
+@keyframes pulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.live::before{animation:none}.chev{transition:none!important}}
+.updated{font-size:13px;color:var(--muted);white-space:nowrap}
+.updated.stale{color:var(--amber);font-weight:700}
+
+/* market summary + banners */
+.market{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.market .sum-line{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0 0 4px}
+.banner{border-radius:12px;padding:10px 12px;margin:10px 0 0;font-size:15px;background:var(--a-bg);color:var(--text)}
+.banner.risk{background:var(--r-bg)}
+
+/* orders for the next session */
+.orders{margin:12px 0 0;padding:12px 14px}
+.orders h2{font-size:17px;margin:0 0 2px}
+.orders p{margin:6px 0 0}
+.orders .rows li{padding:0}
+.ord{display:block;min-height:44px;padding:9px 0;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.ord .sz{white-space:nowrap;font-weight:700}
+.ord .t b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* filter chips + sort */
+.controls{margin:12px 0 10px}
+.chips{display:flex;gap:6px}
+.chip{appearance:none;-webkit-appearance:none;flex:1 1 auto;min-height:48px;padding:4px 6px;border-radius:14px;border:1px solid var(--border);
+  background:var(--card);color:var(--text);font:inherit;font-size:14px;font-weight:600;line-height:1.15;cursor:pointer;white-space:nowrap;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:44px;
+  -webkit-tap-highlight-color:transparent}
+@media (max-width:359px){.chips{gap:4px}.chip{font-size:13px;padding:4px 3px}}
+.chip .n{font-size:12px;font-weight:700;color:var(--muted)}
+.chip .wide{display:none}
+.chip[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.chip[aria-pressed=true] .n{color:inherit;opacity:.75}
+.row2{display:flex;align-items:center;gap:10px;margin-top:8px}
+.hint{flex:1 1 auto;min-width:0;font-size:13px;color:var(--muted);line-height:1.3}
+.seg{display:inline-flex;flex:none;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--card)}
+.seg button{appearance:none;-webkit-appearance:none;min-height:44px;min-width:44px;padding:0 13px;border:0;background:none;color:var(--text);
+  font:inherit;font-size:14px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.seg button+button{border-left:1px solid var(--border)}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* cards */
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+.empty{padding:24px 12px;text-align:center;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.card.s-in_zone{border-color:var(--zone-edge);box-shadow:inset 4px 0 0 var(--green),var(--shadow)}
+.card.s-breakout{box-shadow:inset 4px 0 0 var(--purple),var(--shadow)}
+.card.s-near{box-shadow:inset 4px 0 0 var(--teal),var(--shadow)}
+.card.bk{border-color:var(--border);box-shadow:inset 4px 0 0 var(--red),var(--shadow)}
+.bk-row{margin-top:8px}
+.chip-bk{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:13px;font-weight:700;
+  white-space:nowrap;background:var(--r-bg);color:var(--red)}
+.sum{appearance:none;-webkit-appearance:none;display:block;width:100%;margin:0;padding:12px 12px 10px;border:0;background:none;
+  color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:16px}
+.sum:focus-visible{outline-offset:-3px}
+.sum>span{display:block}
+.r1{display:grid!important;grid-template-columns:28px minmax(0,1fr) minmax(52px,92px) auto;gap:8px;align-items:center}
+.rank{width:28px;height:28px;border-radius:50%;background:var(--card2);border:1px solid var(--border);display:grid;place-items:center;
+  font-size:13px;font-weight:800;color:var(--muted)}
+.id{min-width:0;display:flex;flex-direction:column}
+.tk{font-size:18px;font-weight:800;line-height:1.2;letter-spacing:.01em}
+.nm{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.px{display:flex;flex-direction:column;align-items:flex-end;text-align:right}
+.price-row{display:flex;align-items:center;gap:5px}
+.price{font-size:17px;font-weight:800;line-height:1.2;white-space:nowrap}
+.ldot{width:7px;height:7px;border-radius:50%;background:var(--teal);flex:none}
+.chg{font-size:13px;font-weight:700;white-space:nowrap;line-height:1.3}
+.spark{position:relative;display:block;height:34px;min-width:0}
+.spark svg{display:block;width:100%;height:100%;overflow:visible}
+.sp-zone{fill:var(--zone)}
+.sp-line{fill:none;stroke:var(--accent);stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}
+.sp-line.up{stroke:var(--green)}.sp-line.down{stroke:var(--red)}
+.sp-dot{position:absolute;left:100%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--text)}
+.r2{display:flex!important;align-items:center;gap:8px;margin-top:10px}
+.pill{display:inline-flex;align-items:center;gap:4px;flex:none;padding:3px 9px;border-radius:999px;font-size:13px;font-weight:700;
+  white-space:nowrap;background:var(--n-bg);color:var(--text)}
+.pill.s-in_zone{background:var(--g-bg);color:var(--green)}
+.pill.s-near{background:var(--t-bg);color:var(--teal)}
+.pill.s-breakout{background:var(--p-bg);color:var(--purple)}
+.pill.s-below_zone{background:var(--a-bg);color:var(--amber)}
+.pill.s-extended{background:var(--o-bg);color:var(--orange)}
+.pill.s-invalidated{background:var(--r-bg);color:var(--red)}
+.pill.s-no_setup,.pill.s-waiting{color:var(--muted)}
+.dist{flex:1 1 auto;min-width:0;font-size:14px;color:var(--muted);line-height:1.3}
+.chev{flex:none;width:24px;height:24px;display:grid!important;place-items:center;color:var(--muted);font-size:14px;transition:transform .2s}
+.sum[aria-expanded=true] .chev{transform:rotate(180deg)}
+
+/* price ladder */
+.ladder{margin-top:8px}
+.ladder.dim{opacity:.55}
+.lad-top{position:relative;display:block;height:18px}
+.lad-pl{position:absolute;bottom:1px;transform:translateX(-50%);font-size:12px;font-weight:800;white-space:nowrap;line-height:1.2}
+.lad-track{position:relative;display:block;height:14px}
+.lad-line{position:absolute;left:0;right:0;top:6px;height:2px;border-radius:1px;background:var(--track)}
+.lad-zone{position:absolute;top:1px;height:12px;border-radius:3px;background:var(--zone);border:1px solid var(--zone-edge)}
+.lad-tick{position:absolute;top:0;width:3px;height:14px;margin-left:-1.5px;border-radius:2px}
+.lad-tick.t-stop{background:var(--red)}.lad-tick.t-entry{background:var(--accent)}.lad-tick.t-t1{background:var(--green)}
+.lad-dot{position:absolute;top:7px;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--text);
+  border:3px solid var(--card)}
+.lad-dot.s-in_zone{background:var(--green)}.lad-dot.s-near{background:var(--teal)}.lad-dot.s-breakout{background:var(--purple)}
+.lad-dot.s-invalidated{background:var(--red)}.lad-dot.s-below_zone{background:var(--amber)}.lad-dot.s-extended{background:var(--orange)}
+.lad-leg{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 8px;margin-top:4px;font-size:12px;line-height:1.3;color:var(--muted)}
+.lad-leg .lg-stop{color:var(--red)}.lad-leg .lg-zone{color:var(--green);font-weight:700}.lad-leg .lg-t1{color:var(--green)}
+
+/* expanded details */
+.det{padding:2px 12px 14px;border-top:1px solid var(--border)}
+.det h4{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:14px 0 6px}
+.det .note{font-size:13px;color:var(--muted);margin:6px 0 0}
+.live-line{margin:12px 0 0;padding:8px 10px;border-radius:10px;background:var(--t-bg);font-size:14px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;margin:0;font-size:15px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;text-align:right;font-weight:700}
+.bul{margin:0;padding-left:20px;font-size:15px}
+.bul li{margin:2px 0}
+.warn{background:var(--a-bg);border-radius:12px;padding:2px 12px 10px;margin-top:12px}
+.warn h4{color:var(--amber)}
+.bars{display:grid;gap:7px}
+.bar-row{display:grid;grid-template-columns:104px minmax(0,1fr) 30px;align-items:center;gap:8px;font-size:14px}
+.bar-bg{display:block;height:8px;border-radius:4px;background:var(--card2);overflow:hidden;border:1px solid var(--border)}
+.bar-fill{display:block;height:100%;border-radius:4px;background:var(--accent)}
+.bar-fill.hi{background:var(--green)}.bar-fill.lo{background:var(--amber)}
+.bv{text-align:right;font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
+.tile{background:var(--card2);border-radius:10px;padding:7px 9px;min-width:0}
+.tile .l{display:block;font-size:12px;color:var(--muted);line-height:1.25}
+.tile .v{display:block;font-size:16px;font-weight:800;line-height:1.3}
+.levels{list-style:none;margin:0;padding:0}
+.levels li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:6px 0;border-bottom:1px solid var(--border);font-size:15px}
+.levels li:last-child{border-bottom:0}
+.levels .k{min-width:0}
+.levels .k small{display:block;color:var(--muted);font-size:12px}
+.levels .p{font-weight:800;white-space:nowrap}
+.levels .side{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-left:6px}
+.levels .sup{color:var(--green)}.levels .res{color:var(--red)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--card2);
+  border:1px solid var(--border);color:var(--accent);font-weight:700;text-decoration:none;font-size:15px}
+
+/* lower sections */
+.panels{display:grid;gap:18px;margin-top:22px}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;box-shadow:var(--shadow);min-width:0}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stats+p{margin-top:10px}
+.stat{background:var(--card2);border-radius:12px;padding:10px 12px;min-width:0}
+.stat .l{display:block;font-size:13px;color:var(--muted)}
+.stat .v{display:block;font-size:24px;font-weight:800;line-height:1.2}
+.stat .s{display:block;font-size:12px;color:var(--muted)}
+.eq{display:block;width:100%;height:56px;margin:10px 0 2px}
+.eq .eq-line{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round}
+.eq .eq-zero{stroke:var(--track);stroke-width:1;stroke-dasharray:3 3}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{padding:9px 0;border-bottom:1px solid var(--border)}
+.rows li:last-child{border-bottom:0}
+.rows .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px}
+.rows .t b{min-width:0}
+.rows .m{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.rows .msg{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;
+  font-size:14px;color:var(--muted);margin-top:2px}
+.alts{display:flex;flex-wrap:wrap;gap:6px}
+.alt{display:inline-flex;align-items:baseline;gap:6px;padding:8px 11px;border-radius:12px;background:var(--card2);font-size:14px}
+.alt b{font-size:15px}
+footer{margin:26px 0 22px;font-size:14px;color:var(--muted)}
+footer .disc{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--text)}
+.nojs ol{padding-left:22px}
+.nojs li{margin:8px 0}
+
+/* unfolded inner screen / tablets */
+@media (min-width:640px){
+  .chip .wide{display:inline}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .chips{flex-wrap:wrap}
+  .chip{flex:0 0 auto;flex-direction:row;gap:6px;padding:0 16px;min-height:44px;border-radius:22px}
+  .controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .controls .chips{flex:1 1 auto}
+  .row2{margin-top:0}
+  .olist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+  .olist li:nth-last-child(2):nth-child(odd){border-bottom:0}
+}
+@media (min-width:900px){.panels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media print{.top{position:static}.controls{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="wrap bar">
+<span class="brand">Buy<b>Zone</b></span>
+<span class="regime r-risk_off" id="regime">Risk-off</span>
+<span class="live" id="live" hidden></span>
+<time class="updated" id="updated" datetime="2026-12-21T18:49:54Z">Updated Mon Dec 21, 1:49 PM ET</time>
+</div>
+</header>
+<main class="wrap" id="app">
+<div class="market" id="market"><p class="sum-line">Small caps (IWM) are below their 50-day and below their 200-day average; 22% of scanned stocks are above their 50-day. Risk-off: new buy alerts are paused until conditions improve.</p></div>
+<div class="controls" id="controls"></div>
+<section class="cards" id="cards" aria-label="Watchlist"></section>
+<p class="empty" id="empty" hidden>No stocks match this filter.</p>
+<noscript><div class="nojs panel"><p>JavaScript is off — basic view.</p><ol><li><b>HAFN</b> $8.34 ⏳ Waiting<br>zone $7.98–$8.29 · entry $8.17 · stop $7.23 · target $10.05</li><li><b>BHC</b> $8.54 🟢 In zone<br>zone $8.36–$8.65 · entry $8.54 · stop $8.05 · target $9.52</li><li><b>AQN</b> $5.75 ⏳ Waiting<br>zone $5.46–$5.57 · entry $5.53 · stop $5.35 · target $5.89</li><li><b>YMM</b> $9.42 ⏳ Waiting<br>zone $8.70–$9.03 · entry $8.90 · stop $8.23 · target $10.24</li><li><b>BTG</b> $4.88 ⏳ Waiting<br>zone $4.63–$4.78 · entry $4.72 · stop $4.45 · target $5.26</li><li><b>COTY</b> $3.59 ⏳ Waiting<br>zone $2.93–$3.11 · entry $3.04 · stop $2.64 · target $3.84</li><li><b>WIT</b> $2.10 ⏳ Waiting<br>zone $1.99–$2.04 · entry $2.02 · stop $1.94 · target $2.18</li><li><b>SNAP</b> $5.56 ⏳ Waiting<br>zone $5.27–$5.48 · entry $5.40 · stop $5.04 · target $6.12</li></ol></div></noscript>
+<div class="panels">
+<section id="scorecard"></section>
+<section id="alerts"></section>
+<section id="alternates"></section>
+<section id="method"></section>
+</div>
+<footer>
+<p class="disc">⚠️ Not financial advice. Educational tool — markets are risky and past performance does not guarantee future results.</p>
+<div class="btns" id="foot-links"></div>
+<p>Generated Mon Dec 21, 1:49 PM ET · prices through Fri Dec 18 · data: yfinance (listings: yahoo)</p>
+</footer>
+</main>
+<script type="application/json" id="buyzone-data">{"schema":1,"watchlist":{"schema_version":1,"generated_at":"2026-12-21T18:49:54Z","asof":"2026-12-18","next_session":"2026-12-21","data_source":"yfinance (listings: yahoo)","account":{"size":10000,"risk_per_trade_pct":1.0,"max_position_pct":20.0},"market":{"regime":"risk_off","label":"Risk-off","summary":"Small caps (IWM) are below their 50-day and below their 200-day average; 22% of scanned stocks are above their 50-day. Risk-off: new buy alerts are paused until conditions improve.","breadth_above_sma50_pct":21.7,"benchmarks":{"IWM":{"close":266.80999755859375,"sma50":272.0722171020508,"sma200":278.26463630676267,"ret_1m_pct":-0.8247597395371398,"ret_3m_pct":-6.193656623695665},"SPY":{"close":727.3900146484375,"sma50":739.6343969726563,"sma200":731.5478387451171,"ret_1m_pct":-0.06005172952083804,"ret_3m_pct":-5.654615637943483}}},"scan":{"run_at":"2026-12-21T18:49:54Z","asof":"2026-12-18","universe_total":3690,"in_price_range":60,"eligible":53,"shortlisted":9,"lookback_days":252,"method":"Each stock's last year of daily data is scored against every other eligible $1-$10 stock: momentum (12-1 and 6-1 month returns, market-adjusted momentum, closeness to the 52-week high), trend quality (R², Clenow slope, consistency of up days, moving-average alignment), risk-adjusted return (Sharpe, max drawdown, ulcer index), risk (volatility, lottery-like spikes, gap frequency) and liquidity/accumulation. Those percentile ranks are 75% of the score; business quality (margins, growth, cash runway, dilution, short interest, institutional ownership) is 25%. The top 10 are then diversified (max 3 per sector, 2 per industry, no two stocks \u003e0.75 correlated).","filters":{"min_price":1.0,"max_price":10.0,"min_market_cap":100000000,"min_dollar_volume":2000000},"excluded_counts":{"illiquid":4,"price pinned":2,"less than 1 year of trading history":1},"listing_excluded_counts":{"price \u003e $10":1502,"warrant/unit/preferred/fund/SPAC":442,"market cap \u003c $100M or unknown":432,"price \u003c $1":214,"not a common-stock symbol":122},"excluded_examples":[{"ticker":"AMC","reason":"share count +74% in a year (serial dilution)"},{"ticker":"BBDO","reason":"illiquid: median $ volume $0.34M \u003c $2.0M"},{"ticker":"RML","reason":"less than 1 year of trading history"}],"download_failures":0,"runtime_s":170.3},"validation":{"months":12,"top10_avg_monthly_pct":1.41,"universe_avg_monthly_pct":1.46,"excess_avg_monthly_pct":-0.05,"hit_rate":0.5,"mean_ic":0.079,"ic_tstat":0.94,"note":"Ranking trailed the sub-$10 field by -0.1%/month (6/12 months) - treat picks with caution; following the bot's entry alerts lagged buying right away by 0.9% per pick-month (filled 90% of the time at 1.3% above the next-day open, mostly breakouts); signal trades +0.03R each vs +0.07R for random timing (p=0.65).","details":{"method":"Monthly walk-forward: at each month-end the ranking was rebuilt from data up to that day only (point-in-time $1-$10 price, liquidity and history filters), the top 10 picked with the live diversification rules, then held 21 sessions and compared with every other eligible stock and IWM.","horizon_days":21,"universe_size":120,"avg_eligible":39,"iwm_avg_fwd_pct":0.99,"universe_avg_fwd_pct":1.46,"excess_tstat":-0.05,"months_beat_universe":6,"months_beat_iwm":5,"cum_picks_pct":15.36,"cum_universe_pct":16.48,"cum_iwm_pct":10.86,"top_decile_avg_fwd_pct":0.96,"bottom_decile_avg_fwd_pct":5.14,"ic_positive_pct":58.0,"hit_rate_pct":56.0,"patience":{"pick_months":120,"fill_rate_pct":90.0,"pullback_fills":69,"breakout_fills":39,"buy_now_avg_ret_pct":1.19,"follow_alerts_avg_ret_pct":0.33,"advantage_pct":-0.87,"advantage_tstat":-1.31,"note":"Each month's picks: buy at the next open vs. wait for the bot's first buy-zone or breakout fill (cash if none); both sold after 21 sessions.","avg_discount_pct":-1.26,"filled_alert_avg_ret_pct":0.36,"filled_now_avg_ret_pct":1.72,"missed_now_avg_ret_pct":-3.53},"caveats":["Survivorship: free data has no delisted stocks, which flatters the 'all eligible stocks' average (and could flatter the picks).","Fundamentals aren't available point-in-time, so the test covers the price/volume ranking (75% of the live score) and the entry signals, not the 25% business-quality overlay.","Monthly re-ranking here vs. weekly live; returns are before costs except the signal trades, which pay 0.15% slippage per side.","One year is a short sample: a t-stat below ~2 means 'promising, not proven'."],"signals":{"summary":{"trades":160,"win_rate":0.3625,"avg_r":0.026561210527519252,"total_r":4.24979368440308,"profit_factor":1.0452079495522368,"avg_bars":6.61875,"exits":{"stop":74,"target":33,"target_gap":16,"time":15,"stop_gap":22}},"by_setup":{"pullback":{"trades":98,"win_rate":0.2857142857142857,"avg_r":-0.08228473925754787,"total_r":-8.063904447239691,"profit_factor":0.8675017660727714},"breakout":{"trades":62,"win_rate":0.4838709677419355,"avg_r":0.19860803438133504,"total_r":12.313698131642772,"profit_factor":1.371510159700995}},"random":{"trials":300,"avg_r_mean":0.06570000271708544,"avg_r_p05":-0.07588972066747213,"avg_r_p95":0.21881044501207614,"risk_atr":1.5275090356397047,"k":160,"k_realized_mean":159.39,"k_realized_min":157,"complete_trials_pct":53.7,"strategy_avg_r":0.026561210527519252,"edge_r":-0.03913879218956619,"p_value":0.6478405315614618,"percentile":35.333333333333336}},"rows":[{"date":"2025-11-28","n_eligible":37,"picks":["ITUB","LYG","AEG","MFG","NOK","BTG","AQN","ERIC","UGP","CIG"],"picks_fwd_pct":0.29,"universe_fwd_pct":-0.68,"iwm_fwd_pct":0.04,"ic":0.049},{"date":"2025-12-31","n_eligible":34,"picks":["LYG","ITUB","MFG","AEG","AQN","CIG","NOK","UGP","BTG","ERIC"],"picks_fwd_pct":12.8,"universe_fwd_pct":13.99,"iwm_fwd_pct":6.51,"ic":0.444},{"date":"2026-01-30","n_eligible":35,"picks":["LYG","ITUB","AQN","ABEV","MFG","BTG","UGP","AEG","NOK","CIG"],"picks_fwd_pct":2.49,"universe_fwd_pct":-1.67,"iwm_fwd_pct":-0.16,"ic":0.188},{"date":"2026-02-27","n_eligible":35,"picks":["ITUB","LYG","ABEV","UGP","AQN","NOK","BTG","CIG","MFG","AEG"],"picks_fwd_pct":-9.15,"universe_fwd_pct":-9.16,"iwm_fwd_pct":-8.18,"ic":0.255},{"date":"2026-03-31","n_eligible":39,"picks":["ITUB","HAFN","NOK","LYG","ABEV","RIG","AQN","MFG","NMR","BTG"],"picks_fwd_pct":10.74,"universe_fwd_pct":11.6,"iwm_fwd_pct":12.08,"ic":-0.087},{"date":"2026-04-30","n_eligible":38,"picks":["HAFN","ITUB","RIG","UGP","CIG","MFG","LYG","AQN","ABEV","NMR"],"picks_fwd_pct":-5.12,"universe_fwd_pct":0.78,"iwm_fwd_pct":3.96,"ic":-0.438},{"date":"2026-05-29","n_eligible":36,"picks":["UGP","HAFN","RIG","GGB","MFG","AEG","ABEV","LYG","CIG","NMR"],"picks_fwd_pct":-2.35,"universe_fwd_pct":-2.77,"iwm_fwd_pct":3.7,"ic":0.06},{"date":"2026-06-30","n_eligible":45,"picks":["ABEV","MFG","UGP","ITUB","AEG","ENIC","HAFN","LYG","GGB","NMR"],"picks_fwd_pct":10.71,"universe_fwd_pct":4.33,"iwm_fwd_pct":-2.62,"ic":-0.037},{"date":"2026-07-31","n_eligible":46,"picks":["AEG","ENIC","ITUB","ABEV","UGP","LYG","GGB","NMR","HAFN","HLN"],"picks_fwd_pct":-1.01,"universe_fwd_pct":3.65,"iwm_fwd_pct":0.94,"ic":-0.268},{"date":"2026-08-31","n_eligible":36,"picks":["AEG","GGB","UGP","ENIC","HAFN","RIG","ADT","AUR","IBRX","BHC"],"picks_fwd_pct":1.31,"universe_fwd_pct":-2.97,"iwm_fwd_pct":-5.21,"ic":0.587},{"date":"2026-09-30","n_eligible":45,"picks":["UGP","AEG","GGB","HAFN","LYG","NMR","ENIC","IBRX","AUR","BHC"],"picks_fwd_pct":0.44,"universe_fwd_pct":2.06,"iwm_fwd_pct":2.2,"ic":-0.087},{"date":"2026-10-30","n_eligible":48,"picks":["AEG","UGP","NMR","GGB","MFG","RIG","IBRX","SUZ","AMC","BHC"],"picks_fwd_pct":-4.28,"universe_fwd_pct":-1.64,"iwm_fwd_pct":-1.36,"ic":0.277}]}},"stocks":[{"ticker":"HAFN","name":"Hafnia Limited","sector":"Unknown","industry":"Unknown","exchange":"NYSE","market_cap":4609201152.0,"rank":1,"score":73.3,"technical_score":79.3,"fundamental_score":55.4,"score_breakdown":{"momentum":92.5,"trend":96.2,"risk_adjusted":91.2,"risk":57.2,"liquidity":36.8,"fundamentals":55.4},"metrics":{"ret_1y_pct":71.6,"ret_6m_pct":16.2,"ret_3m_pct":-14.1,"ret_1m_pct":-6.5,"vol_ann_pct":41.7,"max_dd_pct":-28.0,"sharpe":1.29,"dollar_vol_med":22681745,"pct_from_52w_high":-25.0,"beta":0.1,"rs_3m_pct":-7.9},"fundamentals":{"revenue_growth_pct":17.8,"profit_margin_pct":26.6,"operating_margin_pct":23.5,"debt_to_equity":31.7,"shares_change_1y_pct":7.3,"short_pct_float":4.6,"inst_pct":39.5,"analyst_target":11.0,"analysts":1.0,"cash":299480992.0,"debt":974336000.0,"fundamental_score":55.4},"highlights":["+72% over the last year; top 8% momentum","Smooth, steady trend (R² 0.77)","Profitable (operating margin 24%)","Revenue growing +18% y/y"],"flags":[],"setup":{"asof":"2026-12-18","regime":"neutral","status":"waiting","tradeable":false,"earnings_blackout":false,"reasons":["Buy zone $7.98–$8.29 where 1 supports line up: 200-day average $8.13.","Neutral (trend strength 50%). Limit entry $8.17, stop $7.23 (11.5% risk), targets $10.05 / $10.99.","Nearest resistance $9.00 (broken support) = 0.9R of upside."],"warnings":["Market is risk-off: new buys paused.","Resistance is close overhead: limited upside from the zone."],"close":8.34,"atr":0.445,"zone_low":7.98,"zone_high":8.29,"entry":8.17,"stop":7.23,"target1":10.05,"target2":10.99,"risk_per_share":0.94,"trend_strength":0.5,"reward_risk":2.0,"rr_to_resistance":0.88,"distance_to_zone_pct":0.6,"signal_score":23.8,"confluence":[{"price":8.1341,"kind":"SMA200","weight":1.25,"note":"200-day average"}],"resistance":[{"price":8.9954,"kind":"BROKEN_SUPPORT","weight":1.0,"note":"broken support"},{"price":9.3143,"kind":"BROKEN_SUPPORT","weight":1.0,"note":"broken support"},{"price":9.6558,"kind":"SMA50","weight":1.0,"note":"50-day average overhead"},{"price":9.88,"kind":"SWING_HIGH","weight":1.0,"note":"swing high Dec 09"}],"breakout":null,"indicators":{"rsi2":20.8023,"rsi14":39.6502,"ema20":9.1397,"sma50":9.6558,"sma200":8.1341,"atr_pct":5.3352,"avg_vol50":2464948.0,"vol_ratio5":1.0716,"rs_63d":-0.0792,"high_55d":11.115,"high_52w":11.115,"updown_vol":0.8212}},"position":{"shares":106,"cost":866.02,"risk_dollars":99.64,"pct_of_account":8.7},"backtest":{"trades":21,"win_rate":0.429,"avg_r":0.36,"expectancy_r":0.36,"profit_factor":1.86,"avg_hold_days":6.1,"strategy_return_pct":33.7,"buy_hold_pct":71.6,"random_entry_pctile":35.0,"details":{"window":{"start":"2025-12-17","end":"2026-12-18"},"total_r":7.54,"account_return_pct":6.2,"max_consec_losses":5,"exits":{"target":5,"target_gap":3,"stop":7,"time":1,"stop_gap":5},"random_avg_r":0.4260204723382985,"edge_r":-0.06704356716763438,"p_value":0.6511627906976745,"open_trade":null,"recent_trades":[{"setup":"breakout","entry_date":"2026-09-08","exit_date":"2026-09-11","entry":8.823215420246125,"exit":9.495735,"r":1.5890715403582518,"reason":"target"},{"setup":"breakout","entry_date":"2026-09-16","exit_date":"2026-09-22","entry":9.63443,"exit":9.286050190448762,"r":-0.8614094146112761,"reason":"stop_gap"},{"setup":"breakout","entry_date":"2026-10-02","exit_date":"2026-10-15","entry":10.185255,"exit":10.064879923820497,"r":-0.22076840410359008,"reason":"stop_gap"},{"setup":"pullback","entry_date":"2026-11-04","exit_date":"2026-11-06","entry":9.77464,"exit":9.276065,"r":-1.0287533014196104,"reason":"stop"},{"setup":"pullback","entry_date":"2026-11-10","exit_date":"2026-11-18","entry":8.903335343837739,"exit":8.889980340821984,"r":-0.023293528227931928,"reason":"stop"}],"note":"In-sample: this stock was picked *because* it did well this year, so treat these numbers as a sanity check; the walk-forward test is the honest one."}},"earnings_date":"2027-02-25","chart":"reports/charts/HAFN.png","last_close":8.34,"prev_close":9.5,"chg_1d_pct":-12.21,"asof":"2026-12-18","spark":[8.92,9.13,9.67,9.94,10.07,10.25,10.28,10.13,10.33,10.85,10.72,10.92,10.85,10.64,10.11,10.01,9.98,10.17,10.53,10.33,10.5,10.77,10.61,10.84,11.06,10.87,10.19,10.4,9.81,9.34,9.37,9.19,9.1,9.42,9.62,9.59,9.39,9.28,8.92,8.98,8.82,8.72,8.86,8.84,8.97,9.11,9.02,9.08,8.91,9.13,9.4,9.61,9.75,9.8,9.1,8.46,8.72,9.14,9.5,8.34]},{"ticker":"BHC","name":"Bausch Health Companies Inc.","sector":"Unknown","industry":"Unknown","exchange":"NYSE","market_cap":3231793152.0,"rank":2,"score":70.4,"technical_score":72.6,"fundamental_score":63.9,"score_breakdown":{"momentum":92.0,"trend":88.4,"risk_adjusted":56.0,"risk":45.9,"liquidity":61.3,"fundamentals":63.9},"metrics":{"ret_1y_pct":25.2,"ret_6m_pct":82.9,"ret_3m_pct":51.4,"ret_1m_pct":-2.2,"vol_ann_pct":58.7,"max_dd_pct":-43.9,"sharpe":0.38,"dollar_vol_med":23331191,"pct_from_52w_high":-9.8,"beta":0.81,"rs_3m_pct":57.6},"fundamentals":{"revenue_growth_pct":9.7,"profit_margin_pct":-7.6,"operating_margin_pct":27.2,"shares_change_1y_pct":0.8,"short_pct_float":2.4,"inst_pct":64.7,"analyst_target":8.8,"analysts":5.0,"cash":2484999936.0,"debt":20714999808.0,"fundamental_score":63.9},"highlights":["+25% over the last year; top 8% momentum","Above rising 50- and 200-day averages","Accumulation: up-day volume 1.7× down-day volume","Profitable (operating margin 27%)","Institutions own 65%"],"flags":[],"setup":{"asof":"2026-12-18","regime":"uptrend","status":"in_zone","tradeable":false,"earnings_blackout":false,"reasons":["Buy zone $8.36–$8.65 where 4 supports line up: swing low Dec 11 $8.40, 20-day EMA $8.58, VWAP from the Dec 11 swing low $8.61, heaviest-volume price (POC) $8.51.","Uptrend (trend strength 83%). Limit entry $8.54, stop $8.05 (5.7% risk), targets $9.52 / $10.01.","Nearest resistance $9.47 (52-week high) = 1.9R of upside."],"warnings":["Market is risk-off: new buys paused."],"close":8.54,"atr":0.3754,"zone_low":8.36,"zone_high":8.65,"entry":8.54,"stop":8.05,"target1":9.52,"target2":10.01,"risk_per_share":0.49,"trend_strength":0.83,"reward_risk":2.0,"rr_to_resistance":1.9,"distance_to_zone_pct":0.0,"signal_score":65.8,"confluence":[{"price":8.4,"kind":"SWING_LOW","weight":1.25,"note":"swing low Dec 11"},{"price":8.58,"kind":"EMA20","weight":1.0,"note":"20-day EMA"},{"price":8.6142,"kind":"AVWAP_SWING","weight":1.0,"note":"VWAP from the Dec 11 swing low"},{"price":8.5063,"kind":"POC","weight":0.91,"note":"heaviest-volume price (POC)"}],"resistance":[{"price":9.47,"kind":"HIGH_52W","weight":1.5,"note":"52-week high"}],"breakout":null,"indicators":{"rsi2":23.8835,"rsi14":51.5987,"ema20":8.58,"sma50":7.8992,"sma200":6.1255,"atr_pct":4.3962,"avg_vol50":3875386.0,"vol_ratio5":0.8861,"rs_63d":0.5761,"high_55d":9.47,"high_52w":9.47,"updown_vol":1.6708}},"position":{"shares":204,"cost":1742.16,"risk_dollars":99.96,"pct_of_account":17.4},"backtest":{"trades":8,"win_rate":0.625,"avg_r":0.46,"expectancy_r":0.46,"profit_factor":2.62,"avg_hold_days":7.2,"strategy_return_pct":24.0,"buy_hold_pct":25.2,"random_entry_pctile":82.0,"details":{"window":{"start":"2025-12-17","end":"2026-12-18"},"total_r":3.72,"account_return_pct":3.4,"max_consec_losses":1,"exits":{"target":2,"stop_gap":1,"stop":2,"time":2,"target_gap":1},"random_avg_r":0.1156166646183248,"edge_r":0.3489603217066624,"p_value":0.18272425249169436,"open_trade":null,"recent_trades":[{"setup":"breakout","entry_date":"2026-08-03","exit_date":"2026-08-04","entry":7.0105,"exit":6.45031,"r":-1.0176021798365122,"reason":"stop"},{"setup":"pullback","entry_date":"2026-08-06","exit_date":"2026-08-27","entry":6.009,"exit":6.290550190448761,"r":0.4862697589788612,"reason":"time"},{"setup":"pullback","entry_date":"2026-08-28","exit_date":"2026-09-09","entry":6.299434961795807,"exit":6.289985809353114,"r":-0.019306247367419097,"reason":"stop"},{"setup":"breakout","entry_date":"2026-10-29","exit_date":"2026-10-30","entry":7.671489847183228,"exit":8.916605304718018,"r":1.2816556561501111,"reason":"target_gap"},{"setup":"pullback","entry_date":"2026-11-02","exit_date":"2026-11-23","entry":8.052059999999999,"exit":8.317504923820495,"r":0.5084567364297143,"reason":"time"}],"note":"In-sample: this stock was picked *because* it did well this year, so treat these numbers as a sanity check; the walk-forward test is the honest one."}},"earnings_date":"2027-02-17","chart":"reports/charts/BHC.png","last_close":8.54,"prev_close":8.54,"chg_1d_pct":0.0,"asof":"2026-12-18","spark":[5.69,5.77,5.8,5.83,5.73,5.8,5.89,6.02,6.15,6.04,6.04,5.93,5.89,5.89,6.31,6.3,6.32,6.42,6.45,6.49,6.44,6.35,6.31,6.92,8.91,8.2,8.02,8.14,8.34,7.96,8.18,8.4,8.29,8.35,8.25,8.35,8.42,8.47,8.73,8.56,8.22,8.33,8.61,8.52,8.67,8.56,8.34,8.79,8.87,9.26,9.09,8.84,9.17,8.46,8.57,8.73,8.6,8.62,8.54,8.54]},{"ticker":"AQN","name":"Algonquin Power \u0026 Utilities Corp.","sector":"Unknown","industry":"Unknown","exchange":"NYSE","market_cap":4408052736.0,"rank":3,"score":66.8,"technical_score":71.6,"fundamental_score":52.2,"score_breakdown":{"momentum":68.9,"trend":63.7,"risk_adjusted":77.4,"risk":95.9,"liquidity":55.7,"fundamentals":52.2},"metrics":{"ret_1y_pct":-2.3,"ret_6m_pct":0.5,"ret_3m_pct":11.2,"ret_1m_pct":3.0,"vol_ann_pct":24.3,"max_dd_pct":-26.8,"sharpe":-0.09,"dollar_vol_med":22043655,"pct_from_52w_high":-16.3,"beta":0.27,"rs_3m_pct":17.4},"fundamentals":{"revenue_growth_pct":10.3,"profit_margin_pct":6.5,"operating_margin_pct":20.8,"debt_to_equity":130.7,"shares_change_1y_pct":0.0,"inst_pct":75.6,"analyst_target":6.38,"analysts":10.0,"cash":44200000.0,"debt":6524199936.0,"fundamental_score":52.2},"highlights":["-2% over the last year; top 31% momentum","Accumulation: up-day volume 1.5× down-day volume","Profitable (operating margin 21%)","Institutions own 76%"],"flags":[],"setup":{"asof":"2026-12-18","regime":"uptrend","status":"waiting","tradeable":false,"earnings_blackout":false,"reasons":["Buy zone $5.46–$5.57 where 6 supports line up: VWAP from the Sep 28 low $5.49, 50-day average $5.56, old high Oct 23 (now support) $5.48, swing low Nov 12 $5.51.","Uptrend (trend strength 67%). Limit entry $5.53, stop $5.35 (3.3% risk), targets $5.89 / $6.07.","Nearest resistance $5.85 (swing high Dec 15) = 1.8R of upside."],"warnings":["Market is risk-off: new buys paused."],"close":5.75,"atr":0.1043,"zone_low":5.46,"zone_high":5.57,"entry":5.53,"stop":5.35,"target1":5.89,"target2":6.07,"risk_per_share":0.18,"trend_strength":0.67,"reward_risk":2.0,"rr_to_resistance":1.78,"distance_to_zone_pct":3.13,"signal_score":61.7,"confluence":[{"price":5.4884,"kind":"AVWAP_LOW","weight":1.5,"note":"VWAP from the Sep 28 low"},{"price":5.5616,"kind":"SMA50","weight":1.5,"note":"50-day average"},{"price":5.48,"kind":"BREAKOUT_RETEST","weight":1.25,"note":"old high Oct 23 (now support)"},{"price":5.51,"kind":"SWING_LOW","weight":1.25,"note":"swing low Nov 12"},{"price":5.47,"kind":"SWING_LOW","weight":1.0,"note":"swing low Nov 06"},{"price":5.5,"kind":"SWING_LOW","weight":1.0,"note":"swing low Nov 19"}],"resistance":[{"price":5.85,"kind":"SWING_HIGH","weight":1.0,"note":"swing high Dec 15"},{"price":5.93,"kind":"SWING_HIGH","weight":1.0,"note":"swing high Dec 04"},{"price":6.1097,"kind":"SWING_HIGH","weight":1.0,"note":"swing high Jul 28"},{"price":6.258,"kind":"SWING_HIGH","weight":1.0,"note":"swing high Apr 27"}],"breakout":null,"indicators":{"rsi2":55.9965,"rsi14":53.943,"ema20":5.7292,"sma50":5.5616,"sma200":5.7051,"atr_pct":1.8132,"avg_vol50":4112376.0,"vol_ratio5":1.0751,"rs_63d":0.1737,"high_55d":5.93,"high_52w":6.8681,"updown_vol":1.4531}},"position":{"shares":361,"cost":1996.33,"risk_dollars":64.98,"pct_of_account":20.0},"backtest":{"trades":8,"win_rate":0.25,"avg_r":-0.51,"expectancy_r":-0.51,"profit_factor":0.42,"avg_hold_days":7.0,"strategy_return_pct":-13.0,"buy_hold_pct":-2.3,"random_entry_pctile":5.666666666666666,"details":{"window":{"start":"2025-12-17","end":"2026-12-18"},"total_r":-4.04,"account_return_pct":-2.7,"max_consec_losses":4,"exits":{"stop":5,"target":1,"stop_gap":1,"time":1},"random_avg_r":0.13185629500039361,"edge_r":-0.6371849337012909,"p_value":0.9435215946843853,"open_trade":null,"recent_trades":[{"setup":"pullback","entry_date":"2026-03-27","exit_date":"2026-04-20","entry":5.959349603022901,"exit":6.141335490703583,"r":1.1420542268594611,"reason":"time"},{"setup":"pullback","entry_date":"2026-05-11","exit_date":"2026-05-15","entry":5.878805000000001,"exit":5.691450000000001,"r":-1.0478174547691597,"reason":"stop"},{"setup":"pullback","entry_date":"2026-07-29","exit_date":"2026-07-31","entry":5.948910000000001,"exit":5.781315,"r":-1.054653577496695,"reason":"stop"},{"setup":"pullback","entry_date":"2026-08-03","exit_date":"2026-08-07","entry":5.738595000000001,"exit":5.541675,"r":-1.0441422094965407,"reason":"stop"},{"setup":"pullback","entry_date":"2026-08-18","exit_date":"2026-08-28","entry":5.738595000000001,"exit":5.561645,"r":-1.0495566297932908,"reason":"stop"}],"note":"In-sample: this stock was picked *because* it did well this year, so treat these numbers as a sanity check; the walk-forward test is the honest one."}},"earnings_date":"2027-03-05","chart":"reports/charts/AQN.png","last_close":5.75,"prev_close":5.74,"chg_1d_pct":0.17,"asof":"2026-12-18","spark":[4.9351,4.945,5.05,5.03,5.03,5.1,5.07,5.06,5.06,5.08,5.11,5.11,5.13,5.15,5.2,5.25,5.16,5.23,5.31,5.45,5.41,5.36,5.42,5.34,5.43,5.46,5.61,5.52,5.64,5.64,5.52,5.66,5.64,5.57,5.53,5.6,5.7,5.6,5.58,5.58,5.59,5.65,5.78,5.75,5.75,5.72,5.81,5.81,5.83,5.87,5.85,5.77,5.79,5.71,5.71,5.77,5.82,5.7,5.74,5.75]},{"ticker":"YMM","name":"Full Truck Alliance Co. Ltd.","sector":"Unknown","industry":"Unknown","exchange":"NYSE","market_cap":9674521600.0,"rank":4,"score":65.4,"technical_score":62.5,"fundamental_score":73.9,"score_breakdown":{"momentum":58.5,"trend":70.5,"risk_adjusted":54.7,"risk":59.1,"liquidity":73.6,"fundamentals":73.9},"metrics":{"ret_1y_pct":-13.9,"ret_6m_pct":21.7,"ret_3m_pct":16.0,"ret_1m_pct":12.4,"vol_ann_pct":34.6,"max_dd_pct":-34.3,"sharpe":-0.43,"dollar_vol_med":70380706,"pct_from_52w_high":-16.9,"beta":0.55,"rs_3m_pct":22.2},"fundamentals":{"revenue_growth_pct":6.8,"profit_margin_pct":35.9,"operating_margin_pct":39.4,"debt_to_equity":0.1,"shares_change_1y_pct":0.0,"short_pct_float":2.5,"inst_pct":84.9,"analyst_target":12.45,"analysts":15.0,"cash":28622155776.0,"debt":21540000.0,"fundamental_score":73.9},"highlights":["-14% over the last year; top 42% momentum","Accumulation: up-day volume 1.4× down-day volume","Profitable (operating margin 39%)","More cash than debt","Institutions own 85%"],"flags":[],"setup":{"asof":"2026-12-18","regime":"uptrend","status":"waiting","tradeable":false,"earnings_blackout":false,"reasons":["Buy zone $8.70–$9.03 where 6 supports line up: VWAP from the Jun 26 low $8.73, 50-day average $8.85, old high Aug 26 (now support) $8.85, old high Oct 14 (now support) $8.92.","Uptrend (trend strength 83%). Limit entry $8.90, stop $8.23 (7.5% risk), targets $10.24 / $10.91.","Nearest resistance $9.57 (swing high Dec 02) = 1.0R of upside."],"warnings":["Market is risk-off: new buys paused.","Resistance is close overhead: limited upside from the zone."],"close":9.42,"atr":0.3015,"zone_low":8.7,"zone_high":9.03,"entry":8.9,"stop":8.23,"target1":10.24,"target2":10.91,"risk_per_share":0.67,"trend_strength":0.83,"reward_risk":2.0,"rr_to_resistance":1.0,"distance_to_zone_pct":4.14,"signal_score":60.8,"confluence":[{"price":8.7328,"kind":"AVWAP_LOW","weight":1.5,"note":"VWAP from the Jun 26 low"},{"price":8.8518,"kind":"SMA50","weight":1.5,"note":"50-day average"},{"price":8.8543,"kind":"BREAKOUT_RETEST","weight":1.25,"note":"old high Aug 26 (now support)"},{"price":8.92,"kind":"BREAKOUT_RETEST","weight":1.25,"note":"old high Oct 14 (now support)"},{"price":8.74,"kind":"SWING_LOW","weight":1.0,"note":"swing low Nov 25"},{"price":9.0,"kind":"SWING_LOW","weight":1.0,"note":"swing low Dec 15"}],"resistance":[{"price":9.57,"kind":"SWING_HIGH","weight":1.0,"note":"swing high Dec 02"},{"price":9.65,"kind":"SWING_HIGH","weight":1.0,"note":"swing high Dec 11"},{"price":9.824,"kind":"SWING_HIGH","weight":1.0,"note":"swing high Feb 10"},{"price":9.9163,"kind":"SWING_HIGH","weight":1.0,"note":"swing high Jan 30"}],"breakout":{"trigger":9.68,"stop":9.23,"target1":10.58,"target2":11.03,"reference_high":9.65,"distance_pct":2.7601,"volume_mult":1.5},"indicators":{"rsi2":79.9562,"rsi14":57.3214,"ema20":9.1793,"sma50":8.8518,"sma200":8.5716,"atr_pct":3.201,"avg_vol50":8491194.0,"vol_ratio5":1.0564,"rs_63d":0.2218,"high_55d":9.65,"high_52w":11.3384,"updown_vol":1.4416}},"position":{"shares":149,"cost":1326.1,"risk_dollars":99.83,"pct_of_account":13.3},"backtest":{"trades":3,"win_rate":0.0,"avg_r":-1.04,"expectancy_r":-1.04,"profit_factor":0.0,"avg_hold_days":8.3,"strategy_return_pct":-13.8,"buy_hold_pct":-13.9,"random_entry_pctile":3.0,"details":{"window":{"start":"2025-12-17","end":"2026-12-18"},"total_r":-3.12,"account_return_pct":-2.9,"max_consec_losses":3,"exits":{"stop":2,"stop_gap":1},"random_avg_r":-0.08651505149701108,"edge_r":-0.9525136301005405,"p_value":0.9700996677740864,"open_trade":null,"recent_trades":[{"setup":"breakout","entry_date":"2026-07-29","exit_date":"2026-08-13","entry":9.45416,"exit":8.976515000000001,"r":-1.0290524819027906,"reason":"stop"},{"setup":"pullback","entry_date":"2026-08-27","exit_date":"2026-09-09","entry":8.63293,"exit":8.227640000000001,"r":-1.031455984526504,"reason":"stop"},{"setup":"breakout","entry_date":"2026-11-04","exit_date":"2026-11-12","entry":8.963424999999999,"exit":8.537175190448762,"r":-1.05657757836336,"reason":"stop_gap"}],"note":"In-sample: this stock was picked *because* it did well this year, so treat these numbers as a sanity check; the walk-forward test is the honest one."}},"earnings_date":"2027-03-11","chart":"reports/charts/YMM.png","last_close":9.42,"prev_close":9.24,"chg_1d_pct":1.95,"asof":"2026-12-18","spark":[8.052,8.1214,8.1907,8.1907,8.0917,8.0917,8.3294,8.3591,8.2699,8.2501,8.4779,8.5472,8.676,8.54,8.82,8.75,8.83,8.84,8.5,8.35,8.29,8.35,8.42,8.08,8.09,8.37,8.72,8.7,9.01,8.93,9.16,8.97,8.84,8.76,8.49,8.69,8.56,8.37,8.38,9.06,8.82,8.89,8.92,8.91,9.12,9.19,9.24,9.55,9.25,9.09,9.16,9.19,9.46,9.22,9.56,9.3,9.32,9.17,9.24,9.42]},{"ticker":"BTG","name":"B2Gold Corp.","sector":"Unknown","industry":"Unknown","exchange":"AMEX","market_cap":6408278016.0,"rank":5,"score":65.0,"technical_score":63.5,"fundamental_score":69.6,"score_breakdown":{"momentum":73.1,"trend":78.8,"risk_adjusted":58.5,"risk":21.7,"liquidity":72.6,"fundamentals":69.6},"metrics":{"ret_1y_pct":8.6,"ret_6m_pct":17.1,"ret_3m_pct":-8.6,"ret_1m_pct":8.9,"vol_ann_pct":61.4,"max_dd_pct":-40.7,"sharpe":0.13,"dollar_vol_med":118433081,"pct_from_52w_high":-21.1,"beta":1.43,"rs_3m_pct":-2.4},"fundamentals":{"revenue_growth_pct":6.8,"profit_margin_pct":31.2,"operating_margin_pct":43.3,"debt_to_equity":12.4,"shares_change_1y_pct":-0.7,"inst_pct":70.2,"analyst_target":6.4,"analysts":5.0,"cash":297065984.0,"debt":546203008.0,"fundamental_score":69.6},"highlights":["+9% over the last year; top 27% momentum","Profitable (operating margin 43%)","Institutions own 70%"],"flags":["Gappy: 14 overnight gaps \u003e5% in a year"],"setup":{"asof":"2026-12-18","regime":"neutral","status":"waiting","tradeable":false,"earnings_blackout":false,"reasons":["Buy zone $4.63–$4.78 where 1 supports line up: 200-day average $4.71.","Neutral (trend strength 50%). Limit entry $4.72, stop $4.45 (5.7% risk), targets $5.26 / $5.53.","Nearest resistance $4.91 (50-day average overhead) = 0.7R of upside."],"warnings":["Market is risk-off: new buys paused.","Resistance is close overhead: limited upside from the zone."],"close":4.88,"atr":0.213,"zone_low":4.63,"zone_high":4.78,"entry":4.72,"stop":4.45,"target1":5.26,"target2":5.53,"risk_per_share":0.27,"trend_strength":0.5,"reward_risk":2.0,"rr_to_resistance":0.69,"distance_to_zone_pct":2.05,"signal_score":28.8,"confluence":[{"price":4.7076,"kind":"SMA200","weight":1.25,"note":"200-day average"}],"resistance":[{"price":4.9074,"kind":"SMA50","weight":1.0,"note":"50-day average overhead"},{"price":5.15,"kind":"SWING_HIGH","weight":1.0,"note":"swing high Dec 09"},{"price":5.6958,"kind":"SWING_HIGH","weight":1.0,"note":"swing high Nov 09"},{"price":5.8538,"kind":"SWING_HIGH","weight":1.0,"note":"swing high Aug 25"}],"breakout":null,"indicators":{"rsi2":70.5514,"rsi14":50.8653,"ema20":4.8466,"sma50":4.9074,"sma200":4.7076,"atr_pct":4.3642,"avg_vol50":25511626.0,"vol_ratio5":0.8602,"rs_63d":-0.0237,"high_55d":5.6958,"high_52w":6.1859,"updown_vol":1.0272}},"position":{"shares":370,"cost":1746.4,"risk_dollars":99.9,"pct_of_account":17.5},"backtest":{"trades":12,"win_rate":0.333,"avg_r":-0.11,"expectancy_r":-0.11,"profit_factor":0.78,"avg_hold_days":8.4,"strategy_return_pct":-17.6,"buy_hold_pct":8.6,"random_entry_pctile":36.666666666666664,"details":{"window":{"start":"2025-12-17","end":"2026-12-18"},"total_r":-1.36,"account_return_pct":-1.3,"max_consec_losses":4,"exits":{"target":2,"stop":7,"stop_gap":1,"time":2},"random_avg_r":0.0171461367528553,"edge_r":-0.13055760704216682,"p_value":0.6345514950166113,"open_trade":null,"recent_trades":[{"setup":"pullback","entry_date":"2026-06-01","exit_date":"2026-06-05","entry":4.607400379419327,"exit":4.303535,"r":-1.0217383717284503,"reason":"stop"},{"setup":"breakout","entry_date":"2026-08-12","exit_date":"2026-08-25","entry":5.176948490381241,"exit":5.771330000000001,"r":1.665174459720863,"reason":"target"},{"setup":"pullback","entry_date":"2026-09-16","exit_date":"2026-10-05","entry":5.077605,"exit":5.069988592500001,"r":-0.01964992066665702,"reason":"stop"},{"setup":"pullback","entry_date":"2026-10-07","exit_date":"2026-10-28","entry":5.036144877594734,"exit":5.090657291412354,"r":0.12791990865947167,"reason":"time"},{"setup":"pullback","entry_date":"2026-11-11","exit_date":"2026-11-16","entry":5.137695,"exit":4.782815,"r":-1.0206646629948655,"reason":"stop"}],"note":"In-sample: this stock was picked *because* it did well this year, so treat these numbers as a sanity check; the walk-forward test is the honest one."}},"earnings_date":"2027-02-17","chart":"reports/charts/BTG.png","last_close":4.88,"prev_close":4.89,"chg_1d_pct":-0.2,"asof":"2026-12-18","spark":[5.4568,5.2576,5.3174,5.1979,5.1481,5.178,5.1282,5.1879,4.9788,5.0983,5.2278,5.2178,5.1979,4.9689,5.1581,5.2875,5.1879,5.178,5.2278,4.8494,4.7597,4.7996,4.9589,5.0983,4.9689,4.5805,4.7498,4.6801,5.0883,5.2477,5.3771,5.6559,5.2875,5.1581,4.939,4.8892,4.7,4.7498,4.4809,4.3316,4.1025,4.4013,4.2917,4.461,4.8294,4.7199,4.7,4.79,4.99,5.04,5.06,4.99,5.14,4.86,4.89,4.75,4.78,4.8,4.89,4.88]},{"ticker":"COTY","name":"Coty Inc.","sector":"Unknown","industry":"Unknown","exchange":"NYSE","market_cap":3115547904.0,"rank":6,"score":60.5,"technical_score":70.8,"fundamental_score":29.6,"score_breakdown":{"momentum":89.6,"trend":90.1,"risk_adjusted":52.8,"risk":44.0,"liquidity":58.5,"fundamentals":29.6},"metrics":{"ret_1y_pct":10.1,"ret_6m_pct":88.0,"ret_3m_pct":43.0,"ret_1m_pct":-14.7,"vol_ann_pct":56.5,"max_dd_pct":-46.1,"sharpe":0.17,"dollar_vol_med":22127617,"pct_from_52w_high":-22.6,"beta":0.47,"rs_3m_pct":49.2},"fundamentals":{"revenue_growth_pct":-1.4,"profit_margin_pct":-9.7,"operating_margin_pct":5.2,"debt_to_equity":86.2,"shares_change_1y_pct":0.8,"short_pct_float":7.8,"inst_pct":42.6,"analyst_target":3.44,"analysts":14.0,"cash":210600000.0,"debt":3000100096.0,"fundamental_score":29.6},"highlights":["+10% over the last year; top 10% momentum","Accumulation: up-day volume 1.7× down-day volume","Profitable (operating margin 5%)"],"flags":["Deep drawdown in the last year (-46%)"],"setup":{"asof":"2026-12-18","regime":"neutral","status":"waiting","tradeable":false,"earnings_blackout":false,"reasons":["Buy zone $2.93–$3.11 where 5 supports line up: VWAP from the Jun 29 low $3.01, old high Aug 04 (now support) $2.96, old high Sep 02 (now support) $2.98, old high Aug 19 (now support) $3.09.","Neutral (trend strength 83%). Limit entry $3.04, stop $2.64 (13.2% risk), targets $3.84 / $4.24.","Nearest resistance $3.75 (50-day average overhead) = 1.8R of upside."],"warnings":["Wide stop (13% of price): size the position down.","Market is risk-off: new buys paused."],"close":3.59,"atr":0.2347,"zone_low":2.93,"zone_high":3.11,"entry":3.04,"stop":2.64,"target1":3.84,"target2":4.24,"risk_per_share":0.4,"trend_strength":0.83,"reward_risk":2.0,"rr_to_resistance":1.77,"distance_to_zone_pct":13.37,"signal_score":65.8,"confluence":[{"price":3.01,"kind":"AVWAP_LOW","weight":1.5,"note":"VWAP from the Jun 29 low"},{"price":2.96,"kind":"BREAKOUT_RETEST","weight":1.25,"note":"old high Aug 04 (now support)"},{"price":2.98,"kind":"BREAKOUT_RETEST","weight":1.25,"note":"old high Sep 02 (now support)"},{"price":3.09,"kind":"BREAKOUT_RETEST","weight":1.25,"note":"old high Aug 19 (now support)"},{"price":3.0,"kind":"SWING_LOW","weight":1.0,"note":"swing low Oct 21"}],"resistance":[{"price":3.7492,"kind":"SMA50","weight":1.0,"note":"50-day average overhead"},{"price":4.64,"kind":"HIGH_52W","weight":1.5,"note":"52-week high"}],"breakout":null,"indicators":{"rsi2":52.605,"rsi14":41.1778,"ema20":3.9042,"sma50":3.7492,"sma200":2.7307,"atr_pct":6.5377,"avg_vol50":6473324.0,"vol_ratio5":1.1682,"rs_63d":0.4922,"high_55d":4.64,"high_52w":4.64,"updown_vol":1.6564}},"position":{"shares":250,"cost":760.0,"risk_dollars":100.0,"pct_of_account":7.6},"backtest":{"trades":5,"win_rate":0.4,"avg_r":0.48,"expectancy_r":0.48,"profit_factor":2.78,"avg_hold_days":9.0,"strategy_return_pct":7.5,"buy_hold_pct":10.1,"random_entry_pctile":70.0,"details":{"window":{"start":"2025-12-17","end":"2026-12-18"},"total_r":2.42,"account_return_pct":2.2,"max_consec_losses":1,"exits":{"time":2,"stop":2,"target_gap":1},"random_avg_r":0.13911500208864652,"edge_r":0.34438442882853554,"p_value":0.3023255813953488,"open_trade":null,"recent_trades":[{"setup":"breakout","entry_date":"2026-07-28","exit_date":"2026-08-18","entry":2.8042,"exit":2.7358900095224383,"r":-0.3189075185693814,"reason":"time"},{"setup":"pullback","entry_date":"2026-08-20","exit_date":"2026-09-11","entry":2.5538249522447587,"exit":2.6959500476121905,"r":1.3688915072398389,"reason":"time"},{"setup":"pullback","entry_date":"2026-09-15","exit_date":"2026-09-17","entry":2.7040500000000005,"exit":2.47628,"r":-1.0166034367328718,"reason":"stop"},{"setup":"breakout","entry_date":"2026-10-28","exit_date":"2026-11-05","entry":3.32498,"exit":3.79429995238781,"r":2.407015860025693,"reason":"target_gap"},{"setup":"pullback","entry_date":"2026-11-12","exit_date":"2026-11-23","entry":3.90585,"exit":3.8999912250000004,"r":-0.02289925737736817,"reason":"stop"}],"note":"In-sample: this stock was picked *because* it did well this year, so treat these numbers as a sanity check; the walk-forward test is the honest one."}},"earnings_date":"2027-02-04","chart":"reports/charts/COTY.png","last_close":3.59,"prev_close":3.61,"chg_1d_pct":-0.55,"asof":"2026-12-18","spark":[2.65,2.68,2.69,2.61,2.65,2.66,2.72,2.79,2.8,2.79,2.85,2.91,2.95,2.94,3.19,3.2,3.19,3.22,3.05,3.21,3.23,3.23,3.29,3.36,3.35,3.4,3.48,3.29,3.47,3.91,4.05,4.22,4.33,4.06,4.03,4.04,4.17,4.08,4.21,4.05,3.95,4.01,4.19,4.25,4.37,4.4,4.45,4.43,4.55,4.47,4.46,4.4,4.34,3.61,3.64,3.79,3.6,3.39,3.61,3.59]},{"ticker":"WIT","name":"Wipro Limited","sector":"Unknown","industry":"Unknown","exchange":"NYSE","market_cap":21152251904.0,"rank":7,"score":52.0,"technical_score":48.8,"fundamental_score":61.7,"score_breakdown":{"momentum":44.8,"trend":57.1,"risk_adjusted":33.3,"risk":59.4,"liquidity":55.7,"fundamentals":61.7},"metrics":{"ret_1y_pct":-25.5,"ret_6m_pct":-5.2,"ret_3m_pct":25.7,"ret_1m_pct":4.0,"vol_ann_pct":47.4,"max_dd_pct":-46.8,"sharpe":-0.62,"dollar_vol_med":14324510,"pct_from_52w_high":-31.3,"beta":0.28,"rs_3m_pct":31.9},"fundamentals":{"revenue_growth_pct":9.1,"profit_margin_pct":13.6,"operating_margin_pct":16.0,"debt_to_equity":27.8,"shares_change_1y_pct":-8.0,"short_pct_float":3.3,"inst_pct":4.0,"analyst_target":1.74,"analysts":8.0,"cash":435553992704.0,"debt":221065003008.0,"fundamental_score":61.7},"highlights":["-25% over the last year; top 55% momentum","Accumulation: up-day volume 1.5× down-day volume","Buying back stock (-8% shares in 1y)","Profitable (operating margin 16%)","More cash than debt"],"flags":["Deep drawdown in the last year (-47%)"],"setup":{"asof":"2026-12-18","regime":"uptrend","status":"waiting","tradeable":false,"earnings_blackout":false,"reasons":["Buy zone $1.99–$2.04 where 4 supports line up: VWAP from the Sep 29 low $2.02, swing low Oct 27 $2.02, 200-day average $2.01, swing low Nov 19 $2.00.","Uptrend (trend strength 67%). Limit entry $2.02, stop $1.94 (4.0% risk), targets $2.18 / $2.26.","Nearest resistance $2.31 (swing high Dec 07) = 3.6R of upside."],"warnings":["Market is risk-off: new buys paused."],"close":2.1,"atr":0.0644,"zone_low":1.99,"zone_high":2.04,"entry":2.02,"stop":1.94,"target1":2.18,"target2":2.26,"risk_per_share":0.08,"trend_strength":0.67,"reward_risk":2.0,"rr_to_resistance":3.62,"distance_to_zone_pct":2.86,"signal_score":71.7,"confluence":[{"price":2.0186,"kind":"AVWAP_LOW","weight":1.5,"note":"VWAP from the Sep 29 low"},{"price":2.02,"kind":"SWING_LOW","weight":1.5,"note":"swing low Oct 27"},{"price":2.0084,"kind":"SMA200","weight":1.25,"note":"200-day average"},{"price":2.0,"kind":"SWING_LOW","weight":1.0,"note":"swing low Nov 19"}],"resistance":[{"price":2.31,"kind":"SWING_HIGH","weight":1.0,"note":"swing high Dec 07"},{"price":2.4719,"kind":"SWING_HIGH","weight":1.0,"note":"swing high Jun 01"},{"price":2.5016,"kind":"SWING_HIGH","weight":1.0,"note":"swing high Jun 17"},{"price":2.5313,"kind":"SWING_HIGH","weight":1.0,"note":"swing high Mar 10"}],"breakout":null,"indicators":{"rsi2":58.4681,"rsi14":46.4507,"ema20":2.1412,"sma50":2.0924,"sma200":2.0084,"atr_pct":3.0686,"avg_vol50":8975988.0,"vol_ratio5":1.348,"rs_63d":0.3194,"high_55d":2.31,"high_52w":3.0553,"updown_vol":1.5247}},"position":{"shares":990,"cost":1999.8,"risk_dollars":79.2,"pct_of_account":20.0},"backtest":{"trades":4,"win_rate":0.5,"avg_r":1.3,"expectancy_r":1.3,"profit_factor":5.64,"avg_hold_days":5.5,"strategy_return_pct":17.4,"buy_hold_pct":-25.5,"random_entry_pctile":94.66666666666667,"details":{"window":{"start":"2025-12-17","end":"2026-12-18"},"total_r":5.18,"account_return_pct":3.5,"max_consec_losses":2,"exits":{"target":2,"stop_gap":1,"stop":1},"random_avg_r":-0.11055291105915084,"edge_r":1.4058149895772771,"p_value":0.05647840531561462,"open_trade":null,"recent_trades":[{"setup":"breakout","entry_date":"2025-12-19","exit_date":"2025-12-22","entry":2.88432,"exit":3.0354400000000004,"r":1.7922201138519858,"reason":"target"},{"setup":"pullback","entry_date":"2025-12-29","exit_date":"2026-01-16","entry":2.8542750000000003,"exit":2.7545304031791487,"r":-1.0580174682667844,"reason":"stop_gap"},{"setup":"pullback","entry_date":"2026-01-27","exit_date":"2026-01-29","entry":2.5152430464707325,"exit":2.5114701819010263,"r":-0.05782784179764881,"reason":"stop"},{"setup":"pullback","entry_date":"2026-06-08","exit_date":"2026-06-16","entry":2.010213973504124,"exit":2.326505,"r":4.504673510284953,"reason":"target"}],"note":"In-sample: this stock was picked *because* it did well this year, so treat these numbers as a sanity check; the walk-forward test is the honest one."}},"earnings_date":"2027-01-15","chart":"reports/charts/WIT.png","last_close":2.1,"prev_close":2.07,"chg_1d_pct":1.45,"asof":"2026-12-18","spark":[1.65,1.62,1.61,1.65,1.76,1.72,1.69,1.68,1.67,1.67,1.7,1.7,1.8,1.8,1.87,1.95,1.93,2.05,2.15,2.19,2.11,2.09,2.04,2.06,2.11,2.16,2.15,2.15,2.16,2.16,2.16,2.14,2.17,2.16,2.13,2.12,2.11,2.05,2.02,2.02,2.05,2.08,2.1,2.17,2.21,2.2,2.19,2.19,2.17,2.2,2.22,2.28,2.26,2.17,2.19,2.17,2.14,2.05,2.07,2.1]},{"ticker":"SNAP","name":"Snap Inc.","sector":"Unknown","industry":"Unknown","exchange":"NYSE","market_cap":10057309184.0,"rank":8,"score":45.4,"technical_score":46.4,"fundamental_score":42.5,"score_breakdown":{"momentum":49.5,"trend":66.5,"risk_adjusted":26.4,"risk":22.0,"liquidity":64.2,"fundamentals":42.5},"metrics":{"ret_1y_pct":-25.9,"ret_6m_pct":20.1,"ret_3m_pct":-2.5,"ret_1m_pct":2.2,"vol_ann_pct":62.9,"max_dd_pct":-55.3,"sharpe":-0.48,"dollar_vol_med":198711712,"pct_from_52w_high":-38.7,"beta":1.55,"rs_3m_pct":3.7},"fundamentals":{"revenue_growth_pct":14.3,"profit_margin_pct":-2.3,"operating_margin_pct":0.1,"debt_to_equity":185.1,"shares_change_1y_pct":2.2,"short_pct_float":7.0,"inst_pct":44.8,"analyst_target":6.88,"analysts":36.0,"cash":2770647040.0,"debt":4127963904.0,"fundamental_score":42.5},"highlights":["-26% over the last year; top 50% momentum"],"flags":["Deep drawdown in the last year (-55%)"],"setup":{"asof":"2026-12-18","regime":"neutral","status":"waiting","tradeable":false,"earnings_blackout":false,"reasons":["Buy zone $5.27–$5.48 where 6 supports line up: VWAP from the Jun 26 low $5.37, 200-day average $5.33, old high Nov 11 (now support) $5.43, VWAP from the Dec 10 swing low $5.39.","Neutral (trend strength 67%). Limit entry $5.40, stop $5.04 (6.7% risk), targets $6.12 / $6.48.","Nearest resistance $5.59 (50-day average overhead) = 0.5R of upside.","Volume is drying up on the pullback (healthy)."],"warnings":["Market is risk-off: new buys paused.","Resistance is close overhead: limited upside from the zone."],"close":5.56,"atr":0.307,"zone_low":5.27,"zone_high":5.48,"entry":5.4,"stop":5.04,"target1":6.12,"target2":6.48,"risk_per_share":0.36,"trend_strength":0.67,"reward_risk":2.0,"rr_to_resistance":0.52,"distance_to_zone_pct":1.44,"signal_score":57.7,"confluence":[{"price":5.3714,"kind":"AVWAP_LOW","weight":1.5,"note":"VWAP from the Jun 26 low"},{"price":5.3285,"kind":"SMA200","weight":1.25,"note":"200-day average"},{"price":5.43,"kind":"BREAKOUT_RETEST","weight":1.25,"note":"old high Nov 11 (now support)"},{"price":5.3853,"kind":"AVWAP_SWING","weight":1.0,"note":"VWAP from the Dec 10 swing low"},{"price":5.3907,"kind":"EMA20","weight":1.0,"note":"20-day EMA"},{"price":5.3342,"kind":"POC","weight":0.94,"note":"heaviest-volume price (POC)"}],"resistance":[{"price":5.588,"kind":"SMA50","weight":1.0,"note":"50-day average overhead"},{"price":5.74,"kind":"SWING_HIGH","weight":1.0,"note":"swing high Dec 14"},{"price":6.005,"kind":"SWING_HIGH","weight":1.0,"note":"swing high Dec 02"},{"price":6.589,"kind":"SWING_HIGH","weight":1.0,"note":"swing high Oct 22"}],"breakout":null,"indicators":{"rsi2":80.3131,"rsi14":53.987,"ema20":5.3907,"sma50":5.588,"sma200":5.3285,"atr_pct":5.5218,"avg_vol50":40631992.0,"vol_ratio5":0.6633,"rs_63d":0.0374,"high_55d":6.85,"high_52w":9.07,"updown_vol":0.7956}},"position":{"shares":277,"cost":1495.8,"risk_dollars":99.72,"pct_of_account":15.0},"backtest":{"trades":8,"win_rate":0.25,"avg_r":-0.45,"expectancy_r":-0.45,"profit_factor":0.44,"avg_hold_days":4.9,"strategy_return_pct":-20.9,"buy_hold_pct":-25.9,"random_entry_pctile":14.000000000000002,"details":{"window":{"start":"2025-12-17","end":"2026-12-18"},"total_r":-3.6,"account_return_pct":-3.2,"max_consec_losses":2,"exits":{"stop":4,"stop_gap":2,"time":1,"target_gap":1},"random_avg_r":0.011418306845577932,"edge_r":-0.4608862924615131,"p_value":0.8604651162790697,"open_trade":null,"recent_trades":[{"setup":"pullback","entry_date":"2026-06-08","exit_date":"2026-06-11","entry":5.548310000000001,"exit":5.11232,"r":-1.0179309378721013,"reason":"stop"},{"setup":"pullback","entry_date":"2026-06-16","exit_date":"2026-06-16","entry":5.618415000000001,"exit":5.21217,"r":-1.019652874515265,"reason":"stop"},{"setup":"pullback","entry_date":"2026-09-23","exit_date":"2026-10-09","entry":5.26789,"exit":5.986007385730744,"r":2.125299315548676,"reason":"target_gap"},{"setup":"breakout","entry_date":"2026-10-12","exit_date":"2026-10-15","entry":6.38957011461258,"exit":5.921104828596116,"r":-1.0905444072592498,"reason":"stop_gap"},{"setup":"pullback","entry_date":"2026-11-05","exit_date":"2026-11-05","entry":5.297934961795807,"exit":5.11232,"r":-1.0431618380249128,"reason":"stop"}],"note":"In-sample: this stock was picked *because* it did well this year, so treat these numbers as a sanity check; the walk-forward test is the honest one."}},"earnings_date":"2027-02-03","chart":"reports/charts/SNAP.png","last_close":5.56,"prev_close":5.58,"chg_1d_pct":-0.36,"asof":"2026-12-18","spark":[5.42,5.22,5.34,5.4,5.65,5.58,5.61,5.78,5.81,5.86,6.23,6.53,6.49,6.1,6.44,6.13,6.27,6.38,6.35,6.35,6.34,6.34,6.08,5.96,5.68,5.34,5.45,5.59,5.92,5.09,4.96,5.05,5.0,5.34,5.22,5.26,5.09,5.5,5.44,5.12,4.55,4.92,4.89,5.04,5.19,5.35,5.94,5.8,5.61,5.37,5.32,5.31,5.33,5.24,5.41,5.37,5.27,5.31,5.58,5.56]}],"alternates":[{"ticker":"AMC","name":"AMC Entertainment Holdings, Inc.","rank":6,"score":64.9,"sector":"Unknown","last_close":3.67,"skipped":"share count +74% in a year (serial dilution)"}]},"ledger":{"open":[],"pending":[],"closed_count":0,"wins":0,"losses":0,"win_rate":0.0,"avg_r":0.0,"total_r":0,"profit_factor":null,"expectancy_r":0.0,"recent":[],"equity_r":[]},"alerts":[],"repo_url":"https://github.com/EncodedOsprey/BuyZone","approach_pct":1.5}</script>
+<script>
+/* BuyZone dashboard: renders the embedded watchlist JSON and applies live quotes.
+   Vanilla JS, no dependencies, no network access. Public API (used by the Scriptable app):
+     window.BuyZone.applyQuotes({TICKER: {price, day_low, day_high, prev_close, ts, market_state} | number})
+   Quotes set on window.BUYZONE_LIVE before this script runs are applied at start-up.
+   window.BuyZone.orders() lists the paper limit orders for the next session (with share counts). */
+(function () {
+  "use strict";
+
+  var SVGNS = "http://www.w3.org/2000/svg";
+  var MINUS = "\u2212";
+  var NEAR_PCT = 3;
+  var STATUS = {
+    in_zone: ["🟢", "In zone"], near: ["👀", "Near"], breakout: ["🚀", "Breakout"],
+    waiting: ["⏳", "Waiting"], below_zone: ["🟡", "Below zone"], extended: ["🔥", "Extended"],
+    invalidated: ["🔴", "Invalidated"], no_setup: ["⚪", "No setup"]
+  };
+  var FILTERS = [
+    { id: "all", label: "All", hint: "All picks" },
+    { id: "in_zone", label: "In zone", hint: "Price is inside the buy zone" },
+    { id: "near", label: "Near", wide: " (<3%)", hint: "Less than 3% above the buy zone" },
+    { id: "waiting", label: "Waiting", hint: "Above the zone — waiting for a dip" },
+    { id: "other", label: "Other", hint: "Below zone, extended, breakout, invalid or no setup" }
+  ];
+  var REGIME = { risk_on: "Risk-on", neutral: "Neutral", risk_off: "Risk-off" };
+  var LEVEL_NAMES = {
+    EMA20: "20-day EMA", SMA50: "50-day average", SMA200: "200-day average",
+    AVWAP_LOW: "Anchored VWAP (from low)", AVWAP_SWING: "Anchored VWAP (swing)", SWING_LOW: "Swing low",
+    BREAKOUT_RETEST: "Breakout retest", POC: "Volume point of control", HVN: "High-volume node",
+    SWING_HIGH: "Swing high", HIGH_52W: "52-week high"
+  };
+  var ALERT_ICON = { buy_zone: "🟢", filled: "✅", approaching: "👀", breakout: "🚀", invalidated: "🔴", target: "🎯", stop: "🛑", unusual: "⚠️" };
+
+  /* ---------- tiny utils ---------- */
+  function isObj(x) { return x !== null && typeof x === "object" && !Array.isArray(x); }
+  function arr(x) { return Array.isArray(x) ? x : []; }
+  function obj(x) { return isObj(x) ? x : {}; }
+  function num(x) {
+    if (x === null || x === undefined || x === "" || typeof x === "boolean") return null;
+    var v = typeof x === "number" ? x : Number(x);
+    return isFinite(v) ? v : null;
+  }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function grouped(v, nd) {
+    var parts = Math.abs(v).toFixed(nd).split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return parts.join(".");
+  }
+  function money(x, nd) {
+    var v = num(x);
+    if (v === null) return "—";
+    if (nd === undefined) nd = Math.abs(v) >= 1 ? 2 : 4;
+    return (v < 0 ? MINUS : "") + "$" + grouped(v, nd);
+  }
+  function pct(x, nd, sign) {
+    var v = num(x);
+    if (v === null) return "—";
+    if (nd === undefined) nd = 1;
+    var body = Math.abs(v).toFixed(nd), zero = Number(body) === 0;
+    if (v < 0 && !zero) return MINUS + body + "%";
+    return (sign !== false && v > 0 && !zero ? "+" : "") + body + "%";
+  }
+  function signed(x, nd, suffix) {
+    var v = num(x);
+    if (v === null) return "—";
+    if (nd === undefined) nd = 2;
+    var body = Math.abs(v).toFixed(nd), zero = Number(body) === 0;
+    return (zero ? "" : v < 0 ? MINUS : "+") + body + (suffix || "");
+  }
+  function fx(x, nd) { var v = num(x); return v === null ? "—" : (v < 0 ? MINUS : "") + grouped(v, nd); }
+  function ratioPct(x) {
+    var v = num(x);
+    if (v === null) return "—";
+    return Math.round(Math.abs(v) <= 1 ? v * 100 : v) + "%";
+  }
+  function compact(x, prefix) {
+    var v = num(x);
+    if (v === null) return "—";
+    var units = [[1e12, "T"], [1e9, "B"], [1e6, "M"], [1e3, "K"]];
+    for (var i = 0; i < units.length; i++) {
+      if (Math.abs(v) >= units[i][0]) {
+        var q = v / units[i][0];
+        return (prefix || "") + (Math.abs(q) < 100 ? q.toFixed(1) : q.toFixed(0)) + units[i][1];
+      }
+    }
+    return (prefix || "") + v.toFixed(0);
+  }
+  function tone(x) { var v = num(x); return v === null || Math.abs(v) < 1e-9 ? "flat" : v > 0 ? "up" : "down"; }
+  function humanize(code) {
+    var s = String(code || "").replace(/_/g, " ").trim();
+    return s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
+  }
+  function shortName(name) {
+    var s = String(name || "").replace(/\s+/g, " ").trim();
+    var re = /(,?\s+(inc\.?|incorporated|corp\.?|corporation|co\.?|company|ltd\.?|limited|plc|llc|l\.?p\.?|n\.?v\.?|s\.?a\.?|se|ag|class [a-c]|common stock|ordinary shares|ads|adr))+\s*$/i;
+    var out = s.replace(re, "").replace(/[\s,]+$/, "");
+    return out || s;
+  }
+  function setupOf(stock) { return obj(stock.setup); }
+  /* Earnings blackout (set by the scan): no new buys and no buy alerts until after the report. */
+  function isBlackout(stock) { return !!setupOf(stock).earnings_blackout; }
+  function byRank(a, b) { return (num(a.rank) || 999) - (num(b.rank) || 999); }
+  /* Shares for a limit order, exactly like tradebot/schema.py position_size: risk-based, capped by the
+     max position size; the epsilon keeps float noise from flooring 100 / (3.48 - 3.28) to 499. */
+  function positionShares(entry, stop, account) {
+    var e = num(entry), s = num(stop), a = obj(account);
+    var size = num(a.size), risk = num(a.risk_per_trade_pct), maxPct = num(a.max_position_pct);
+    if (!e || !s || e <= s || e <= 0 || !size || risk === null || maxPct === null) return null;
+    var riskDollars = size * risk / 100;
+    var shares = Math.floor(riskDollars / (e - s) + 1e-9);
+    var maxShares = Math.floor(size * maxPct / 100 / e + 1e-9);
+    shares = Math.max(0, Math.min(shares, maxShares));
+    return shares > 0 ? shares : null;
+  }
+
+  /* ---------- time ---------- */
+  function parseTs(x) {
+    if (x === null || x === undefined || x === "") return null;
+    var d;
+    if (typeof x === "number") d = new Date(x < 1e12 ? x * 1000 : x);
+    else d = new Date(String(x));
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function inET(d, opts) {
+    var o = { timeZone: "America/New_York" };
+    for (var k in opts) o[k] = opts[k];
+    try { return d.toLocaleString("en-US", o); } catch (e) { delete o.timeZone; return d.toLocaleString("en-US", o); }
+  }
+  function fmtET(d, withDay) {
+    if (!d) return "—";
+    var opts = { hour: "numeric", minute: "2-digit" };
+    if (withDay) { opts.weekday = "short"; opts.month = "short"; opts.day = "numeric"; }
+    return inET(d, opts) + " ET";
+  }
+  function etDate(d) {
+    try {
+      var parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(d);
+      var o = {};
+      parts.forEach(function (p) { o[p.type] = p.value; });
+      return o.year + "-" + o.month + "-" + o.day;
+    } catch (e) { return d.toISOString().slice(0, 10); }
+  }
+  function fmtDay(s) {
+    if (!s) return "—";
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s));
+    if (!m) return String(s);
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12));
+    try { return d.toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric" }); }
+    catch (e) { return String(s).slice(0, 10); }
+  }
+  var WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  /* "2026-12-21" -> "Mon 12/21" (calendar date, no time-zone shift) */
+  function mdDay(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || ""));
+    if (!m) return s ? String(s) : "";
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12));
+    return WEEKDAYS[d.getUTCDay()] + " " + (+m[2]) + "/" + (+m[3]);
+  }
+  function ago(d) {
+    var s = (Date.now() - d.getTime()) / 1000;
+    if (s < 90) return "just now";
+    var m = Math.round(s / 60);
+    if (m < 60) return m + "m ago";
+    var h = Math.round(m / 60);
+    if (h < 36) return h + "h ago";
+    return Math.round(h / 24) + "d ago";
+  }
+
+  /* ---------- DOM helpers ---------- */
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = String(text);
+    return n;
+  }
+  function svgEl(tag, attrs) {
+    var n = document.createElementNS(SVGNS, tag);
+    for (var k in attrs) n.setAttribute(k, String(attrs[k]));
+    return n;
+  }
+  function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); return n; }
+  function $(id) { return document.getElementById(id); }
+  function kv(rows) {
+    var dl = el("dl", "kv");
+    rows.forEach(function (r) { dl.appendChild(el("dt", "", r[0])); dl.appendChild(el("dd", r[2] || "", r[1])); });
+    return dl;
+  }
+  function bullets(items) {
+    var ul = el("ul", "bul");
+    items.forEach(function (t) { ul.appendChild(el("li", "", t)); });
+    return ul;
+  }
+  function tiles(items) {
+    var box = el("div", "tiles");
+    items.forEach(function (t) {
+      var tile = el("div", "tile");
+      tile.appendChild(el("span", "l", t[0]));
+      tile.appendChild(el("span", "v " + (t[2] || ""), t[1]));
+      box.appendChild(tile);
+    });
+    return box;
+  }
+  function block(title, body, cls) {
+    var d = el("div", cls || "");
+    d.appendChild(el("h4", "", title));
+    d.appendChild(body);
+    return d;
+  }
+  function safeRepo(u) {
+    return typeof u === "string" && /^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(u) ? u : null;
+  }
+  function link(href, text) {
+    var a = el("a", "btn", text);
+    a.href = href;
+    return a;
+  }
+
+  /* ---------- data ---------- */
+  function readData() {
+    var node = document.getElementById("buyzone-data");
+    try {
+      var d = JSON.parse(node ? node.textContent || "{}" : "{}");
+      return isObj(d) ? d : {};
+    } catch (e) { return {}; }
+  }
+  var DATA = readData();
+  var WL = obj(DATA.watchlist);
+  var LEDGER = isObj(DATA.ledger) ? DATA.ledger : null;
+  var ALERTS = arr(DATA.alerts).filter(isObj);
+  var APPROACH = num(DATA.approach_pct);
+  if (APPROACH === null) APPROACH = 1.5;
+  var REPO = safeRepo(DATA.repo_url);
+  var STOCKS = arr(WL.stocks).filter(function (s) { return isObj(s) && s.ticker; }).sort(byRank);
+
+  var state = { filter: "all", sort: "rank", live: {}, liveTs: null, liveState: null };
+  var cards = [];
+  var byTicker = {};
+
+  /* ---------- live status (same rules as the watcher / Scriptable widget) ---------- */
+  function liveStatus(stock, price) {
+    var s = setupOf(stock);
+    var base = String(s.status || "no_setup");
+    var p = num(price);
+    // like the watcher: no_setup / invalidated setups are inactive until the next scan
+    if (p === null || p <= 0 || base === "no_setup" || base === "invalidated") return base;
+    var zl = num(s.zone_low), zh = num(s.zone_high), stop = num(s.stop);
+    var trig = isObj(s.breakout) ? num(s.breakout.trigger) : null;
+    if (zl === null || zh === null) return trig !== null && p >= trig ? "breakout" : base;
+    if (p >= zl && p <= zh) return "in_zone";
+    if (stop !== null && p < stop) return "invalidated";
+    if (p < zl) return "below_zone";
+    if (p <= zh * (1 + APPROACH / 100)) return "near";
+    if (trig !== null && p >= trig) return "breakout";
+    return base === "extended" ? "extended" : "waiting";
+  }
+  function liveDistance(stock, price) {
+    var zh = num(setupOf(stock).zone_high), p = num(price);
+    return zh === null || p === null || p <= 0 ? null : (p - zh) / p * 100;
+  }
+  function view(stock) {
+    var s = setupOf(stock), q = state.live[stock.ticker];
+    if (q) {
+      var prev = num(q.prev_close);
+      if (prev === null) prev = num(stock.last_close);
+      return { price: q.price, chg: prev ? (q.price - prev) / prev * 100 : null,
+               status: liveStatus(stock, q.price), dist: liveDistance(stock, q.price), q: q };
+    }
+    return { price: num(stock.last_close), chg: num(stock.chg_1d_pct), status: String(s.status || "no_setup"),
+             dist: num(s.distance_to_zone_pct), q: null };
+  }
+  function isNear(v) {
+    return (v.status === "near" || v.status === "waiting" || v.status === "extended") &&
+      v.dist !== null && v.dist > 0 && v.dist < NEAR_PCT;
+  }
+  function matches(filter, v) {
+    if (filter === "in_zone") return v.status === "in_zone";
+    if (filter === "near") return isNear(v);
+    if (filter === "waiting") return v.status === "waiting" || v.status === "near";
+    if (filter === "other") return ["in_zone", "waiting", "near"].indexOf(v.status) < 0;
+    return true;
+  }
+  function closeKey(c) {
+    var v = c.v, g;
+    if (isBlackout(c.stock)) g = 2; // not buyable before earnings: after the actionable cards
+    else if (v.status === "in_zone" || v.status === "breakout") g = 0;
+    else if (v.dist === null) g = 3;
+    else if (v.status === "invalidated" || v.status === "no_setup") g = 2;
+    else g = 1;
+    return [g, v.dist === null ? Infinity : v.dist, num(c.stock.rank) || 999];
+  }
+  function cmpKeys(a, b) {
+    for (var i = 0; i < a.length; i++) { if (a[i] < b[i]) return -1; if (a[i] > b[i]) return 1; }
+    return 0;
+  }
+  function distText(stock, v) {
+    var s = setupOf(stock), entry = num(s.entry);
+    if (isBlackout(stock) && (v.status === "in_zone" || v.status === "near" || v.status === "breakout")) {
+      return (v.status === "in_zone" ? "In the zone" : v.status === "breakout" ? "Above the trigger"
+        : (v.dist !== null ? Math.abs(v.dist).toFixed(1) + "% " : "Just ") + "above the zone") + " — no buys until after earnings";
+    }
+    switch (v.status) {
+      case "in_zone": return "In the buy zone now" + (entry !== null ? " · limit " + money(entry) : "");
+      case "near": return (v.dist !== null ? Math.abs(v.dist).toFixed(1) + "% " : "Just ") + "above the zone — get ready";
+      case "breakout": return "Above the breakout trigger " + money(isObj(s.breakout) ? s.breakout.trigger : null);
+      case "below_zone": return "Below the zone — wait for a reclaim of " + money(s.zone_low);
+      case "invalidated": return v.q ? "Below the stop " + money(s.stop) + " — setup invalid" : "Closed below the stop — setup invalid";
+      case "no_setup": return "No valid setup right now";
+      case "extended": return (v.dist !== null && v.dist > 0 ? "Needs a " + v.dist.toFixed(1) + "% dip · " : "") + "extended, don't chase";
+      default:
+        if (v.dist === null) return "Distance to the zone unknown";
+        if (v.dist <= 0) return "At the buy zone";
+        return "Needs a " + v.dist.toFixed(1) + "% dip to reach the zone";
+    }
+  }
+
+  /* ---------- header + market ---------- */
+  function renderMarket() {
+    var m = obj(WL.market), box = $("market");
+    if (!box) return;
+    clear(box);
+    var regime = $("regime");
+    if (regime) {
+      regime.className = "regime r-" + String(m.regime || "unknown");
+      regime.textContent = m.label || REGIME[m.regime] || "Market ?";
+    }
+    if (m.summary) box.appendChild(el("p", "sum-line", m.summary));
+    var bits = [];
+    if (WL.next_session) bits.push("Levels for " + fmtDay(WL.next_session));
+    var bench = obj(m.benchmarks);
+    Object.keys(bench).slice(0, 2).forEach(function (sym) {
+      var b = obj(bench[sym]);
+      if (num(b.ret_1m_pct) !== null) bits.push(sym + " " + pct(b.ret_1m_pct) + " 1M");
+    });
+    if (num(m.breadth_above_sma50_pct) !== null) bits.push(Math.round(num(m.breadth_above_sma50_pct)) + "% above 50-day");
+    if (bits.length) box.appendChild(el("p", "", bits.join(" · ")));
+    if (m.regime === "risk_off") box.appendChild(el("p", "banner risk", "🛑 Risk-off market: new buy alerts are paused or need extra confirmation."));
+    var today = etDate(new Date());
+    if (WL.next_session && today > String(WL.next_session).slice(0, 10)) {
+      box.appendChild(el("p", "banner", "⚠️ This data is from " + fmtDay(WL.asof) + " — a newer scan should have run. Check the Actions tab."));
+      var up = $("updated");
+      if (up) up.classList.add("stale");
+    }
+  }
+  function tickUpdated() {
+    var up = $("updated"), d = parseTs(WL.generated_at);
+    if (!up || !d) return;
+    up.textContent = "Updated " + ago(d);
+    up.title = fmtET(d, true);
+  }
+  function paintLive() {
+    var live = $("live");
+    if (!live) return;
+    if (!state.liveTs) { live.hidden = true; return; }
+    var open = !state.liveState || state.liveState === "REGULAR";
+    live.hidden = false;
+    live.className = "live" + (open ? "" : " closed");
+    live.textContent = (open ? "Live " : state.liveState === "PRE" ? "Pre " : "Close ") + inET(state.liveTs, { hour: "numeric", minute: "2-digit" });
+  }
+
+  /* ---------- orders for the next session (paper limit buys from the ledger) ---------- */
+  function ordersFor() {
+    if (!LEDGER || !Array.isArray(LEDGER.pending)) return null;
+    var day = String(WL.next_session || "").slice(0, 10), acct = obj(WL.account);
+    return LEDGER.pending.filter(function (o) {
+      return isObj(o) && o.ticker && (!o.session || !day || String(o.session).slice(0, 10) === day);
+    }).map(function (o) {
+      var entry = num(o.entry !== undefined ? o.entry : o.entry_price), stop = num(o.stop);
+      var shares = positionShares(entry, stop, acct);
+      return { ticker: String(o.ticker), kind: String(o.kind || "limit"), setup: o.setup ? String(o.setup) : null,
+               entry: entry, stop: stop, target: num(o.target), session: o.session ? String(o.session).slice(0, 10) : day,
+               shares: shares, cost: shares ? Math.round(shares * entry * 100) / 100 : null };
+    }).sort(function (a, b) { return cmpKeys(orderKey(a), orderKey(b)); });
+  }
+  /* Closest to its zone at the last close first, then rank: the same order as the pushes and DASHBOARD.md. */
+  function orderKey(o) {
+    var s = obj(STOCKS.filter(function (x) { return x.ticker === o.ticker; })[0]);
+    var d = num(setupOf(s).distance_to_zone_pct);
+    return [d === null ? 1 : 0, d === null ? 0 : d, num(s.rank) || 999];
+  }
+  function noOrdersHint() {
+    var bk = 0, gated = 0;
+    STOCKS.forEach(function (s) {
+      if (isBlackout(s)) bk++;
+      else if (setupOf(s).tradeable === false) gated++;
+    });
+    if (!STOCKS.length || bk + gated < STOCKS.length) return "";
+    if (!gated) return "Every pick is in an earnings blackout ⛔ — no new buys until after their reports.";
+    var bits = [];
+    if (bk) bits.push(bk + " in an earnings blackout ⛔");
+    bits.push(gated + (gated === 1 ? " doesn't" : " don't") + " pass the quality gates");
+    return "No pick qualifies: " + bits.join(", ") + ".";
+  }
+  function renderOrders() {
+    var old = $("orders");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var list = ordersFor(), anchor = $("controls");
+    if (!list || !anchor || !anchor.parentNode) return;
+    var day = mdDay(WL.next_session) || "the next session";
+    var sec = el("section", "panel orders");
+    sec.id = "orders";
+    sec.setAttribute("aria-labelledby", "orders-h");
+    var h = el("h2", "", "📝 Orders for " + day);
+    h.id = "orders-h";
+    sec.appendChild(h);
+    if (list.length) {
+      var ul = el("ul", "rows olist");
+      list.forEach(function (o) {
+        var li = el("li"), a = el("a", "ord"), t = el("span", "t");
+        a.href = "#" + encodeURIComponent(o.ticker);
+        t.appendChild(el("b", "", o.ticker + " · buy " + (o.kind === "stop" ? "stop " : "limit ") + money(o.entry)));
+        if (o.shares) t.appendChild(el("span", "sz", grouped(o.shares, 0) + " sh"));
+        a.appendChild(t);
+        a.appendChild(el("span", "m", "stop " + money(o.stop) + " · target " + money(o.target) +
+          (o.shares ? " · ≈ " + money(o.cost, 0) : "")));
+        a.addEventListener("click", function (ev) {
+          if (ev && ev.preventDefault) ev.preventDefault();
+          openTicker(o.ticker);
+        });
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      sec.appendChild(ul);
+      sec.appendChild(el("p", "muted small", "Day orders: good for that session only; levels refresh after each close."));
+    } else {
+      sec.appendChild(el("p", "", "No limit orders for " + day + "."));
+      var hint = noOrdersHint();
+      if (hint) sec.appendChild(el("p", "muted small", hint));
+    }
+    anchor.parentNode.insertBefore(sec, anchor);
+  }
+
+  /* ---------- controls ---------- */
+  var chipEls = {}, sortEls = {};
+  function renderControls() {
+    var box = $("controls");
+    if (!box) return;
+    clear(box);
+    var chips = el("div", "chips");
+    chips.setAttribute("role", "group");
+    chips.setAttribute("aria-label", "Filter");
+    FILTERS.forEach(function (f) {
+      var b = el("button", "chip");
+      b.type = "button";
+      var lab = el("span", "lab", f.label);
+      if (f.wide) lab.appendChild(el("span", "wide", f.wide));
+      var n = el("span", "n", "0");
+      b.appendChild(lab);
+      b.appendChild(n);
+      b.title = f.hint;
+      b.addEventListener("click", function () { state.filter = f.id; paintChips(); applyFilter(); });
+      chipEls[f.id] = { btn: b, n: n };
+      chips.appendChild(b);
+    });
+    var row = el("div", "row2");
+    var hint = el("span", "hint");
+    hint.id = "hint";
+    hint.setAttribute("aria-live", "polite");
+    var seg = el("div", "seg");
+    seg.setAttribute("role", "group");
+    seg.setAttribute("aria-label", "Sort");
+    [["rank", "Rank"], ["closest", "Closest"]].forEach(function (o) {
+      var b = el("button", "", o[1]);
+      b.type = "button";
+      b.addEventListener("click", function () {
+        state.sort = o[0];
+        try { localStorage.setItem("buyzone.sort", o[0]); } catch (e) { /* storage unavailable */ }
+        paintChips();
+        applyOrder();
+      });
+      sortEls[o[0]] = b;
+      seg.appendChild(b);
+    });
+    row.appendChild(hint);
+    row.appendChild(seg);
+    box.appendChild(chips);
+    box.appendChild(row);
+  }
+  function paintChips() {
+    FILTERS.forEach(function (f) {
+      var c = chipEls[f.id];
+      if (!c) return;
+      var n = cards.filter(function (k) { return matches(f.id, k.v); }).length;
+      c.n.textContent = String(n);
+      c.btn.setAttribute("aria-pressed", String(state.filter === f.id));
+      c.btn.setAttribute("aria-label", f.label + (f.wide || "") + ": " + n);
+    });
+    Object.keys(sortEls).forEach(function (k) { sortEls[k].setAttribute("aria-pressed", String(state.sort === k)); });
+  }
+  function applyFilter() {
+    var shown = 0;
+    cards.forEach(function (c) {
+      var ok = matches(state.filter, c.v);
+      c.card.hidden = !ok;
+      if (ok) shown++;
+    });
+    var empty = $("empty");
+    if (empty) empty.hidden = shown > 0 || !cards.length;
+    var hint = $("hint"), f = FILTERS.filter(function (x) { return x.id === state.filter; })[0];
+    if (hint && f) hint.textContent = f.hint + " · " + shown + " of " + cards.length;
+  }
+  function applyOrder() {
+    var grid = $("cards");
+    if (!grid) return;
+    var list = cards.slice();
+    if (state.sort === "closest") list.sort(function (a, b) { return cmpKeys(closeKey(a), closeKey(b)); });
+    else list.sort(function (a, b) { return byRank(a.stock, b.stock); });
+    var same = list.every(function (c, i) { return grid.children[i] === c.card; });
+    if (!same) list.forEach(function (c) { grid.appendChild(c.card); });
+  }
+
+  /* ---------- cards ---------- */
+  function buildCard(stock) {
+    var t = String(stock.ticker);
+    var key = t.replace(/[^A-Za-z0-9_-]/g, "_");
+    var card = el("article", "card");
+    card.id = "card-" + key;
+    card.setAttribute("data-ticker", t);
+    var btn = el("button", "sum");
+    btn.type = "button";
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", "det-" + key);
+
+    var r1 = el("span", "r1");
+    var rank = el("span", "rank", num(stock.rank) !== null ? String(stock.rank) : "·");
+    rank.setAttribute("aria-label", "Rank " + (stock.rank === undefined ? "?" : stock.rank));
+    var id = el("span", "id");
+    id.appendChild(el("span", "tk", t));
+    id.appendChild(el("span", "nm", shortName(stock.name)));
+    var spark = el("span", "spark");
+    spark.setAttribute("aria-hidden", "true");
+    var px = el("span", "px");
+    var priceRow = el("span", "price-row");
+    var dot = el("span", "ldot");
+    dot.hidden = true;
+    dot.title = "Live quote";
+    var price = el("span", "price");
+    priceRow.appendChild(dot);
+    priceRow.appendChild(price);
+    var chg = el("span", "chg");
+    px.appendChild(priceRow);
+    px.appendChild(chg);
+    r1.appendChild(rank);
+    r1.appendChild(id);
+    r1.appendChild(spark);
+    r1.appendChild(px);
+
+    var r2 = el("span", "r2");
+    var pill = el("span", "pill");
+    var dist = el("span", "dist");
+    var chev = el("span", "chev", "▾");
+    chev.setAttribute("aria-hidden", "true");
+    r2.appendChild(pill);
+    r2.appendChild(dist);
+    r2.appendChild(chev);
+    var ladder = el("span", "ladder");
+
+    btn.appendChild(r1);
+    btn.appendChild(r2);
+    if (isBlackout(stock)) {
+      var bk = el("span", "bk-row");
+      var bkChip = el("span", "chip-bk", "⛔ Earnings blackout" + (stock.earnings_date ? " · " + mdDay(stock.earnings_date) : ""));
+      bkChip.title = "Earnings " + (stock.earnings_date ? fmtDay(stock.earnings_date) : "soon") + ": no new buys until after the report";
+      bk.appendChild(bkChip);
+      btn.appendChild(bk);
+    }
+    btn.appendChild(ladder);
+
+    var det = el("div", "det");
+    det.id = "det-" + key;
+    det.hidden = true;
+    det.setAttribute("role", "region");
+    det.setAttribute("aria-label", t + " details");
+    var liveLine = el("p", "live-line");
+    liveLine.hidden = true;
+    det.appendChild(liveLine);
+    buildDetails(stock, det);
+
+    card.appendChild(btn);
+    card.appendChild(det);
+    var c = { stock: stock, card: card, btn: btn, price: price, chg: chg, pill: pill, dist: dist, ladder: ladder,
+              spark: spark, det: det, dot: dot, liveLine: liveLine, v: view(stock) };
+    btn.addEventListener("click", function () { toggle(c); });
+    return c;
+  }
+  function toggle(c, open) {
+    var isOpen = open === undefined ? c.btn.getAttribute("aria-expanded") !== "true" : !!open;
+    c.btn.setAttribute("aria-expanded", String(isOpen));
+    c.det.hidden = !isOpen;
+    c.card.classList.toggle("open", isOpen);
+  }
+  function paintCard(c) {
+    var v = c.v, st = STATUS[v.status] || ["⚪", humanize(v.status)];
+    c.card.className = "card s-" + v.status + (isBlackout(c.stock) ? " bk" : "") +
+      (c.btn.getAttribute("aria-expanded") === "true" ? " open" : "");
+    c.price.textContent = money(v.price);
+    c.dot.hidden = !v.q;
+    c.chg.className = "chg " + tone(v.chg);
+    c.chg.textContent = v.chg === null ? "" : pct(v.chg, 2);
+    c.pill.className = "pill s-" + v.status;
+    c.pill.textContent = st[0] + " " + st[1];
+    c.dist.textContent = distText(c.stock, v);
+    paintLadder(c);
+    paintSpark(c);
+    if (v.q) {
+      var q = v.q, bits = ["Live " + money(q.price)];
+      var d = parseTs(q.ts);
+      if (d) bits.push(fmtET(d, false));
+      if (num(q.day_low) !== null && num(q.day_high) !== null) bits.push("day " + money(q.day_low) + "–" + money(q.day_high));
+      if (num(q.prev_close) !== null) bits.push("prev close " + money(q.prev_close));
+      c.liveLine.textContent = bits.join(" · ");
+      c.liveLine.hidden = false;
+    } else {
+      c.liveLine.hidden = true;
+    }
+  }
+  function paintLadder(c) {
+    var box = clear(c.ladder), s = setupOf(c.stock), v = c.v;
+    var zl = num(s.zone_low), zh = num(s.zone_high), stop = num(s.stop), entry = num(s.entry), t1 = num(s.target1), p = v.price;
+    if (zl === null || zh === null || p === null) { box.hidden = true; return; }
+    box.hidden = false;
+    var vals = [zl, zh, p];
+    [stop, entry, t1].forEach(function (x) { if (x !== null) vals.push(x); });
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+    var span = hi - lo || Math.abs(hi) * 0.02 || 1;
+    lo -= span * 0.05;
+    hi += span * 0.05;
+    function X(x) { return (x - lo) / (hi - lo) * 100; }
+    var top = el("span", "lad-top");
+    top.setAttribute("aria-hidden", "true");
+    var lab = el("span", "lad-pl", money(p));
+    lab.style.left = clamp(X(p), 9, 91).toFixed(2) + "%";
+    top.appendChild(lab);
+    var track = el("span", "lad-track");
+    track.setAttribute("aria-hidden", "true");
+    track.appendChild(el("span", "lad-line"));
+    var zone = el("span", "lad-zone");
+    zone.style.left = X(zl).toFixed(2) + "%";
+    zone.style.width = Math.max(X(zh) - X(zl), 1.5).toFixed(2) + "%";
+    track.appendChild(zone);
+    [[stop, "t-stop"], [entry, "t-entry"], [t1, "t-t1"]].forEach(function (k) {
+      if (k[0] === null) return;
+      var tk = el("span", "lad-tick " + k[1]);
+      tk.style.left = X(k[0]).toFixed(2) + "%";
+      track.appendChild(tk);
+    });
+    var dot = el("span", "lad-dot s-" + v.status);
+    dot.style.left = X(p).toFixed(2) + "%";
+    track.appendChild(dot);
+    var leg = el("span", "lad-leg");
+    if (stop !== null) leg.appendChild(el("span", "lg-stop", "Stop " + money(stop)));
+    leg.appendChild(el("span", "lg-zone", "Zone " + money(zl) + "–" + money(zh).replace("$", "")));
+    if (t1 !== null) leg.appendChild(el("span", "lg-t1", "T1 " + money(t1)));
+    box.appendChild(top);
+    box.appendChild(track);
+    box.appendChild(leg);
+    box.className = "ladder" + (v.status === "no_setup" || v.status === "invalidated" ? " dim" : "");
+  }
+  function paintSpark(c) {
+    var box = clear(c.spark), v = c.v, s = setupOf(c.stock);
+    var vals = arr(c.stock.spark).map(num).filter(function (x) { return x !== null; });
+    if (v.q && v.price !== null) vals = vals.concat([v.price]);
+    if (vals.length < 2) { box.hidden = true; return; }
+    box.hidden = false;
+    var zl = num(s.zone_low), zh = num(s.zone_high);
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+    var showZone = zl !== null && zh !== null && v.status !== "no_setup";
+    if (showZone) { lo = Math.min(lo, zl); hi = Math.max(hi, zh); }
+    var span = hi - lo || Math.abs(hi) * 0.02 || 1;
+    lo -= span * 0.08;
+    hi += span * 0.08;
+    var H = 30;
+    function Y(x) { return H - (x - lo) / (hi - lo) * H; }
+    var svg = svgEl("svg", { viewBox: "0 0 100 30", preserveAspectRatio: "none", focusable: "false" });
+    if (showZone) {
+      svg.appendChild(svgEl("rect", { x: 0, y: Y(zh).toFixed(2), width: 100, height: Math.max(Y(zl) - Y(zh), 0.8).toFixed(2), "class": "sp-zone" }));
+    }
+    var d = "";
+    for (var i = 0; i < vals.length; i++) d += (i ? "L" : "M") + (i * 100 / (vals.length - 1)).toFixed(2) + " " + Y(vals[i]).toFixed(2);
+    var last = vals[vals.length - 1];
+    svg.appendChild(svgEl("path", { d: d, "class": "sp-line " + (last >= vals[0] ? "up" : "down"), "vector-effect": "non-scaling-stroke" }));
+    box.appendChild(svg);
+    var dot = el("span", "sp-dot");
+    dot.style.top = (Y(last) / H * 100).toFixed(2) + "%";
+    box.appendChild(dot);
+  }
+  function relTo(base, x) {
+    var b = num(base), v = num(x);
+    return b && v !== null ? " (" + pct((v - b) / b * 100) + ")" : "";
+  }
+  function buildDetails(stock, det) {
+    var s = setupOf(stock), entry = num(s.entry);
+    var plan = [];
+    if (num(s.zone_low) !== null && num(s.zone_high) !== null) plan.push(["Buy zone", money(s.zone_low) + " – " + money(s.zone_high)]);
+    if (entry !== null) plan.push(["Limit entry", money(entry)]);
+    if (num(s.stop) !== null) plan.push(["Stop", money(s.stop) + relTo(entry, s.stop), "down"]);
+    if (num(s.target1) !== null) plan.push(["Target 1", money(s.target1) + relTo(entry, s.target1), "up"]);
+    if (num(s.target2) !== null) plan.push(["Target 2", money(s.target2) + relTo(entry, s.target2), "up"]);
+    if (num(s.reward_risk) !== null) plan.push(["Reward : risk", num(s.reward_risk).toFixed(1) + " : 1"]);
+    if (num(s.signal_score) !== null) plan.push(["Signal score", Math.round(num(s.signal_score)) + "/100"]);
+    if (s.earnings_blackout) plan.push(["Alerts", "⛔ Off — earnings blackout"]);
+    else if (typeof s.tradeable === "boolean") plan.push(["Alerts", s.tradeable ? "✅ On" : "🚫 Off (quality gates)"]);
+    var pos = obj(stock.position);
+    if (num(pos.shares)) {
+      plan.push(["Position size", grouped(num(pos.shares), 0) + " sh ≈ " + money(pos.cost, 0)]);
+      if (num(pos.pct_of_account) !== null) plan.push(["Of account", pct(pos.pct_of_account, 1, false)]);
+      if (num(pos.risk_dollars) !== null) plan.push(["Max loss if stopped", money(pos.risk_dollars)]);
+    }
+    if (plan.length) det.appendChild(block("Trade plan", kv(plan)));
+    var bo = obj(s.breakout);
+    if (num(bo.trigger) !== null) {
+      det.appendChild(block("Breakout plan", kv([
+        ["Buy-stop", money(bo.trigger) + (num(bo.volume_mult) ? " on ≥" + num(bo.volume_mult).toFixed(1) + "× vol" : "")],
+        ["Stop", money(bo.stop)],
+        ["Targets", money(bo.target1) + " / " + money(bo.target2)]
+      ])));
+    }
+    var why = arr(stock.highlights).concat(arr(s.reasons)).map(String).filter(Boolean);
+    if (why.length) det.appendChild(block("Why it's here", bullets(why)));
+    var warns = arr(s.warnings).map(String);
+    var low = warns.join(" ").toLowerCase();
+    arr(stock.flags).forEach(function (f) {
+      if (low.indexOf(String(f).split("_")[0].toLowerCase()) < 0) warns.push(humanize(f));
+    });
+    if (stock.earnings_date && warns.join(" ").toLowerCase().indexOf("earnings") < 0) warns.push("Earnings " + fmtDay(stock.earnings_date));
+    if (warns.length) det.appendChild(block("⚠️ Watch out", bullets(warns), "warn"));
+
+    var sb = obj(stock.score_breakdown);
+    var names = [["momentum", "Momentum"], ["trend", "Trend"], ["risk_adjusted", "Risk-adjusted"], ["risk", "Risk"],
+                 ["liquidity", "Liquidity"], ["fundamentals", "Fundamentals"]];
+    var bars = el("div", "bars"), nb = 0;
+    names.forEach(function (k) {
+      var val = num(sb[k[0]]);
+      if (val === null) return;
+      val = clamp(val, 0, 100);
+      var row = el("div", "bar-row"), bg = el("span", "bar-bg"), fill = el("span", "bar-fill " + (val >= 70 ? "hi" : val >= 40 ? "mid" : "lo"));
+      fill.style.width = val.toFixed(0) + "%";
+      bg.appendChild(fill);
+      bg.setAttribute("role", "img");
+      bg.setAttribute("aria-label", k[1] + " " + Math.round(val) + " of 100");
+      row.appendChild(el("span", "bl", k[1]));
+      row.appendChild(bg);
+      row.appendChild(el("span", "bv", Math.round(val)));
+      bars.appendChild(row);
+      nb++;
+    });
+    if (nb) {
+      var sc = block("Score " + Math.round(num(stock.score) || 0) + "/100", bars);
+      var sub = [];
+      if (num(stock.technical_score) !== null) sub.push("technical " + Math.round(num(stock.technical_score)));
+      if (num(stock.fundamental_score) !== null) sub.push("fundamentals " + Math.round(num(stock.fundamental_score)));
+      sc.appendChild(el("p", "note", (sub.length ? sub.join(" · ") + " · " : "") + "percentile vs. eligible stocks, higher is better"));
+      det.appendChild(sc);
+    }
+
+    var m = obj(stock.metrics), ind = obj(s.indicators);
+    var mt = [
+      ["1Y", pct(m.ret_1y_pct, 0), tone(m.ret_1y_pct)], ["6M", pct(m.ret_6m_pct, 0), tone(m.ret_6m_pct)],
+      ["3M", pct(m.ret_3m_pct, 0), tone(m.ret_3m_pct)], ["1M", pct(m.ret_1m_pct, 0), tone(m.ret_1m_pct)],
+      ["Volatility", pct(m.vol_ann_pct, 0, false)], ["Max drawdown", pct(m.max_dd_pct, 0)],
+      ["Sharpe", fx(m.sharpe, 1)], ["Beta", fx(m.beta, 2)], ["From 52w high", pct(m.pct_from_52w_high, 1)],
+      ["$ traded/day", compact(m.dollar_vol_med, "$")], ["RSI 14", fx(ind.rsi14, 0)], ["ATR", pct(ind.atr_pct, 1, false)]
+    ].filter(function (t) { return t[1] !== "—"; });
+    if (mt.length) det.appendChild(block("Metrics", tiles(mt)));
+
+    var levels = arr(s.confluence).filter(isObj).map(function (l) { return [l, "sup"]; })
+      .concat(arr(s.resistance).filter(isObj).map(function (l) { return [l, "res"]; }))
+      .filter(function (x) { return num(x[0].price) !== null; })
+      .sort(function (a, b) { return num(b[0].price) - num(a[0].price); });
+    if (levels.length) {
+      var ul = el("ul", "levels");
+      levels.forEach(function (x) {
+        var l = x[0], li = el("li"), k = el("span", "k", LEVEL_NAMES[l.kind] || humanize(l.kind));
+        if (l.note) k.appendChild(el("small", "", l.note));
+        var p = el("span", "p", money(l.price));
+        p.appendChild(el("span", "side " + x[1], x[1] === "sup" ? "support" : "resist."));
+        li.appendChild(k);
+        li.appendChild(p);
+        ul.appendChild(li);
+      });
+      det.appendChild(block("Price levels", ul));
+    }
+
+    var bt = obj(stock.backtest);
+    if (Object.keys(bt).length) {
+      if (num(bt.trades) === 0) det.appendChild(block("Backtest (1 year)", el("p", "note", "No signals in the last year.")));
+      else {
+        var bts = [
+          ["Trades", fx(bt.trades, 0)], ["Win rate", ratioPct(bt.win_rate)],
+          ["Avg R", signed(bt.avg_r, 2, "R"), tone(bt.avg_r)], ["Expectancy", signed(bt.expectancy_r, 2, "R"), tone(bt.expectancy_r)],
+          ["Profit factor", fx(bt.profit_factor, 2)], ["Avg hold", num(bt.avg_hold_days) !== null ? fx(bt.avg_hold_days, 0) + " days" : "—"],
+          ["Strategy", pct(bt.strategy_return_pct, 1), tone(bt.strategy_return_pct)], ["Buy & hold", pct(bt.buy_hold_pct, 1), tone(bt.buy_hold_pct)],
+          ["vs random", num(bt.random_entry_pctile) !== null ? "beat " + Math.round(num(bt.random_entry_pctile)) + "%" : "—"]
+        ].filter(function (t) { return t[1] !== "—"; });
+        var bb = block("Backtest (1 year)", tiles(bts));
+        if (num(bt.random_entry_pctile) !== null) bb.appendChild(el("p", "note", "“vs random” = share of random entry dates this rule beat."));
+        det.appendChild(bb);
+      }
+    }
+
+    var f = obj(stock.fundamentals);
+    var ft = [
+      ["Revenue y/y", pct(f.revenue_growth_pct, 1), tone(f.revenue_growth_pct)], ["Profit margin", pct(f.profit_margin_pct, 1, false), tone(f.profit_margin_pct)],
+      ["Debt/equity", fx(f.debt_to_equity, 0)], ["Shares y/y", pct(f.shares_change_1y_pct, 1)],
+      ["Short float", pct(f.short_pct_float, 1, false)], ["Institutions", pct(f.inst_pct, 0, false)],
+      ["Analyst target", money(f.analyst_target)]
+    ].filter(function (t) { return t[1] !== "—"; });
+    var meta = [stock.sector, stock.industry, stock.exchange].filter(Boolean).map(String);
+    if (num(stock.market_cap)) meta.push("cap " + compact(stock.market_cap, "$"));
+    if (ft.length || f.summary || meta.length) {
+      var fb = el("div");
+      fb.appendChild(el("h4", "", "Business"));
+      if (ft.length) fb.appendChild(tiles(ft));
+      if (f.summary) fb.appendChild(el("p", "note", f.summary));
+      if (meta.length) fb.appendChild(el("p", "note", meta.join(" · ")));
+      det.appendChild(fb);
+    }
+
+    if (REPO) {
+      var btns = el("div", "btns");
+      if (stock.chart) btns.appendChild(link(REPO + "/blob/HEAD/" + encodeURI(String(stock.chart)), "📈 Full chart"));
+      btns.appendChild(link(REPO + "/issues?q=" + encodeURIComponent(String(stock.ticker)), "🔔 Alerts"));
+      det.appendChild(btns);
+    }
+  }
+
+  /* ---------- lower sections ---------- */
+  function section(id, title) {
+    var sec = $(id);
+    if (!sec) return null;
+    clear(sec);
+    sec.appendChild(el("h2", "", title));
+    var panel = el("div", "panel");
+    sec.appendChild(panel);
+    return panel;
+  }
+  function stat(label, value, sub, cls) {
+    var d = el("div", "stat");
+    d.appendChild(el("span", "l", label));
+    d.appendChild(el("span", "v " + (cls || ""), value));
+    if (sub) d.appendChild(el("span", "s", sub));
+    return d;
+  }
+  function renderScorecard() {
+    var p = section("scorecard", "🧾 Paper trading");
+    if (!p) return;
+    var L = LEDGER;
+    if (!L || !Object.keys(L).length) {
+      p.appendChild(el("p", "muted", "No paper trades yet — the bot paper-trades its limit orders and breakout alerts automatically."));
+      return;
+    }
+    var open = arr(L.open).filter(isObj), closed = num(L.closed_count) || 0;
+    var stats = el("div", "stats");
+    stats.appendChild(stat("Win rate", closed ? ratioPct(L.win_rate) : "—",
+      closed ? fx(L.wins, 0) + " W / " + fx(L.losses, 0) + " L" : "no closed trades"));
+    stats.appendChild(stat("Avg R", closed ? signed(L.avg_r, 2, "R") : "—", "per closed trade", tone(L.avg_r)));
+    stats.appendChild(stat("Total R", closed ? signed(L.total_r, 2, "R") : "—", closed + " closed", tone(L.total_r)));
+    stats.appendChild(stat("Open", String(open.length), open.length === 1 ? "position" : "positions"));
+    p.appendChild(stats);
+    var extra = [];
+    if (num(L.profit_factor) !== null) extra.push("profit factor " + fx(L.profit_factor, 2));
+    if (num(L.expectancy_r) !== null) extra.push("expectancy " + signed(L.expectancy_r, 2, "R"));
+    if (extra.length) p.appendChild(el("p", "muted small", extra.join(" · ")));
+    var eq = arr(L.equity_r).map(num).filter(function (x) { return x !== null; });
+    if (eq.length >= 2) {
+      eq = [0].concat(eq);
+      var lo = Math.min(0, Math.min.apply(null, eq)), hi = Math.max(0, Math.max.apply(null, eq));
+      var span = hi - lo || 1, H = 40;
+      var Y = function (x) { return (H - 3 - (x - lo) / span * (H - 6)).toFixed(2); };
+      var svg = svgEl("svg", { "class": "eq", viewBox: "0 0 100 40", preserveAspectRatio: "none", role: "img",
+                               "aria-label": "Cumulative R after each closed trade" });
+      svg.appendChild(svgEl("line", { x1: 0, x2: 100, y1: Y(0), y2: Y(0), "class": "eq-zero", "vector-effect": "non-scaling-stroke" }));
+      var d = "";
+      eq.forEach(function (x, i) { d += (i ? "L" : "M") + (i * 100 / (eq.length - 1)).toFixed(2) + " " + Y(x); });
+      svg.appendChild(svgEl("path", { d: d, "class": "eq-line", "vector-effect": "non-scaling-stroke" }));
+      p.appendChild(svg);
+      p.appendChild(el("p", "muted small", "Cumulative R, trade by trade"));
+    }
+    if (open.length) {
+      p.appendChild(el("h3", "", "Open positions"));
+      var ul = el("ul", "rows");
+      open.forEach(function (o) {
+        var li = el("li"), t = el("span", "t");
+        t.appendChild(el("b", "", String(o.ticker || "?") + " · " + money(o.entry_price) + " → " + money(o.last)));
+        t.appendChild(el("span", tone(o.unrealized_r), signed(o.unrealized_r, 2, "R")));
+        li.appendChild(t);
+        li.appendChild(el("span", "m", "stop " + money(o.stop) + " · target " + money(o.target) + " · since " + fmtDay(o.entry_date) +
+          (num(o.bars_held) !== null ? " · day " + fx(o.bars_held, 0) : "")));
+        ul.appendChild(li);
+      });
+      p.appendChild(ul);
+    }
+    var pend = arr(L.pending).filter(isObj);
+    if (pend.length) {
+      p.appendChild(el("h3", "", "Pending orders"));
+      p.appendChild(bullets(pend.map(function (o) {
+        return String(o.ticker || "?") + " @ " + money(o.entry_price !== undefined ? o.entry_price : o.entry !== undefined ? o.entry : o.price);
+      })));
+    }
+    var rec = arr(L.recent).filter(isObj).slice(-5).reverse();
+    if (rec.length) {
+      p.appendChild(el("h3", "", "Recently closed"));
+      var ul2 = el("ul", "rows");
+      rec.forEach(function (r) {
+        var res = num(r.r), li = el("li"), t = el("span", "t");
+        t.appendChild(el("b", "", (res === null ? "➖ " : res > 0 ? "✅ " : res < 0 ? "❌ " : "➖ ") + String(r.ticker || "?")));
+        t.appendChild(el("span", tone(res), signed(res, 2, "R")));
+        li.appendChild(t);
+        li.appendChild(el("span", "m", money(r.entry_price) + " → " + money(r.exit_price) + (r.reason ? " · " + humanize(r.reason) : "") +
+          " · " + fmtDay(r.exit_date)));
+        ul2.appendChild(li);
+      });
+      p.appendChild(ul2);
+    }
+    p.appendChild(el("p", "muted small", "R = the risk you took (entry − stop). +2R means you made twice what you risked."));
+  }
+  function renderAlerts() {
+    var p = section("alerts", "🔔 Recent alerts");
+    if (!p) return;
+    var items = ALERTS.slice().sort(function (a, b) {
+      var x = parseTs(a.ts), y = parseTs(b.ts);
+      return (y ? y.getTime() : 0) - (x ? x.getTime() : 0);
+    }).slice(0, 10);
+    if (!items.length) {
+      p.appendChild(el("p", "muted", "No alerts yet. You'll get a push when a pick reaches its buy zone."));
+      return;
+    }
+    var ul = el("ul", "rows");
+    items.forEach(function (a) {
+      var li = el("li"), t = el("span", "t");
+      var title = a.title || ((ALERT_ICON[a.type] || "ℹ️") + " " + String(a.ticker || "") + " " + humanize(a.type));
+      t.appendChild(el("b", "", title));
+      if (num(a.price) !== null) t.appendChild(el("span", "", money(a.price)));
+      li.appendChild(t);
+      var d = parseTs(a.ts);
+      li.appendChild(el("span", "m", d ? fmtET(d, true) + " · " + ago(d) : ""));
+      var msg = String(a.message || "").trim();
+      if (msg && !/^\.+$/.test(msg)) li.appendChild(el("span", "msg", msg));
+      ul.appendChild(li);
+    });
+    p.appendChild(ul);
+  }
+  function renderAlternates() {
+    var alts = arr(WL.alternates).filter(isObj);
+    var sec = $("alternates");
+    if (!sec) return;
+    if (!alts.length) { sec.hidden = true; return; }
+    var p = section("alternates", "🔁 Alternates");
+    p.appendChild(el("p", "muted small", "Next in line if a pick drops out (score after the price)."));
+    var box = el("div", "alts");
+    alts.slice(0, 12).forEach(function (a) {
+      var chip = el("span", "alt");
+      chip.appendChild(el("b", "", String(a.ticker || "?")));
+      chip.appendChild(el("span", "", money(a.last_close)));
+      if (num(a.score) !== null) chip.appendChild(el("span", "muted", Math.round(num(a.score))));
+      chip.title = String(a.name || "") + (a.sector ? " · " + a.sector : "");
+      box.appendChild(chip);
+    });
+    p.appendChild(box);
+  }
+  function renderMethod() {
+    var p = section("method", "🔬 How picks are made");
+    if (!p) return;
+    var scan = obj(WL.scan);
+    if (scan.method) p.appendChild(el("p", "", scan.method));
+    var funnel = [];
+    [["universe_total", "US stocks"], ["eligible", "passed filters"], ["shortlisted", "shortlisted"]].forEach(function (k) {
+      if (num(scan[k[0]]) !== null) funnel.push(grouped(num(scan[k[0]]), 0) + " " + k[1]);
+    });
+    if (funnel.length) p.appendChild(el("p", "muted small", "Funnel: " + funnel.concat(["top " + STOCKS.length]).join(" → ")));
+    var flt = obj(scan.filters), rules = [];
+    if (num(flt.min_price) !== null && num(flt.max_price) !== null) rules.push("price " + money(flt.min_price) + "–" + money(flt.max_price));
+    if (num(flt.min_market_cap)) rules.push("market cap ≥ " + compact(flt.min_market_cap, "$"));
+    if (num(flt.min_dollar_volume)) rules.push("≥ " + compact(flt.min_dollar_volume, "$") + "/day traded");
+    if (rules.length) p.appendChild(el("p", "muted small", "Filters: " + rules.join(" · ")));
+    var ex = arr(scan.excluded_examples).filter(isObj).slice(0, 5);
+    if (ex.length) p.appendChild(el("p", "muted small", "Excluded e.g.: " + ex.map(function (e) { return e.ticker + " (" + e.reason + ")"; }).join("; ")));
+    var val = obj(WL.validation);
+    if (Object.keys(val).length) {
+      var known = [
+        ["top10_avg_monthly_pct", "Top-10 avg / month", function (v) { return pct(v, 1); }],
+        ["universe_avg_monthly_pct", "All eligible / month", function (v) { return pct(v, 1); }],
+        ["excess_avg_monthly_pct", "Excess / month", function (v) { return pct(v, 1); }],
+        ["hit_rate", "Months beating universe", ratioPct],
+        ["mean_ic", "Rank IC", function (v) { return fx(v, 2); }],
+        ["ic_tstat", "IC t-stat", function (v) { return fx(v, 1); }]
+      ];
+      var used = { months: 1, note: 1 }, vt = [];
+      known.forEach(function (k) {
+        used[k[0]] = 1;
+        if (num(val[k[0]]) !== null) vt.push([k[1], k[2](val[k[0]]), /pct$/.test(k[0]) ? tone(val[k[0]]) : ""]);
+      });
+      Object.keys(val).forEach(function (k) {
+        if (used[k] || isObj(val[k]) || Array.isArray(val[k]) || val[k] === null) return;
+        vt.push([humanize(k), num(val[k]) !== null ? String(Math.round(num(val[k]) * 100) / 100) : String(val[k])]);
+      });
+      p.appendChild(el("h3", "", "Walk-forward check" + (num(val.months) ? " (" + Math.round(num(val.months)) + " months)" : "")));
+      if (vt.length) p.appendChild(tiles(vt));
+      if (val.note) p.appendChild(el("p", "muted small", val.note));
+    }
+  }
+  function renderFooter() {
+    var f = $("foot-links");
+    if (!f || !REPO) return;
+    clear(f);
+    [["📱 iPhone setup", "/blob/HEAD/docs/IPHONE_SETUP.md"], ["🔔 Alert issues", "/issues"],
+     ["▶️ Run a scan", "/actions/workflows/scan.yml"], ["⚙️ Settings", "/blob/HEAD/config.yaml"]].forEach(function (l) {
+      f.appendChild(link(REPO + l[1], l[0]));
+    });
+  }
+
+  /* ---------- refresh / live quotes ---------- */
+  function refresh() {
+    cards.forEach(function (c) { c.v = view(c.stock); paintCard(c); });
+    paintChips();
+    applyFilter();
+    applyOrder();
+    paintLive();
+  }
+  function applyQuotes(map) {
+    if (!map || typeof map !== "object") return 0;
+    var n = 0, latest = null, mstate = null;
+    Object.keys(map).forEach(function (key) {
+      var c = byTicker[String(key).toUpperCase()];
+      if (!c) return;
+      var q = map[key], rec;
+      if (q !== null && typeof q === "object") {
+        var p = num(q.price);
+        if (p === null || p <= 0) return;
+        rec = { price: p, prev_close: num(q.prev_close), day_low: num(q.day_low), day_high: num(q.day_high),
+                ts: q.ts !== undefined ? q.ts : null, market_state: q.market_state || null };
+      } else {
+        var p2 = num(q);
+        if (p2 === null || p2 <= 0) return;
+        rec = { price: p2 };
+      }
+      state.live[c.stock.ticker] = rec;
+      n++;
+      var d = parseTs(rec.ts);
+      if (d && (!latest || d > latest)) latest = d;
+      if (rec.market_state) mstate = String(rec.market_state).toUpperCase();
+    });
+    if (n) {
+      state.liveTs = latest || new Date();
+      state.liveState = mstate;
+      refresh();
+    }
+    return n;
+  }
+  function snapshot() {
+    var grid = $("cards");
+    var order = grid ? Array.prototype.map.call(grid.children, function (n) { return n.getAttribute("data-ticker"); }) : [];
+    return cards.map(function (c) {
+      return { ticker: c.stock.ticker, status: c.v.status, price: c.v.price, distance: c.v.dist,
+               visible: !c.card.hidden, expanded: c.btn.getAttribute("aria-expanded") === "true",
+               position: order.indexOf(c.stock.ticker) };
+    });
+  }
+  function openTicker(ticker) {
+    var c = byTicker[String(ticker || "").toUpperCase()];
+    if (!c) return false;
+    if (c.card.hidden) { state.filter = "all"; paintChips(); applyFilter(); }
+    toggle(c, true);
+    c.card.scrollIntoView({ block: "start" });
+    return true;
+  }
+  function openFromHash() {
+    var h = "";
+    try { h = decodeURIComponent((location.hash || "").slice(1)); } catch (e) { return; }
+    openTicker(h);
+  }
+
+  function init() {
+    var theme = /[?&]theme=(dark|light)\b/.exec(location.search || "");
+    if (theme) document.documentElement.setAttribute("data-theme", theme[1]);
+    try { if (localStorage.getItem("buyzone.sort") === "closest") state.sort = "closest"; } catch (e) { /* no storage */ }
+    renderMarket();
+    renderOrders();
+    renderControls();
+    var grid = $("cards");
+    STOCKS.forEach(function (s) {
+      var c = buildCard(s);
+      cards.push(c);
+      byTicker[String(s.ticker).toUpperCase()] = c;
+      if (grid) grid.appendChild(c.card);
+    });
+    if (!STOCKS.length && grid) grid.appendChild(el("p", "empty", "No stocks passed the filters on the last scan."));
+    refresh();
+    renderScorecard();
+    renderAlerts();
+    renderAlternates();
+    renderMethod();
+    renderFooter();
+    tickUpdated();
+    setInterval(tickUpdated, 30000);
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    document.documentElement.classList.add("js");
+  }
+
+  window.BuyZone = {
+    version: 1,
+    applyQuotes: applyQuotes,
+    liveStatus: liveStatus,
+    snapshot: snapshot,
+    open: openTicker,
+    orders: function () {
+      return (ordersFor() || []).map(function (o) { var c = {}; for (var k in o) c[k] = o[k]; return c; });
+    },
+    positionShares: positionShares,
+    setFilter: function (f) { state.filter = f; paintChips(); applyFilter(); },
+    setSort: function (s) { state.sort = s === "closest" ? "closest" : "rank"; paintChips(); applyOrder(); }
+  };
+  init();
+  if (window.BUYZONE_LIVE) applyQuotes(window.BUYZONE_LIVE);
+})();
+</script>
+</body>
+</html>
