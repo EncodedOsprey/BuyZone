@@ -376,6 +376,7 @@
     var d = num(setupOf(s).distance_to_zone_pct);
     return [d === null ? 1 : 0, d === null ? 0 : d, num(s.rank) || 999];
   }
+  function riskOff() { return obj(WL.market).regime === "risk_off"; }
   function noOrdersHint() {
     var bk = 0, gated = 0;
     STOCKS.forEach(function (s) {
@@ -384,6 +385,7 @@
     });
     if (!STOCKS.length || bk + gated < STOCKS.length) return "";
     if (!gated) return "Every pick is in an earnings blackout ⛔ — no new buys until after their reports.";
+    if (riskOff()) return "Buys are paused while the market is risk-off. The zones below are watch-only until it recovers.";
     var bits = [];
     if (bk) bits.push(bk + " in an earnings blackout ⛔");
     bits.push(gated + (gated === 1 ? " doesn't" : " don't") + " pass the quality gates");
@@ -697,7 +699,7 @@
     if (num(s.reward_risk) !== null) plan.push(["Reward : risk", num(s.reward_risk).toFixed(1) + " : 1"]);
     if (num(s.signal_score) !== null) plan.push(["Signal score", Math.round(num(s.signal_score)) + "/100"]);
     if (s.earnings_blackout) plan.push(["Alerts", "⛔ Off — earnings blackout"]);
-    else if (typeof s.tradeable === "boolean") plan.push(["Alerts", s.tradeable ? "✅ On" : "🚫 Off (quality gates)"]);
+    else if (typeof s.tradeable === "boolean") plan.push(["Alerts", s.tradeable ? "✅ On" : riskOff() ? "🚫 Paused (risk-off market)" : "🚫 Off (quality gates)"]);
     var pos = obj(stock.position);
     if (num(pos.shares)) {
       plan.push(["Position size", grouped(num(pos.shares), 0) + " sh ≈ " + money(pos.cost, 0)]);

@@ -253,6 +253,11 @@ describe("orders card", () => {
     assert.match(ctx.$("orders").textContent,
       /No pick qualifies: 1 in an earnings blackout ⛔, 9 don't pass the quality gates\./);
 
+    const paused = structuredClone(gated);
+    paused.market = { ...paused.market, regime: "risk_off" };
+    ctx = boot({ watchlist: paused, ledger: withPending([]) });
+    assert.match(ctx.$("orders").textContent, /Buys are paused while the market is risk-off\./);
+
     ctx = boot({ watchlist: withBlackout(WATCHLIST.stocks.map((s) => s.ticker)), ledger: withPending([]) });
     assert.match(ctx.$("orders").textContent, /Every pick is in an earnings blackout ⛔ — no new buys until after their reports\./);
 
