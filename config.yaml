@@ -1,0 +1,54 @@
+# BuyZone settings. Everything is optional: delete a line to use the default.
+# Tip: you can edit this file from the GitHub app on your iPhone (open file -> pencil icon).
+
+account:
+  size: 10000              # paper account size in USD, used only for position sizing
+  risk_per_trade_pct: 1.0  # if the stop is hit you lose this % of the account
+  max_position_pct: 20.0   # never put more than this % of the account in one stock
+
+universe:
+  min_price: 1.00          # "under $10" but at least $1 (sub-$1 = delisting/manipulation risk)
+  max_price: 10.00
+  min_market_cap: 100000000
+  min_dollar_volume: 2000000   # median daily dollars traded over 60 sessions (so you can get in/out)
+  # The walk-forward test also checks stocks that are NOT under $10 today (they may have been
+  # under $10 a year ago and since soared or collapsed) - this keeps the backtest honest.
+  validation_max_price: 40
+  validation_min_price: 0.05
+  validation_min_market_cap: 20000000
+
+scan:
+  top_n: 10
+  max_per_sector: 3        # diversification: at most 3 picks per sector
+  max_per_industry: 2
+  max_correlation: 0.75    # skip a pick that moves almost identically to one already chosen
+  fundamental_weight: 0.25 # 75% price/volume evidence, 25% business quality
+  keep_rank: 20            # weekly re-scan keeps a current pick while it ranks within top 20
+  max_dilution_pct: 50     # drop companies whose share count grew >50% in a year
+  min_cash_runway_years: 0.5   # drop cash-burning companies with < 6 months of cash left
+
+signals:
+  pullback: true           # main signal: buy a pullback into a support "buy zone" in an uptrend
+  breakout: true           # secondary signal: breakout above resistance on strong volume
+  min_signal_score: 50     # 0-100 setup quality needed before an alert is sent
+  target_r: [2.0, 3.0]     # profit targets as multiples of risk (R)
+  max_hold_days: 15        # paper trades are closed after this many sessions
+  earnings_blackout_days: 5  # no new buys when earnings are within 5 trading days (0 = off)
+
+watch:
+  approach_pct: 1.5        # "approaching" heads-up when within 1.5% above the zone
+  send_approaching: true
+  send_breakouts: true
+  send_invalidations: true
+
+notify:
+  channels: [console, ntfy, github]   # ntfy = iPhone push via the free ntfy app
+  daily_digest: true       # after-close summary incl. the next session's limit orders
+  premarket_orders: true   # ~9:05-9:25 am ET push: today's limit orders + open positions
+  mention: EncodedOsprey   # GitHub username @mentioned on alert issues (blank = none)
+  dashboard_url: ""        # where a notification tap should go (auto-filled in GitHub Actions)
+
+backtest:
+  slippage_bps: 15         # 0.15% per side - realistic for liquid sub-$10 stocks
+  random_trials: 300      # random-timing simulations the signals must beat
+  walkforward_months: 12   # monthly out-of-sample re-rankings in the validation test

@@ -1,0 +1,111 @@
+# Intraday buy-zone watcher: every 15 minutes while the NYSE is open (cron is UTC; the gate step
+# handles DST, holidays and early closes, so off-hours runs stop after a few seconds). The runs at
+# ~9:07 and ~9:22 am ET pass the gate too (--pre 30) to send the day's limit orders before the open.
+name: Watch
+
+on:
+  schedule:
+    - cron: "7,22,37,52 13-20 * * 1-5"
+    - cron: "7 21 * * 1-5"      # final pass after the 4:00 pm ET close in winter (EST)
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Run even if the market is closed (test the alert pipeline)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: buyzone-state
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      NTFY_SERVER: ${{ secrets.NTFY_SERVER }}
+      NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+      PUSHOVER_TOKEN: ${{ secrets.PUSHOVER_TOKEN }}
+      PUSHOVER_USER: ${{ secrets.PUSHOVER_USER }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+      SMTP_HOST: ${{ secrets.SMTP_HOST }}
+      SMTP_PORT: ${{ secrets.SMTP_PORT }}
+      SMTP_USER: ${{ secrets.SMTP_USER }}
+      SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+      EMAIL_TO: ${{ secrets.EMAIL_TO }}
+      EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+      GITHUB_TOKEN: ${{ github.token }}
+      DASHBOARD_URL: ${{ vars.DASHBOARD_URL || format('https://github.com/{0}/blob/main/DASHBOARD.md', github.repository) }}
+      FORCE: ${{ inputs.force && 'true' || 'false' }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      # Latest main, not the commit the run was queued at: a run that waited on the state lock
+      # must see the state the previous run pushed.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      # Stdlib-only check with the runner's python3: no setup/install when the market is closed.
+      - name: Market open (or orders time)?
+        id: gate
+        run: |
+          if [ "$FORCE" = "true" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            python3 -m tradebot.marketcal --grace 20 --pre 30 >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        if: steps.gate.outputs.run == 'true'
+        run: pip install -q -r requirements.txt
+
+      - name: Check prices
+        id: watch
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          if [ "$FORCE" = "true" ]; then
+            python -m tradebot watch --once --force
+          else
+            python -m tradebot watch --once
+          fi
+
+      - name: Commit state
+        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
+        env:
+          COMMIT_MSG: "watch: ${{ steps.watch.outputs.alerts || 0 }} alerts [skip ci]"
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for p in data reports docs DASHBOARD.md; do
+            if [ -e "$p" ]; then git add -A -- "$p"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git commit -q -m "$COMMIT_MSG"
+          for i in 1 2 3; do
+            if git pull -q --rebase --autostash origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"; then
+              echo "Pushed: $COMMIT_MSG"
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "Push attempt $i failed; retrying in $((i * 5))s"
+            sleep $((i * 5))
+          done
+          echo "::error::Could not push the updated state after 3 attempts"
+          exit 1

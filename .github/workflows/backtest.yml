@@ -1,0 +1,90 @@
+# Monthly walk-forward validation + per-pick signal backtests (also runnable on demand).
+name: Backtest
+
+on:
+  schedule:
+    - cron: "0 23 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: buyzone-state
+  cancel-in-progress: false
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      NTFY_SERVER: ${{ secrets.NTFY_SERVER }}
+      NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+      PUSHOVER_TOKEN: ${{ secrets.PUSHOVER_TOKEN }}
+      PUSHOVER_USER: ${{ secrets.PUSHOVER_USER }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+      SMTP_HOST: ${{ secrets.SMTP_HOST }}
+      SMTP_PORT: ${{ secrets.SMTP_PORT }}
+      SMTP_USER: ${{ secrets.SMTP_USER }}
+      SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+      EMAIL_TO: ${{ secrets.EMAIL_TO }}
+      EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+      GITHUB_TOKEN: ${{ github.token }}
+      DASHBOARD_URL: ${{ vars.DASHBOARD_URL || format('https://github.com/{0}/blob/main/DASHBOARD.md', github.repository) }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      # Latest main, not the commit the run was queued at: a run that waited on the state lock
+      # must see the state the previous run pushed.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - uses: actions/cache@v4
+        with:
+          path: .cache
+          key: buyzone-cache-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            buyzone-cache-${{ runner.os }}-
+
+      - name: Install
+        run: pip install -q -r requirements.txt
+
+      - name: Backtest
+        run: python -m tradebot backtest
+
+      - name: Commit results
+        if: ${{ !cancelled() }}
+        env:
+          COMMIT_MSG: "backtest: monthly validation [skip ci]"
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for p in data reports docs DASHBOARD.md; do
+            if [ -e "$p" ]; then git add -A -- "$p"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git commit -q -m "$COMMIT_MSG"
+          for i in 1 2 3; do
+            if git pull -q --rebase --autostash origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"; then
+              echo "Pushed: $COMMIT_MSG"
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "Push attempt $i failed; retrying in $((i * 5))s"
+            sleep $((i * 5))
+          done
+          echo "::error::Could not push the results after 3 attempts"
+          exit 1

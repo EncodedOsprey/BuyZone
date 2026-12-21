@@ -1,0 +1,45 @@
+{
+ "open": [
+  {
+   "ticker": "RIGL",
+   "setup": "pullback",
+   "entry_date": "2026-12-18",
+   "entry_price": 4.19,
+   "stop": 3.92,
+   "target": 4.73,
+   "last": 4.21,
+   "unrealized_r": 0.12,
+   "bars_held": 0
+  }
+ ],
+ "pending": [],
+ "closed_count": 7,
+ "wins": 4,
+ "losses": 3,
+ "win_rate": 0.571,
+ "avg_r": 0.34,
+ "total_r": 2.38,
+ "profit_factor": 1.8,
+ "expectancy_r": 0.34,
+ "recent": [
+  {
+   "ticker": "NU",
+   "setup": "pullback",
+   "entry_date": "2026-12-02",
+   "exit_date": "2026-12-09",
+   "entry_price": 8.12,
+   "exit_price": 8.95,
+   "r": 2.0,
+   "reason": "target"
+  }
+ ],
+ "equity_r": [
+  1.0,
+  0.0,
+  -1.0,
+  1.0,
+  2.0,
+  1.0,
+  2.38
+ ]
+}
