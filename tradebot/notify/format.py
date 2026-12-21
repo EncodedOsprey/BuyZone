@@ -6,7 +6,8 @@ import math
 from typing import Any
 
 from tradebot.notify.base import Message, resolve_dashboard_url
-from tradebot.schema import BELOW_ZONE, EXTENDED, IN_ZONE, INVALIDATED, NO_SETUP, WAITING, size_for_account
+from tradebot.schema import (BELOW_ZONE, EXTENDED, IN_ZONE, INVALIDATED, NO_SETUP, RISK_OFF, WAITING,
+                             size_for_account)
 
 STATUS_EMOJI = {IN_ZONE: "🟢", BELOW_ZONE: "🟡", WAITING: "⏳", EXTENDED: "🔥", INVALIDATED: "🔴",
                 NO_SETUP: "⚪"}
@@ -323,8 +324,9 @@ def format_digest(watchlist: dict, ledger_summary: dict | None = None,
         orders = {o["ticker"]: o for o in _orders_for(ledger_summary, session)}
         day = _day_label(session) or "the next session"
         n = len(orders)
+        paused = (wl.get("market") or {}).get("regime") == RISK_OFF
         head.append(f"📝 {n} limit buy{'s' if n != 1 else ''} for {day} (day orders)" if n
-                    else f"📝 No limit buys for {day}")
+                    else f"📝 No limit buys for {day}" + (" · market risk-off, buys paused" if paused else ""))
     ordered = sorted(stocks, key=lambda s: (s.get("ticker") not in orders, *_digest_sort_key(s)))
     account = wl.get("account")
     room = DIGEST_MAX_LINES - len(head) - (1 if ledger_summary is not None else 0)

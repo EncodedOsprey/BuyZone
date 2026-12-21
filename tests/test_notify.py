@@ -265,6 +265,9 @@ def test_format_digest_lists_the_next_sessions_orders(wl: dict, ledger_summary: 
     stale = [dict(o, session="2026-12-18") for o in pending]                  # not for the next session
     assert fmt.format_digest(wl, dict(ledger_summary, pending=stale),
                              dashboard_url="").body.splitlines()[0] == "📝 No limit buys for Mon 12/21"
+    risk_off = dict(wl, market=dict(wl["market"], regime="risk_off"))
+    assert fmt.format_digest(risk_off, ledger_summary, dashboard_url="").body.splitlines()[0] == \
+        "📝 No limit buys for Mon 12/21 · market risk-off, buys paused"
 
 
 def test_format_orders(wl: dict, ledger_summary: dict) -> None:
